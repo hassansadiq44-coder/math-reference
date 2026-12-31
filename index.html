@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مرجع الرياضيات التفاعلي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global',mtextInheritFont:true},options:{enableMenu:false}};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" onerror="var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js';document.head.appendChild(s)"></script>
+<style>
+/* VOICE: دفتر مهندس مرتب — دقيق، واضح، ودود، بلا حشو
+   IDEA: ورقة رسم بياني يشتغل عليها قلم أزرق وقلم أحمر للتصحيح
+   PICTURE: منحني حي تنزلق عليه نقطة: المماس (التفاضل) والمساحة تحته (التكامل) بنفس اللحظة
+   COLOUR+TYPE: ورق أبيض بشبكة زرقاء، حبر كحلي، أحمر تصحيح، أصفر تظليل؛ Readex Pro للعناوين وIBM Plex Sans Arabic للنص
+   LAYOUT: شريط علوي فيه البحث والمستويات؛ المستوى ← المواضيع؛ الموضوع: شرح ← مختبر ← قوانين ← أمثلة */
+:root{color-scheme:light;--bg:#f7f9fd;--paper:#ffffff;--ink:#131b31;--mute:#59637c;--line:#d9e2ef;--grid:#e5ecf7;--grid2:#cdd9eb;--axis:#2a344f;--c1:#2457d6;--c2:#e2412b;--c3:#c48600;--c4:#0f8a5c;--soft:#edf2fc;--hi:#fff4c9;--sel:#2457d6}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0b1220;--paper:#111a2c;--ink:#e8edf8;--mute:#9ba7c0;--line:#22304b;--grid:#152137;--grid2:#22324f;--axis:#b7c2d9;--c1:#7aa3ff;--c2:#ff705b;--c3:#f1c24d;--c4:#3fd29b;--soft:#16223a;--hi:#3a3216;--sel:#7aa3ff}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b1220;--paper:#111a2c;--ink:#e8edf8;--mute:#9ba7c0;--line:#22304b;--grid:#152137;--grid2:#22324f;--axis:#b7c2d9;--c1:#7aa3ff;--c2:#ff705b;--c3:#f1c24d;--c4:#3fd29b;--soft:#16223a;--hi:#3a3216;--sel:#7aa3ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,5.4vw,48px);font-weight:700}
+h2{font-size:clamp(22px,3vw,27px);font-weight:600;margin:38px 0 12px}
+h3{font-size:18px;font-weight:600;margin:0 0 6px}
+p{margin:0 0 12px}
+a{color:var(--c1)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--c1);outline-offset:2px;border-radius:6px}
+mjx-container{direction:ltr;unicode-bidi:isolate}
+mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;max-width:100%;padding:4px 0;margin:6px 0!important}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;gap:14px;align-items:center;padding:10px max(4vw,14px) 6px;max-width:1320px;margin:auto}
+.brand{display:flex;gap:8px;align-items:center;font-weight:700;font-size:19px;color:var(--ink);text-decoration:none;flex:none}
+.brand svg{width:30px;height:30px}
+.search{position:relative;flex:1;max-width:520px;margin-inline-start:auto}
+.search input{width:100%;height:44px;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:0 14px;font-size:16px}
+.qr{position:absolute;inset-inline:0;top:48px;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 40px #0002;max-height:60vh;overflow:auto;padding:6px}
+.qr a{display:block;padding:9px 12px;border-radius:9px;text-decoration:none;color:var(--ink)}
+.qr a:hover,.qr a:focus{background:var(--soft)}
+.qr small{color:var(--mute);display:block;font-size:13px}
+.tabs{display:flex;gap:4px;padding:0 max(4vw,14px) 8px;max-width:1320px;margin:auto;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:none;padding:8px 14px;border-radius:999px;text-decoration:none;color:var(--mute);font-weight:500;min-height:40px;display:flex;align-items:center}
+.tabs a[aria-current]{background:var(--ink);color:var(--bg)}
+/* layout */
+.wrap{max-width:1320px;margin:auto;padding:0 max(4vw,14px)}
+.page{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;padding:26px 0 60px}
+@media(min-width:1000px){.page.withside{grid-template-columns:260px minmax(0,1fr)}}
+.side{display:none}
+@media(min-width:1000px){.side{display:block;position:sticky;top:120px;align-self:start;max-height:calc(100vh - 140px);overflow:auto;padding-inline-end:6px}.mobtopics{display:none}}
+.side h3{font-size:14px;color:var(--mute);margin:4px 0 8px}
+.side a{display:flex;gap:8px;align-items:center;padding:7px 10px;border-radius:9px;text-decoration:none;color:var(--ink);font-size:15px;line-height:1.4}
+.side a[aria-current]{background:var(--soft);color:var(--c1);font-weight:600}
+.side a .ok,.tc .ok{color:var(--c4);font-size:13px;margin-inline-start:auto}
+.mobtopics{margin-bottom:6px}
+.mobtopics summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--mute)}
+.mobtopics a{display:block;padding:6px 0;color:var(--ink);text-decoration:none}
+article{max-width:860px}
+article .intro{font-size:18px;color:var(--mute);max-width:70ch}
+.crumb{font-size:14px;color:var(--mute);margin-bottom:6px}
+.crumb a{color:var(--mute)}
+/* hero */
+.hero{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px;border-bottom:1px solid var(--line)}
+.hero .wrap{padding-top:30px;padding-bottom:26px}
+.hero p.sub{font-size:18px;color:var(--mute);max-width:62ch;margin-top:10px}
+.herofig{position:relative;height:clamp(260px,42vh,420px);margin-top:18px;border-radius:16px;overflow:hidden;background:var(--paper);border:1px solid var(--line)}
+.herofig canvas{position:absolute;inset:0;width:100%;height:100%}
+.readout{position:absolute;top:12px;inset-inline-start:12px;display:flex;flex-wrap:wrap;gap:8px;pointer-events:none}
+.readout span{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:14px;direction:ltr}
+.readout b{font-weight:600}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+a.card{text-decoration:none;color:var(--ink);display:block;transition:border-color .15s}
+a.card:hover{border-color:var(--c1)}
+.card p{color:var(--mute);font-size:15px;margin:0}
+.lvl{display:grid;gap:6px}
+.lvl .n{font-family:"Readex Pro";font-size:22px;font-weight:700}
+.meter{height:8px;background:var(--soft);border-radius:9px;overflow:hidden;margin-top:6px}
+.meter i{display:block;height:100%;background:var(--c4);border-radius:9px}
+.tag{display:inline-block;font-size:13px;padding:2px 9px;border-radius:999px;background:var(--soft);color:var(--c1);margin-top:8px}
+.tc h3{display:flex;gap:6px;align-items:baseline}
+/* content blocks */
+.m{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:6px 14px;margin:10px 0}
+.ex{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-inline-start:0;border-radius:12px;padding:12px 16px;margin:12px 0;box-shadow:inset -4px 0 0 var(--c4)}
+.ex>b:first-child{color:var(--c4)}
+.tip{background:var(--hi);border-radius:12px;padding:10px 14px;margin:12px 0}
+.warn{background:color-mix(in srgb,var(--c2) 12%,var(--paper));border-radius:12px;padding:10px 14px;margin:12px 0}
+.methods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px;margin:12px 0}
+.methods .card h3{color:var(--c1)}
+.methods dl{margin:6px 0 0;display:grid;gap:4px}
+.methods dt{font-size:13px;color:var(--mute)}
+.methods dd{margin:0 0 4px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:10px 0;background:var(--paper);border-radius:12px;overflow:hidden;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:9px 12px;text-align:start;vertical-align:top}
+th{background:var(--soft);font-weight:600}
+.scroll{overflow-x:auto}
+ul,ol{padding-inline-start:22px;margin:6px 0 12px}
+li{margin:3px 0}
+/* labs */
+.lab{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px;margin:18px 0}
+.lab>h3{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.lab>h3::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c2);flex:none}
+.labin{display:grid;gap:14px}
+@media(min-width:760px){.labin.two{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
+.fig{position:relative;min-height:320px;height:clamp(300px,46vh,440px);border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper);touch-action:pan-y}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.fig.sm{height:260px;min-height:240px}
+.pc{position:absolute;bottom:8px;inset-inline-end:8px;display:flex;gap:6px}
+.pc button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--paper);font-size:18px;cursor:pointer}
+.ctl{display:grid;gap:10px;align-content:start}
+.ctl label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.ctl label.inl{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:15px;min-height:36px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.f{height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);font-size:16px;width:100%;direction:ltr;text-align:left}
+.f.num{width:84px}
+.f.err{border-color:var(--c2)}
+input[type=range]{width:100%;accent-color:var(--c1);height:32px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--c1)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;min-height:38px;cursor:pointer;font-size:14px;direction:ltr}
+.chip.ar{direction:rtl}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn{border:0;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 18px;min-height:44px;cursor:pointer;font-weight:600}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.out{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:15.5px}
+.out .k{color:var(--mute);font-size:13.5px}
+.out .v{direction:ltr;unicode-bidi:isolate;font-weight:600}
+.big{font-family:"Readex Pro";font-size:clamp(22px,3.6vw,30px);font-weight:700;direction:ltr;unicode-bidi:isolate}
+.badge{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--c1);color:#fff;font-weight:600;font-size:15px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.legend i{display:inline-block;width:14px;height:4px;border-radius:2px;vertical-align:middle;margin-inline-end:5px}
+@media(max-width:600px){.dtab td,.dtab th{font-size:12.5px;padding:7px 8px}}
+.dtab td,.dtab th{direction:ltr;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.reveal{border:1px solid var(--line);border-radius:12px;margin:8px 0;background:var(--paper)}
+.reveal summary{padding:10px 14px;cursor:pointer;min-height:44px;list-style:none;display:flex;gap:10px;align-items:center}
+.reveal summary::after{content:"اكشف";margin-inline-start:auto;font-size:13px;color:var(--c1);flex:none}
+.reveal[open] summary::after{content:"إخفاء"}
+.reveal>div{padding:0 14px 12px;color:var(--mute)}
+.wiz{display:grid;gap:12px}
+.wiz .q{font-size:17px}
+.trail{font-size:14px;color:var(--mute)}
+.done{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:40px;padding-top:18px;border-top:1px solid var(--line)}
+.pn{display:flex;gap:10px;flex-wrap:wrap}
+.pn a{padding:10px 14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);background:var(--paper);min-height:44px}
+/* quiz */
+.qopts{display:grid;gap:8px;margin:12px 0}
+.qopts button{text-align:start;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:12px 14px;min-height:48px;cursor:pointer}
+.qopts button.right{border-color:var(--c4);background:color-mix(in srgb,var(--c4) 14%,var(--paper))}
+.qopts button.wrong{border-color:var(--c2);background:color-mix(in srgb,var(--c2) 12%,var(--paper))}
+.prog{height:6px;background:var(--soft);border-radius:9px;overflow:hidden}.prog i{display:block;height:100%;background:var(--c1)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:18px max(4vw,14px) 30px;text-align:center}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-size:13px}.stack td:empty{display:none}.bar{flex-wrap:wrap}.search{max-width:none;flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="bar">
+  <a class="brand" href="#home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="var(--ink)"/><path d="M6 22 C11 22 12 9 16 9 S21 22 26 22" fill="none" stroke="var(--c3)" stroke-width="2.6" stroke-linecap="round"/><path d="M9 26 L25 6" stroke="var(--c2)" stroke-width="2" stroke-linecap="round"/></svg>مرجع الرياضيات</a>
+  <div class="search"><input id="q" type="search" placeholder="ابحث: فيثاغورس، بالأجزاء، هيس، لابلاس…" autocomplete="off" aria-label="بحث"><div id="qr" class="qr" hidden></div></div>
+ </div>
+ <nav class="tabs" id="tabs" aria-label="المستويات"></nav>
+</header>
+<main id="app"></main>
+<footer>مرجع الرياضيات التفاعلي — المختبرات تحسب عددياً لتوضيح الفكرة؛ تحقّق دائماً من الحل الرمزي بخطواته.</footer>
+<script>
+(()=>{
+'use strict';
+const T=String.raw;
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const store={get(k,d){try{const v=localStorage.getItem('ml.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('ml.'+k,JSON.stringify(v))}catch(e){}}};
+function tex(el){const M=window.MathJax;if(M&&M.typesetPromise){(M.startup&&M.startup.promise?M.startup.promise:Promise.resolve()).then(()=>M.typesetPromise([el])).catch(()=>{})}}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function fmt(v,p=6){if(v===undefined||v===null||Number.isNaN(v))return 'غير معرّف';if(!isFinite(v))return v>0?'+∞':'−∞';if(Math.abs(v)<1e-11)return '0';let s=String(+v.toPrecision(p));if(s.includes('e')){const[m,e]=s.split('e');s=m+'×10^'+(+e)}return s.replace(/^-/,'−')}
+const r2=(v,d=3)=>fmt(Math.round(v*10**d)/10**d,8);
+
+/* ---------- content helpers ---------- */
+const LV={
+ mid:{n:'المتوسط',d:'الأعداد، الجبر، التحليل، الهندسة، الإحداثيات، الإحصاء والمعادلة التربيعية'},
+ prep:{n:'الإعدادي',d:'الدوال، أنواع المعادلات، اللوغاريتمات، المثلثات، المتتابعات، المركبة، المصفوفات، المتجهات والقطوع'},
+ calc:{n:'التفاضل والتكامل',d:'النهايات، المشتقة وتطبيقاتها، التكامل وكل طرقه، المعادلات التفاضلية، المتسلسلات وتايلور'},
+ adv:{n:'المتقدم',d:'المشتقات الجزئية، هيس، لاغرانج، التكاملات المتعددة، المتجهات، الجبر الخطي، لابلاس، فورييه وغيرها'}
+};
+const LVK=Object.keys(LV);
+const TOPICS=[];
+function add(lvl,id,title,kw,intro,lab,blocks){TOPICS.push({lvl,id,title,kw,intro,lab:lab?[].concat(lab):[],blocks})}
+const eq=(...t)=>t.map(x=>'<div class="m">\\['+x+'\\]</div>').join('');
+const ex=(t,body)=>'<div class="ex"><b>'+t+'</b> '+body+'</div>';
+const tip=h=>'<p class="tip">'+h+'</p>';
+const warn=h=>'<p class="warn">'+h+'</p>';
+const tbl=(head,rows,cls='stack')=>'<div class="scroll"><table class="'+cls+'"><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+const ul=a=>'<ul>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+const ol=a=>'<ol>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ol>';
+/* method card: n name, s sign (when), h how, e example */
+const methods=a=>'<div class="methods">'+a.map(m=>'<div class="card"'+(m.id?' id="'+m.id+'"':'')+'><h3>'+m.n+'</h3><dl>'+(m.f?'<dt>الصيغة</dt><dd>\\('+m.f+'\\)</dd>':'')+(m.s?'<dt>شلون تميزها</dt><dd>'+m.s+'</dd>':'')+(m.h?'<dt>طريقة الحل</dt><dd>'+m.h+'</dd>':'')+(m.e?'<dt>مثال</dt><dd>'+m.e+'</dd>':'')+'</dl></div>').join('')+'</div>';
+const reveal=a=>a.map(([q,ans])=>'<details class="reveal"><summary>'+q+'</summary><div>'+ans+'</div></details>').join('');
+
+/* ---------- expression parser ---------- */
+const FN={sinh:Math.sinh,cosh:Math.cosh,tanh:Math.tanh,asin:Math.asin,acos:Math.acos,atan:Math.atan,arcsin:Math.asin,arccos:Math.acos,arctan:Math.atan,sin:Math.sin,cos:Math.cos,tan:Math.tan,sec:x=>1/Math.cos(x),csc:x=>1/Math.sin(x),cot:x=>1/Math.tan(x),ln:Math.log,log:Math.log10,exp:Math.exp,sqrt:Math.sqrt,cbrt:Math.cbrt,abs:Math.abs,floor:Math.floor,sign:Math.sign,u:x=>x>=0?1:0};
+const FNK=Object.keys(FN).sort((a,b)=>b.length-a.length);
+function compile(src,vars=['x']){
+ let s=String(src).toLowerCase().replace(/\s+/g,'').replace(/[×·]/g,'*').replace(/÷/g,'/').replace(/[−–]/g,'-').replace(/π/g,'pi').replace(/√/g,'sqrt').replace(/\*\*/g,'^');
+ if(!s)throw Error('اكتب دالة');
+ const tk=[];let i=0;const ids=[...FNK,'pi',...vars.slice().sort((a,b)=>b.length-a.length),'e'];
+ while(i<s.length){const c=s[i];
+  if(/[0-9.]/.test(c)){let j=i;while(j<s.length&&/[0-9.]/.test(s[j]))j++;const v=parseFloat(s.slice(i,j));if(isNaN(v))throw Error('رقم غير صحيح');tk.push({t:'n',v});i=j}
+  else if(/[a-z]/.test(c)){let j=i;while(j<s.length&&/[a-z]/.test(s[j]))j++;let w=s.slice(i,j);i=j;
+   while(w.length){const m=ids.find(k=>w.startsWith(k));if(!m)throw Error('ما أعرف الرمز: '+w);tk.push(FN[m]&&!vars.includes(m)?{t:'f',v:m}:{t:'id',v:m});w=w.slice(m.length)}}
+  else if('+-*/^(),'.includes(c)){tk.push({t:'o',v:c});i++}
+  else throw Error('حرف غير مفهوم: '+c)}
+ let p=0;const peek=()=>tk[p],take=()=>tk[p++];
+ const isO=(v)=>peek()&&peek().t==='o'&&peek().v===v;
+ function expr(){let a=term();while(isO('+')||isO('-')){const o=take().v,b=term(),A=a;a=o==='+'?(e=>A(e)+b(e)):(e=>A(e)-b(e))}return a}
+ function term(){let a=unary();for(;;){if(isO('*')||isO('/')){const o=take().v,b=unary(),A=a;a=o==='*'?(e=>A(e)*b(e)):(e=>A(e)/b(e))}else if(peek()&&(peek().t!=='o'||peek().v==='(')){const b=power(),A=a;a=e=>A(e)*b(e)}else break}return a}
+ function unary(){if(isO('-')){take();const a=unary();return e=>-a(e)}if(isO('+')){take();return unary()}return power()}
+ function power(){const a=atom();if(isO('^')){take();const b=unary();return e=>Math.pow(a(e),b(e))}return a}
+ function atom(){const t=take();if(!t)throw Error('التعبير ناقص');
+  if(t.t==='n'){const v=t.v;return()=>v}
+  if(t.t==='id'){if(t.v==='pi')return()=>Math.PI;if(t.v==='e'&&!vars.includes('e'))return()=>Math.E;const k=t.v;return e=>e[k]}
+  if(t.t==='f'){const f=FN[t.v];let a;if(isO('(')){take();a=expr();if(!isO(')'))throw Error('قوس ناقص');take()}else a=power();return e=>f(a(e))}
+  if(t.v==='('){const a=expr();if(!isO(')'))throw Error('قوس ناقص');take();return a}
+  throw Error('ترتيب غير صحيح قرب '+t.v)}
+ const r=expr();if(p<tk.length)throw Error('ترتيب غير صحيح');
+ if(vars.length===1){const k=vars[0];const o={};return x=>{o[k]=x;return r(o)}}
+ return (...a)=>{const o={};vars.forEach((k,i)=>o[k]=a[i]);return r(o)}
+}
+function tryCompile(inp,vars){try{const f=compile(inp.value,vars);inp.classList.remove('err');inp.title='';return f}catch(e){inp.classList.add('err');inp.title=e.message;return null}}
+const D1=(f,x)=>{const h=1e-5*(1+Math.abs(x));return(f(x+h)-f(x-h))/(2*h)};
+const D2=(f,x)=>{const h=1e-3*(1+Math.abs(x));return(f(x+h)-2*f(x)+f(x-h))/(h*h)};
+function simpson(f,a,b,n=1000){if(n%2)n++;const h=(b-a)/n;let s=f(a)+f(b);for(let i=1;i<n;i++)s+=(i%2?4:2)*f(a+i*h);return s*h/3}
+function roots(f,a,b,n=2000){const out=[];let px=a,py=f(a);for(let i=1;i<=n;i++){const x=a+(b-a)*i/n,y=f(x);if(isFinite(py)&&isFinite(y)){if(py===0){out.push(px)}else if(py*y<0){let lo=px,hi=x,fl=py;for(let k=0;k<60;k++){const m=(lo+hi)/2,fm=f(m);if(fl*fm<=0)hi=m;else{lo=m;fl=fm}}const r=(lo+hi)/2;if(Math.abs(f(r))<1e-6*(1+Math.abs(py)+Math.abs(y)))out.push(r)}}px=x;py=y}
+ if(isFinite(py)&&py===0)out.push(px);
+ return out.filter((r,i)=>i===0||Math.abs(r-out[i-1])>1e-6)}
+
+/* ---------- plot ---------- */
+const PLOTS=[];
+const CS=()=>{const s=getComputedStyle(document.documentElement),g=k=>s.getPropertyValue(k).trim();return{ink:g('--ink'),mute:g('--mute'),grid:g('--grid'),grid2:g('--grid2'),axis:g('--axis'),c1:g('--c1'),c2:g('--c2'),c3:g('--c3'),c4:g('--c4'),paper:g('--paper'),bg:g('--bg')}};
+function nice(r){const p=10**Math.floor(Math.log10(r)),m=r/p;return(m<1.5?1:m<3.5?2:m<7.5?5:10)*p}
+class Plot{
+ constructor(el,o={}){
+  this.el=el;this.o=o;this.home=Object.assign({x0:-6,x1:6,y0:-4,y1:4},o.view||{});this.v={...this.home};this.fns=o.fns||[];
+  this.c=document.createElement('canvas');el.prepend(this.c);this.g=this.c.getContext('2d');
+  if(o.controls!==false){const b=document.createElement('div');b.className='pc';b.innerHTML='<button type="button" data-z="0.7" aria-label="تكبير">+</button><button type="button" data-z="1.4" aria-label="تصغير">−</button><button type="button" data-z="0" aria-label="إعادة الضبط">⟲</button>';el.appendChild(b);
+   b.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const z=+t.dataset.z;if(z===0)this.v={...this.home};else this.zoom(z);this.draw()})}
+  let st=null;
+  this.c.addEventListener('pointerdown',e=>{st={x:e.clientX,y:e.clientY,v:{...this.v},m:e.pointerType==='mouse',moved:false};if(st.m)try{this.c.setPointerCapture(e.pointerId)}catch(_){}} );
+  this.c.addEventListener('pointermove',e=>{if(!st)return;const dx=e.clientX-st.x,dy=e.clientY-st.y;if(Math.hypot(dx,dy)>6)st.moved=true;if(st.m&&st.moved&&o.pan!==false){const sx=(st.v.x1-st.v.x0)/this.W,sy=(st.v.y1-st.v.y0)/this.H;this.v={x0:st.v.x0-dx*sx,x1:st.v.x1-dx*sx,y0:st.v.y0+dy*sy,y1:st.v.y1+dy*sy};this.draw()}});
+  this.c.addEventListener('pointerup',e=>{if(st&&!st.moved&&o.onTap){const r=this.c.getBoundingClientRect();o.onTap(this.ix(e.clientX-r.left),this.iy(e.clientY-r.top))}st=null});
+  this.c.addEventListener('pointercancel',()=>{st=null});
+  this.ro=new ResizeObserver(()=>this.draw());this.ro.observe(el);PLOTS.push(this)}
+ zoom(z){const v=this.v,cx=(v.x0+v.x1)/2,cy=(v.y0+v.y1)/2;this.v={x0:cx-(cx-v.x0)*z,x1:cx+(v.x1-cx)*z,y0:cy-(cy-v.y0)*z,y1:cy+(v.y1-cy)*z}}
+ setView(v){this.home=Object.assign({},this.home,v);this.v={...this.home};this.draw()}
+ X(x){return(x-this.v.x0)/(this.v.x1-this.v.x0)*this.W}
+ Y(y){return this.H-(y-this.v.y0)/(this.v.y1-this.v.y0)*this.H}
+ ix(p){return this.v.x0+p/this.W*(this.v.x1-this.v.x0)}
+ iy(p){return this.v.y0+(this.H-p)/this.H*(this.v.y1-this.v.y0)}
+ draw(){if(!this.el.isConnected)return;const W=this.el.clientWidth,H=this.el.clientHeight;if(!W||!H)return;const d=window.devicePixelRatio||1;
+  if(this.c.width!==Math.round(W*d)||this.c.height!==Math.round(H*d)){this.c.width=Math.round(W*d);this.c.height=Math.round(H*d)}
+  this.W=W;this.H=H;const g=this.g;g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);
+  if(this.o.aspect!==false){const cy=(this.v.y0+this.v.y1)/2,hh=(this.v.x1-this.v.x0)*H/W/2;this.v.y0=cy-hh;this.v.y1=cy+hh}
+  this.col=CS();if(this.o.grid!==false)this.grid();
+  try{this.o.pre&&this.o.pre(this)}catch(e){}
+  for(const f of this.fns)if(f&&f.f)this.curve(f.f,f.c||this.col.c1,f.w||2.6,f.dash);
+  try{this.o.post&&this.o.post(this)}catch(e){}}
+ grid(){const g=this.g,{W,H,v}=this,c=this.col;const sx=nice((v.x1-v.x0)/(W/72)),sy=nice((v.y1-v.y0)/(H/60));
+  g.lineWidth=1;g.strokeStyle=c.grid;g.beginPath();
+  for(let x=Math.ceil(v.x0/sx)*sx;x<=v.x1;x+=sx){const p=Math.round(this.X(x))+.5;g.moveTo(p,0);g.lineTo(p,H)}
+  for(let y=Math.ceil(v.y0/sy)*sy;y<=v.y1;y+=sy){const p=Math.round(this.Y(y))+.5;g.moveTo(0,p);g.lineTo(W,p)}g.stroke();
+  const ax=Math.min(Math.max(this.Y(0),0),H),ay=Math.min(Math.max(this.X(0),0),W);
+  g.strokeStyle=c.axis;g.lineWidth=1.4;g.beginPath();g.moveTo(0,ax);g.lineTo(W,ax);g.moveTo(ay,0);g.lineTo(ay,H);g.stroke();
+  g.fillStyle=c.mute;g.font='13px "IBM Plex Sans Arabic",sans-serif';g.direction='ltr';
+  const dx=Math.max(0,-Math.floor(Math.log10(sx))),dy=Math.max(0,-Math.floor(Math.log10(sy)));const lx=this.o.xfmt,ly=this.o.yfmt;
+  g.textAlign='center';g.textBaseline='top';const ty=ax>H-20?ax-18:ax+4;
+  if(W>260)for(let x=Math.ceil(v.x0/sx)*sx;x<=v.x1;x+=sx){if(Math.abs(x)<sx/2)continue;const p=this.X(x);if(p<14||p>W-14)continue;g.fillText(lx?lx(x):(+x.toFixed(dx)).toString().replace('-','−'),p,ty)}
+  g.textAlign=ay<40?'left':'right';g.textBaseline='middle';const tx=ay<40?ay+5:ay-5;
+  for(let y=Math.ceil(v.y0/sy)*sy;y<=v.y1;y+=sy){if(Math.abs(y)<sy/2)continue;const p=this.Y(y);if(p<10||p>H-10)continue;g.fillText(ly?ly(y):(+y.toFixed(dy)).toString().replace('-','−'),tx,p)}}
+ curve(f,color,w=2.6,dash){const g=this.g,{W,H}=this;g.save();g.strokeStyle=color;g.lineWidth=w;g.lineJoin='round';g.lineCap='round';if(dash)g.setLineDash(dash);g.beginPath();let pen=false,py=0;const n=Math.ceil(W*2);
+  for(let i=0;i<=n;i++){const px=i/2,x=this.ix(px);let y;try{y=f(x)}catch(e){y=NaN}const Y=this.Y(y);
+   if(!isFinite(Y)||Math.abs(Y)>H*30){pen=false;continue}if(pen&&Math.abs(Y-py)>H*1.5)pen=false;
+   if(pen)g.lineTo(px,Y);else g.moveTo(px,Y);pen=true;py=Y}g.stroke();g.restore()}
+ path(pts,color,w=2.4,dash,fill){const g=this.g;g.save();g.beginPath();let pen=false;for(const[x,y]of pts){const X=this.X(x),Y=this.Y(y);if(!isFinite(X)||!isFinite(Y)){pen=false;continue}pen?g.lineTo(X,Y):g.moveTo(X,Y);pen=true}
+  if(fill){g.fillStyle=fill;g.fill()}if(color){g.strokeStyle=color;g.lineWidth=w;if(dash)g.setLineDash(dash);g.stroke()}g.restore()}
+ line(x0,y0,x1,y1,color,w=2,dash){this.path([[x0,y0],[x1,y1]],color,w,dash)}
+ lineThrough(x0,y0,m,color,w=2,dash){const v=this.v;this.line(v.x0,y0+m*(v.x0-x0),v.x1,y0+m*(v.x1-x0),color,w,dash)}
+ dot(x,y,color,r=5,hollow){if(!isFinite(x)||!isFinite(y))return;const g=this.g;g.beginPath();g.arc(this.X(x),this.Y(y),r,0,7);if(hollow){g.fillStyle=this.col.paper;g.fill();g.lineWidth=2.4;g.strokeStyle=color;g.stroke()}else{g.fillStyle=color;g.fill()}}
+ text(t,x,y,color,align='left',dy=-8){const g=this.g;g.save();g.font='600 14px "IBM Plex Sans Arabic",sans-serif';g.direction='ltr';g.textAlign=align;g.textBaseline='bottom';let X=this.X(x),Y=this.Y(y)+dy;const w=g.measureText(t).width;if(align==='left')X=Math.min(Math.max(X,4),this.W-w-4);Y=Math.min(Math.max(Y,18),this.H-4);g.lineWidth=4;g.strokeStyle=this.col.paper;g.strokeText(t,X,Y);g.fillStyle=color||this.col.ink;g.fillText(t,X,Y);g.restore()}
+ area(f,a,b,fill,base=()=>0){const pts=[];const n=Math.max(40,Math.ceil(Math.abs(this.X(b)-this.X(a))));for(let i=0;i<=n;i++){const x=a+(b-a)*i/n;pts.push([x,f(x)])}for(let i=n;i>=0;i--){const x=a+(b-a)*i/n;pts.push([x,base(x)])}this.path(pts,null,0,null,fill)}
+}
+const alpha=(c,a)=>'color-mix(in srgb,'+c+' '+Math.round(a*100)+'%,transparent)';
+function redrawAll(){for(let i=PLOTS.length-1;i>=0;i--){if(!PLOTS[i].el.isConnected){PLOTS[i].ro.disconnect();PLOTS.splice(i,1)}else PLOTS[i].draw()}}
+new MutationObserver(redrawAll).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redrawAll)}catch(e){}
+
+/* ---------- lab helpers ---------- */
+const LABS={};
+const AR=/[\u0600-\u06FF]/;
+const ltrRuns=t=>t.replace(/[A-Za-z(\[][^\u0600-\u06FF<]*/g,m=>'<span class="ltr">'+m.trim()+'</span> ');
+function labBox(el,title,html){el.innerHTML='<h3><span>'+ltrRuns(title)+'</span></h3>'+html}
+const sl=(id,label,min,max,step,val)=>'<label>'+label+' <span class="v" id="'+id+'v"></span><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'"></label>';
+const fin=(id,label,val,ph='')=>'<label>'+(AR.test(label)?label:'<span class="ltr">'+label+'</span>')+'<input class="f" id="'+id+'" value="'+esc(val)+'" placeholder="'+ph+'" spellcheck="false" autocapitalize="off" autocomplete="off"></label>';
+const chips=(id,arr,ar)=>'<div class="chips" id="'+id+'">'+arr.map((a,i)=>'<button type="button" class="chip'+(ar?' ar':'')+'" data-i="'+i+'">'+esc(a)+'</button>').join('')+'</div>';
+function pressed(box,i){$$('.chip',box).forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)))}
+/* ================= المتوسط ================= */
+add('mid','numbers','مجموعات الأعداد والعمليات','اعداد طبيعية صحيحة نسبية حقيقية اولية قاسم مضاعف اولوية العمليات',
+T`كل الرياضيات تبدأ من هنا: شنو أنواع الأعداد، وشلون نحسب بالترتيب الصحيح.`,null,[
+['سلّم الأعداد',T`<p>كل مجموعة تحتوي اللي قبلها:</p>`+eq(T`\mathbb{N}\subset\mathbb{Z}\subset\mathbb{Q}\subset\mathbb{R}\subset\mathbb{C}`)+tbl(['المجموعة','الرمز','أمثلة','ملاحظة'],[
+['الطبيعية',T`\(\mathbb{N}\)`,T`\(0,1,2,3,\dots\)`,'للعدّ'],
+['الصحيحة',T`\(\mathbb{Z}\)`,T`\(\dots,-2,-1,0,1,2,\dots\)`,'تضيف السالب'],
+['النسبية',T`\(\mathbb{Q}\)`,T`\(\tfrac12,\ -\tfrac34,\ 0.25,\ 0.\overline{3}\)`,T`تكتب بصيغة \(\tfrac ab,\ b\neq0\)؛ عشريها منتهٍ أو دوري`],
+['غير النسبية',T`\(\mathbb{R}\setminus\mathbb{Q}\)`,T`\(\sqrt2,\ \pi,\ e\)`,'عشريها لا ينتهي ولا يتكرر'],
+['الحقيقية',T`\(\mathbb{R}\)`,'كل نقاط خط الأعداد','النسبية + غير النسبية'],
+['المركبة',T`\(\mathbb{C}\)`,T`\(3+2i\)`,'تُدرس بالإعدادي']])],
+['أولوية العمليات',T`<p>الترتيب: <b>الأقواس ← الأسس والجذور ← الضرب والقسمة (من اليسار لليمين) ← الجمع والطرح</b>.</p>`+ex('مثال:',T`\(8-2\times(1+2)^2 = 8-2\times9 = 8-18=-10\)`)+warn(T`\(-3^2=-9\) بينما \((-3)^2=9\). الأس يُطبَّق قبل الإشارة السالبة.`)],
+['الإشارات',tbl(['العملية','القاعدة'],[['الضرب والقسمة',T`إشارتان متشابهتان ← موجب، مختلفتان ← سالب: \((-4)(-3)=12,\ (-12)\div 3=-4\)`],['الطرح',T`طرح عدد = جمع معكوسه: \(5-(-2)=5+2=7\)`],['القيمة المطلقة',T`المسافة عن الصفر: \(|-7|=7\)`]])],
+['القواسم والمضاعفات والأعداد الأولية',T`<p><b>العدد الأولي</b> له قاسمان فقط: 1 ونفسه (2، 3، 5، 7، 11، 13…). كل عدد يتحلل بشكل وحيد لعوامل أولية:</p>`+eq(T`360=2^3\times3^2\times5`)+ul([T`<b>ق.م.أ (GCD)</b>: خذ العوامل المشتركة بأصغر أس. \(\gcd(12,18)=6\)`,T`<b>م.م.أ (LCM)</b>: خذ كل العوامل بأكبر أس. \(\operatorname{lcm}(12,18)=36\)`,T`العلاقة: \(\gcd(a,b)\times\operatorname{lcm}(a,b)=a\times b\)`])+tip('قواعد قابلية القسمة: على 3 إذا مجموع أرقامه يقبل القسمة على 3، وعلى 4 إذا آخر رقمين يقبلون القسمة على 4، وعلى 9 إذا مجموع أرقامه يقبل القسمة على 9، وعلى 11 إذا الفرق بين مجموع الأرقام بالمراتب الفردية والزوجية يقبل القسمة على 11.')]
+]);
+
+add('mid','fractions','الكسور والنسبة والتناسب والنسبة المئوية','كسر بسط مقام توحيد مقامات نسبة تناسب مئوية خصم ربح',
+T`عمليات الكسور هي أساس تبسيط أي معادلة كسرية لاحقاً.`,null,[
+['عمليات الكسور',eq(T`\frac ab+\frac cd=\frac{ad+bc}{bd}\qquad \frac ab\times\frac cd=\frac{ac}{bd}\qquad \frac ab\div\frac cd=\frac ab\times\frac dc`)+ex('مثال:',T`\(\tfrac23+\tfrac14=\tfrac{8}{12}+\tfrac{3}{12}=\tfrac{11}{12}\)`)+tip('للجمع والطرح لازم توحّد المقامات (استخدم م.م.أ). للضرب اضرب مباشرة، وللقسمة اقلب الكسر الثاني واضرب.')],
+['النسبة والتناسب',T`<p>التناسب هو تساوي نسبتين، والضرب التبادلي (طرفين × وسطين) يحله:</p>`+eq(T`\frac ab=\frac cd\iff ad=bc`)+ul([T`<b>تناسب طردي</b>: \(y=kx\)، إذا تضاعف الأول يتضاعف الثاني`,T`<b>تناسب عكسي</b>: \(xy=k\)، إذا تضاعف الأول ينقص الثاني للنصف`])],
+['النسبة المئوية',tbl(['المطلوب','القانون'],[['النسبة من عدد',T`\(p\%\times N=\tfrac{p}{100}N\)`],['نسبة التغيّر',T`\(\dfrac{\text{الجديد}-\text{القديم}}{\text{القديم}}\times100\%\)`],['بعد زيادة p%',T`\(N(1+\tfrac p{100})\)`],['بعد خصم p%',T`\(N(1-\tfrac p{100})\)`]])+warn('زيادة 20% بعدها خصم 20% ما ترجعك للأصل: 100 ← 120 ← 96.')]
+]);
+
+add('mid','powers','الأسس والجذور والصيغة العلمية','اسس قوى جذور انطاق مقام صيغة علمية تربيع تكعيب',
+T`قوانين الأسس تتكرر وياك بكل مستوى، من التبسيط لحد التكامل.`,null,[
+['قوانين الأسس',tbl(['القانون','الصيغة','مثال'],[
+['ضرب نفس الأساس',T`\(a^m a^n=a^{m+n}\)`,T`\(2^3\cdot2^4=2^7\)`],
+['قسمة نفس الأساس',T`\(\dfrac{a^m}{a^n}=a^{m-n}\)`,T`\(\dfrac{5^6}{5^2}=5^4\)`],
+['قوة القوة',T`\((a^m)^n=a^{mn}\)`,T`\((x^2)^3=x^6\)`],
+['قوة الضرب',T`\((ab)^n=a^nb^n\)`,T`\((2x)^3=8x^3\)`],
+['الأس صفر',T`\(a^0=1\ (a\neq0)\)`,T`\(7^0=1\)`],
+['الأس السالب',T`\(a^{-n}=\dfrac1{a^n}\)`,T`\(2^{-3}=\tfrac18\)`],
+['الأس الكسري',T`\(a^{m/n}=\sqrt[n]{a^m}\)`,T`\(8^{2/3}=4\)`]])],
+['الجذور',eq(T`\sqrt{ab}=\sqrt a\sqrt b\qquad\sqrt{\tfrac ab}=\tfrac{\sqrt a}{\sqrt b}\qquad\sqrt{x^2}=|x|`)+ex('تبسيط:',T`\(\sqrt{72}=\sqrt{36\cdot2}=6\sqrt2\)`)+ex('إنطاق المقام:',T`\(\dfrac{3}{\sqrt5}=\dfrac{3\sqrt5}{5}\)، و \(\dfrac{1}{\sqrt3-1}=\dfrac{\sqrt3+1}{(\sqrt3)^2-1}=\dfrac{\sqrt3+1}{2}\) (نضرب بالمرافق)`)+warn(T`\(\sqrt{a+b}\neq\sqrt a+\sqrt b\).`)],
+['الصيغة العلمية',T`<p>العدد يُكتب بالشكل \(a\times10^n\) بحيث \(1\le|a|<10\).</p>`+ex('أمثلة:',T`\(3\,500\,000=3.5\times10^6\)، و \(0.00042=4.2\times10^{-4}\)`)]
+]);
+
+add('mid','algebra','المقادير الجبرية والمتطابقات','حد مقدار جبري متطابقات مربع مجموع فرق مربعين مكعب فك اقواس',
+T`المتطابقات الشهيرة تختصر عليك نص شغل التحليل والتبسيط.`,null,[
+['المصطلحات',ul([T`<b>الحد</b>: \(5x^2y\)، معامله 5 ودرجته 3`,'<b>الحدود المتشابهة</b>: نفس المتغيرات بنفس الأسس، وتنجمع معاملاتها فقط',T`<b>كثيرة الحدود</b>: مجموع حدود أسسها أعداد صحيحة غير سالبة، ودرجتها هي أعلى أس`])],
+['المتطابقات الأساسية',eq(T`(a+b)^2=a^2+2ab+b^2`,T`(a-b)^2=a^2-2ab+b^2`,T`(a+b)(a-b)=a^2-b^2`,T`(a\pm b)^3=a^3\pm3a^2b+3ab^2\pm b^3`,T`a^3\pm b^3=(a\pm b)(a^2\mp ab+b^2)`)+warn(T`\((a+b)^2\neq a^2+b^2\)، لا تنسى الحد الأوسط \(2ab\).`)],
+['فك الأقواس (التوزيع)',ex('مثال:',T`\((2x+3)(x-4)=2x^2-8x+3x-12=2x^2-5x-12\)`)+tip('كل حد بالقوس الأول يضرب كل حد بالقوس الثاني، وبعدها تجمع الحدود المتشابهة.')]
+]);
+
+add('mid','factoring','التحليل إلى العوامل','تحليل عامل مشترك فرق مربعين ثلاثي حدود تجميع مكعبات',
+T`التحليل عكس الفك، وهو أهم مهارة لحل المعادلات وتبسيط الكسور وحساب النهايات.`,'factor',[
+['ترتيب المحاولات',ol([T`<b>عامل مشترك</b>: \(6x^2+9x=3x(2x+3)\)`,T`<b>فرق مربعين</b>: \(x^2-25=(x-5)(x+5)\)`,T`<b>مربع كامل</b>: \(x^2+6x+9=(x+3)^2\)`,T`<b>ثلاثي الحدود</b> \(x^2+bx+c\): دوّر على عددين ضربهم \(c\) ومجموعهم \(b\): \(x^2-5x+6=(x-2)(x-3)\)`,T`<b>ثلاثي الحدود</b> \(ax^2+bx+c\): دوّر على عددين ضربهم \(ac\) ومجموعهم \(b\)، فكّك الحد الأوسط، وحلّل بالتجميع`,T`<b>التجميع</b>: \(x^3+2x^2+3x+6=x^2(x+2)+3(x+2)=(x+2)(x^2+3)\)`,T`<b>مجموع/فرق مكعبين</b>: \(x^3-8=(x-2)(x^2+2x+4)\)`])],
+['مثال كامل',ex('حلّل',T`\(6x^2+x-2\): نريد عددين ضربهم \(6\times(-2)=-12\) ومجموعهم 1، وهم 4 و −3. إذن \(6x^2+4x-3x-2=2x(3x+2)-1(3x+2)=(3x+2)(2x-1)\)`)+tip(T`إذا ما لكيت أعداد صحيحة، احسب المميز \(b^2-4ac\): إذا ما كان مربعاً كاملاً فالمقدار ما يتحلل على الأعداد النسبية.`)]
+]);
+
+add('mid','linear','المعادلات والمتباينات الخطية','معادلة خطية درجة اولى متباينة قلب الاشارة قيمة مطلقة',
+T`المعادلة الخطية أعلى أس للمجهول بيها 1، والهدف عزل المجهول.`,null,[
+['حل المعادلة',ol(['فك الأقواس واضرب بالمقام المشترك إذا اكو كسور','اجمع حدود المجهول بطرف والثوابت بالطرف الثاني','اقسم على المعامل'])+ex('مثال:',T`\(\dfrac{x}{3}+2=\dfrac{x-1}{2}\Rightarrow 2x+12=3x-3\Rightarrow x=15\)`)],
+['المتباينات',T`<p>نفس الحل، بس <b>تنقلب الإشارة إذا ضربت أو قسمت على سالب</b>.</p>`+ex('مثال:',T`\(-2x+5\ge 11\Rightarrow -2x\ge6\Rightarrow x\le-3\)، أي الفترة \((-\infty,-3]\)`)],
+['القيمة المطلقة',eq(T`|x-a|=b\iff x-a=\pm b`,T`|x-a|\lt b\iff a-b\lt x\lt a+b`,T`|x-a|\gt b\iff x\lt a-b\ \text{ أو }\ x\gt a+b`)+ex('مثال:',T`\(|2x-1|\lt5\Rightarrow-5\lt2x-1\lt5\Rightarrow-2\lt x\lt3\)`)]
+]);
+
+add('mid','systems','نظام معادلتين بمجهولين','نظام معادلات تعويض حذف بياني تقاطع مستقيمين كرامر',
+T`حل النظام هو نقطة تقاطع المستقيمين. حرّك المعاملات بالمختبر وشوف شلون يتغير الحل.`,'system',[
+['طرق الحل',methods([
+{n:'التعويض',s:'إذا وحدة من المعادلات يسهل بيها عزل متغير',h:'اعزل متغيراً من معادلة، وعوّضه بالثانية',e:T`\(y=5-x\) ثم \(x-(5-x)=1\Rightarrow x=3,\ y=2\)`},
+{n:'الحذف',s:'المعاملات تتساوى أو تتعاكس بسهولة',h:'اضرب المعادلات حتى يتعاكس معامل متغير، واجمعها',e:T`\((x+y=5)+(x-y=1)\Rightarrow2x=6\)`},
+{n:'كرامر (المحددات)',s:'تريد قانوناً مباشراً',h:T`\(x=\dfrac{D_x}{D},\ y=\dfrac{D_y}{D}\)، بحيث \(D=a_1b_2-a_2b_1\)`,e:'تُشرح بموضوع المصفوفات'},
+{n:'البياني',s:'تريد تفهم الحل بصرياً',h:'ارسم المستقيمين، ونقطة التقاطع هي الحل'}])],
+['عدد الحلول',tbl(['الحالة','هندسياً','جبرياً'],[['حل واحد','مستقيمان متقاطعان',T`\(D\neq0\)`],['لا يوجد حل','متوازيان',T`\(D=0\) والمعادلات متناقضة`],['ما لا نهاية','منطبقان',T`\(D=0\) والمعادلة الثانية مضاعف للأولى`]])]
+]);
+
+add('mid','coord','الهندسة الإحداثية والمستقيم','ميل مسافة منتصف معادلة مستقيم توازي تعامد مقطع',
+T`المستوي الإحداثي يربط الجبر بالهندسة. المس نقطتين بالمختبر وشوف القوانين تشتغل.`,'coord',[
+['القوانين الأساسية',tbl(['المطلوب','القانون'],[
+['المسافة بين نقطتين',T`\(d=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}\)`],
+['نقطة المنتصف',T`\(M=\left(\tfrac{x_1+x_2}2,\tfrac{y_1+y_2}2\right)\)`],
+['الميل',T`\(m=\dfrac{y_2-y_1}{x_2-x_1}=\tan\theta\)`],
+['معادلة المستقيم (ميل ومقطع)',T`\(y=mx+b\)`],
+['ميل ونقطة',T`\(y-y_1=m(x-x_1)\)`],
+['الصيغة العامة',T`\(ax+by+c=0,\ m=-\tfrac ab\)`],
+['بعد نقطة عن مستقيم',T`\(d=\dfrac{|ax_0+by_0+c|}{\sqrt{a^2+b^2}}\)`]])],
+['التوازي والتعامد',eq(T`\text{توازي: } m_1=m_2\qquad\text{تعامد: } m_1m_2=-1`)+tip(T`الأفقي \(y=k\) ميله صفر، والعمودي \(x=k\) ميله غير معرّف.`)]
+]);
+
+add('mid','geometry','الزوايا والمثلثات والمضلعات','زاوية مثلث فيثاغورس تطابق تشابه مضلع زوايا داخلية متوازي اضلاع',
+T`أهم قواعد الهندسة المستوية بمكان واحد.`,null,[
+['الزوايا',ul(['حادة أقل من 90°، قائمة 90°، منفرجة بين 90° و180°',T`المتتامتان مجموعهما 90°، والمتكاملتان مجموعهما 180°`,'المتقابلتان بالرأس متساويتان','مستقيمان متوازيان وقاطع: المتبادلتان متساويتان، والمتناظرتان متساويتان'])],
+['المثلث',ul([T`مجموع زواياه \(180^\circ\)، والزاوية الخارجية = مجموع الداخليتين غير المجاورتين لها`,'متباينة المثلث: مجموع أي ضلعين أكبر من الثالث','حالات التطابق: SSS، SAS، ASA، AAS، والوتر وضلع (RHS) بالقائم','التشابه: زاويتان متساويتان يكفون (AA)، والأضلاع تكون متناسبة'])],
+['مبرهنة فيثاغورس',eq(T`a^2+b^2=c^2\quad(c\text{ الوتر})`)+ex('ثلاثيات شهيرة:',T`(3,4,5)، (5,12,13)، (8,15,17)، (7,24,25)`)+tip('عكسها: إذا تحققت العلاقة فالمثلث قائم.')],
+['المضلعات',eq(T`\text{مجموع الزوايا الداخلية}=(n-2)\times180^\circ\qquad\text{زاوية المنتظم}=\frac{(n-2)180^\circ}{n}`)+T`<p>ومجموع الزوايا الخارجية لأي مضلع محدب = 360°.</p>`],
+['الدائرة',ul([T`المحيط \(2\pi r\) والمساحة \(\pi r^2\)`,'الزاوية المحيطية = نصف المركزية المشتركة معها بالقوس','الزاوية المحيطية المرسومة على قطر = 90°','المماس عمودي على نصف القطر عند نقطة التماس'])]
+]);
+
+add('mid','measure','المساحات والحجوم','مساحة حجم مستطيل مثلث دائرة شبه منحرف اسطوانة مخروط كرة هرم سطح',
+T`جدول مرجعي سريع لكل قوانين القياس.`,null,[
+['المساحات',tbl(['الشكل','المساحة','المحيط'],[
+['المستطيل',T`\(lw\)`,T`\(2(l+w)\)`],['المربع',T`\(s^2\)`,T`\(4s\)`],['المثلث',T`\(\tfrac12bh=\tfrac12ab\sin C\)`,T`\(a+b+c\)`],['هيرون',T`\(\sqrt{s(s-a)(s-b)(s-c)},\ s=\tfrac{a+b+c}2\)`,'—'],['متوازي الأضلاع',T`\(bh\)`,T`\(2(a+b)\)`],['شبه المنحرف',T`\(\tfrac12(a+b)h\)`,'مجموع الأضلاع'],['المعين',T`\(\tfrac12d_1d_2\)`,T`\(4s\)`],['الدائرة',T`\(\pi r^2\)`,T`\(2\pi r\)`],['القطاع',T`\(\tfrac12r^2\theta\) (θ بالراديان)`,T`طول القوس \(r\theta\)`]])],
+['الحجوم والمساحات السطحية',tbl(['المجسم','الحجم','المساحة الكلية'],[
+['المكعب',T`\(s^3\)`,T`\(6s^2\)`],['متوازي المستطيلات',T`\(lwh\)`,T`\(2(lw+lh+wh)\)`],['الأسطوانة',T`\(\pi r^2h\)`,T`\(2\pi r^2+2\pi rh\)`],['المخروط',T`\(\tfrac13\pi r^2h\)`,T`\(\pi r^2+\pi r\ell\)`],['الكرة',T`\(\tfrac43\pi r^3\)`,T`\(4\pi r^2\)`],['الهرم',T`\(\tfrac13\times\text{القاعدة}\times h\)`,'القاعدة + الأوجه']])+tip('بالتكامل راح تشتق هاي القوانين بنفسك (موضوع تطبيقات التكامل).')]
+]);
+
+add('mid','stats','الإحصاء والاحتمال','وسط حسابي وسيط منوال مدى انحراف معياري احتمال حادثة',
+T`مقاييس تلخيص البيانات وأساسيات الاحتمال.`,null,[
+['مقاييس النزعة المركزية والتشتت',tbl(['المقياس','الحساب'],[
+['الوسط الحسابي',T`\(\bar x=\dfrac{\sum x_i}{n}\)`],['الوسيط','القيمة الوسطى بعد الترتيب (أو معدل الوسطيتين)'],['المنوال','الأكثر تكراراً'],['المدى','أكبر قيمة − أصغر قيمة'],['التباين',T`\(\sigma^2=\dfrac{\sum(x_i-\bar x)^2}{n}\)`],['الانحراف المعياري',T`\(\sigma=\sqrt{\sigma^2}\)`]])+ex('مثال:',T`البيانات 2، 4، 4، 5، 10: الوسط 5، الوسيط 4، المنوال 4، المدى 8`)],
+['الاحتمال',eq(T`P(A)=\frac{\text{عدد النواتج الملائمة}}{\text{عدد كل النواتج}},\qquad 0\le P(A)\le1,\qquad P(A')=1-P(A)`)+T`<p>التفاصيل (الشرطي، الاستقلال، بايز) موجودة بموضوع الإعدادي.</p>`]
+]);
+
+add('mid','quadratic','المعادلة التربيعية','تربيعية درجة ثانية قانون عام مميز دلتا رأس قطع مكافئ اكمال مربع',
+T`\(ax^2+bx+c=0\): حرّك المعاملات وشوف المميز يقرر عدد الحلول.`,'quad',[
+['طرق الحل',methods([
+{n:'التحليل',s:'الأعداد صغيرة وتحليلها واضح',h:'حلّل لقوسين وساوِ كل قوس بالصفر',e:T`\(x^2-5x+6=0\Rightarrow x=2,3\)`},
+{n:'الجذر التربيعي',s:T`ماكو حد \(x\): \(ax^2+c=0\)`,h:T`\(x=\pm\sqrt{-c/a}\)`,e:T`\(x^2=9\Rightarrow x=\pm3\)`},
+{n:'إكمال المربع',s:'تريد صيغة الرأس، أو تريد تشتق القانون العام',h:T`\(x^2+bx=\left(x+\tfrac b2\right)^2-\tfrac{b^2}4\)`,e:T`\(x^2+6x+5=(x+3)^2-4=0\Rightarrow x=-1,-5\)`},
+{n:'القانون العام',s:'يشتغل دائماً',h:T`\(x=\dfrac{-b\pm\sqrt{b^2-4ac}}{2a}\)`}])],
+['المميز Δ',eq(T`\Delta=b^2-4ac`)+tbl(['Δ','الجذور','الرسم'],[[T`\(\Delta\gt0\)`,'جذران حقيقيان مختلفان','يقطع محور x بنقطتين'],[T`\(\Delta=0\)`,'جذر مكرر','يمس محور x'],[T`\(\Delta\lt0\)`,'جذران مركبان مترافقان','ما يقطع محور x']])],
+['علاقات الجذور (فييتا)',eq(T`x_1+x_2=-\frac ba\qquad x_1x_2=\frac ca`)+T`<p>والرأس عند \(x=-\tfrac b{2a}\). إذا \(a\gt0\) يفتح للأعلى (قيمة صغرى)، وإذا \(a\lt0\) يفتح للأسفل (قيمة عظمى).</p>`]
+]);
+/* ================= الإعدادي ================= */
+add('prep','sets','المنطق والمجموعات والفترات','مجموعة اتحاد تقاطع فرق متممة فترة مفتوحة مغلقة منطق عبارة لكل يوجد',
+T`لغة الرياضيات: رموز المجموعات والفترات والمنطق اللي تكتب بيها المجال والمدى والحلول.`,null,[
+['عمليات المجموعات',tbl(['العملية','الرمز','المعنى'],[['الاتحاد',T`\(A\cup B\)`,'بأحدهما أو بكليهما'],['التقاطع',T`\(A\cap B\)`,'بالاثنين معاً'],['الفرق',T`\(A\setminus B\)`,'بـ A وليس بـ B'],['المتممة',T`\(A'\)`,'كل اللي مو بـ A'],['الانتماء',T`\(x\in A\)`,'عنصر من A'],['الاحتواء',T`\(A\subseteq B\)`,'كل عناصر A موجودة بـ B']])+eq(T`|A\cup B|=|A|+|B|-|A\cap B|`)],
+['الفترات',tbl(['الفترة','المتباينة'],[[T`\([a,b]\)`,T`\(a\le x\le b\)`],[T`\((a,b)\)`,T`\(a\lt x\lt b\)`],[T`\([a,\infty)\)`,T`\(x\ge a\)`],[T`\((-\infty,b)\)`,T`\(x\lt b\)`]])+tip('القوس المربع يعني الطرف داخل، والقوس الدائري يعني الطرف خارج، واللانهاية دائماً بقوس دائري.')],
+['المنطق',ul([T`\(\forall\) لكل، و \(\exists\) يوجد`,T`\(p\Rightarrow q\) "إذا p فإن q"، والمعاكس الإيجابي \(\neg q\Rightarrow\neg p\) يكافئها`,T`\(p\iff q\) "إذا وفقط إذا"`,'البرهان بالتناقض: افترض العكس وأوصل لتناقض'])]
+]);
+
+add('prep','functions','الدوال: المجال والمدى والتحويلات','دالة مجال مدى تركيب معكوس زوجية فردية تحويلات ازاحة انعكاس تمدد رسم',
+T`الدالة تعطي لكل مدخل مخرجاً واحداً. ارسم أي دالة، وجرّب مختبر التحويلات حتى تفهم شنو يسوي كل حرف بـ \(a\,f(b(x-h))+k\).`,['plotter','transform'],[
+['المجال والمدى',T`<p><b>المجال</b>: القيم المسموحة للمدخل. شيل منه:</p>`+ul([T`اللي يصفّر المقام: \(\frac1{x-2}\Rightarrow x\neq2\)`,T`السالب تحت الجذر الزوجي: \(\sqrt{x-1}\Rightarrow x\ge1\)`,T`غير الموجب داخل اللوغاريتم: \(\ln(x+3)\Rightarrow x\gt-3\)`])+T`<p><b>المدى</b>: القيم اللي تطلع فعلاً، وأسهل طريقة تعرفها هي الرسم.</p>`],
+['عائلات الدوال الأساسية',tbl(['الدالة','المجال','المدى','ملاحظة'],[
+[T`\(mx+b\)`,T`\(\mathbb R\)`,T`\(\mathbb R\)`,'مستقيم'],[T`\(x^2\)`,T`\(\mathbb R\)`,T`\([0,\infty)\)`,'قطع مكافئ، زوجية'],[T`\(x^3\)`,T`\(\mathbb R\)`,T`\(\mathbb R\)`,'فردية'],[T`\(|x|\)`,T`\(\mathbb R\)`,T`\([0,\infty)\)`,'شكل V'],[T`\(\sqrt x\)`,T`\([0,\infty)\)`,T`\([0,\infty)\)`,'نصف قطع مكافئ'],[T`\(1/x\)`,T`\(x\neq0\)`,T`\(y\neq0\)`,'خطا تقارب x=0 وy=0'],[T`\(e^x\)`,T`\(\mathbb R\)`,T`\((0,\infty)\)`,'نمو أسي'],[T`\(\ln x\)`,T`\((0,\infty)\)`,T`\(\mathbb R\)`,T`معكوس \(e^x\)`],[T`\(\sin x\)`,T`\(\mathbb R\)`,T`\([-1,1]\)`,T`دورتها \(2\pi\)`],[T`\(\tan x\)`,T`\(x\neq\frac\pi2+k\pi\)`,T`\(\mathbb R\)`,T`دورتها \(\pi\)`]])],
+['التحويلات',tbl(['التحويل','أثره'],[[T`\(f(x)+k\)`,'إزاحة للأعلى بمقدار k'],[T`\(f(x-h)\)`,'إزاحة لليمين بمقدار h (عكس الإشارة!)'],[T`\(a\,f(x)\)`,'تمدد رأسي، وإذا a سالب انعكاس حول محور x'],[T`\(f(bx)\)`,'انضغاط أفقي بمعامل 1/b، وإذا b سالب انعكاس حول محور y']])],
+['التركيب والمعكوس',eq(T`(f\circ g)(x)=f(g(x))`)+T`<p><b>المعكوس</b> \(f^{-1}\) موجود إذا الدالة واحد لواحد (اختبار الخط الأفقي). لإيجاده بدّل \(x\) و\(y\) وحل لـ \(y\). رسمه انعكاس حول \(y=x\).</p>`+ex('مثال:',T`\(f(x)=2x+3\Rightarrow f^{-1}(x)=\dfrac{x-3}2\)`)],
+['الزوجية والفردية',ul([T`<b>زوجية</b>: \(f(-x)=f(x)\)، متناظرة حول محور y (مثل \(x^2,\ \cos x\))`,T`<b>فردية</b>: \(f(-x)=-f(x)\)، متناظرة حول نقطة الأصل (مثل \(x^3,\ \sin x\))`])+tip(T`هاي الخاصية توفر عليك حساب: \(\int_{-a}^{a}f=0\) للفردية، و \(2\int_0^a f\) للزوجية.`)]
+]);
+
+add('prep','eqtypes','أنواع المعادلات وشلون تميزها','انواع المعادلات تمييز خطية تربيعية كسرية جذرية مطلقة اسية لوغاريتمية مثلثية حلول دخيلة',
+T`أول سؤال قبل الحل: شنو نوع هاي المعادلة؟ اكتب أي معادلة بالمختبر، فيعرّفك نوعها وطريقتها ويرسم حلولها.`,'eqsolver',[
+['بطاقات الأنواع',methods([
+{n:'خطية',f:T`ax+b=0`,s:'أعلى أس للمجهول = 1',h:'اعزل المجهول',e:T`\(3x-7=8\Rightarrow x=5\)`},
+{n:'تربيعية',f:T`ax^2+bx+c=0`,s:'أعلى أس = 2',h:'تحليل، إكمال مربع، أو القانون العام',e:T`\(x^2-5x+6=0\Rightarrow2,3\)`},
+{n:'كثيرة حدود (تكعيبية فما فوق)',f:T`a_nx^n+\dots+a_0=0`,s:'أعلى أس ≥ 3',h:'جرّب الجذور النسبية ± (قواسم الثابت ÷ قواسم المعامل الرئيسي)، وبعدها قسمة تركيبية',e:T`\(x^3-6x^2+11x-6=0\Rightarrow1,2,3\)`},
+{n:'كسرية (نسبية)',f:T`\frac{P(x)}{Q(x)}=k`,s:'المجهول بالمقام',h:'اضرب بالمقام المشترك، حل، واستبعد اللي يصفّر المقام',e:T`\(\frac{x+1}{x-2}=3\Rightarrow x=3.5\)`},
+{n:'جذرية',f:T`\sqrt{g(x)}=h(x)`,s:'المجهول تحت جذر',h:'اعزل الجذر، ربّع الطرفين، و<b>تحقق</b> لأن التربيع يجيب حلول دخيلة',e:T`\(\sqrt{x+3}=x-3\Rightarrow x=6\) (و x=1 دخيل)`},
+{n:'قيمة مطلقة',f:T`|g(x)|=k`,s:'المجهول داخل |…|',h:T`حالتان: \(g=k\) أو \(g=-k\)`,e:T`\(|x-2|=5\Rightarrow7,-3\)`},
+{n:'أسية',f:T`a^{g(x)}=b`,s:'المجهول بالأس',h:'وحّد الأساس، أو خذ لوغاريتم الطرفين',e:T`\(2^{x+1}=16\Rightarrow x=3\)`},
+{n:'لوغاريتمية',f:T`\log_a g(x)=c`,s:'المجهول داخل لوغاريتم',h:T`حوّلها للصيغة الأسية \(g(x)=a^c\)، وتأكد إن الداخل موجب`,e:T`\(\log_2(x-1)=3\Rightarrow x=9\)`},
+{n:'مثلثية',f:T`\sin x=k`,s:'المجهول داخل دالة مثلثية',h:T`اعزل الدالة، أوجد الزاوية المرجعية، وأضف الدورة \(2\pi k\) لأن الحلول لا نهائية`,e:T`\(2\sin x=1\Rightarrow x=\frac\pi6+2\pi k,\ \frac{5\pi}6+2\pi k\)`},
+{n:'نظام معادلات',s:'أكثر من مجهول وأكثر من معادلة',h:'التعويض، الحذف، أو المصفوفات',e:T`\(x+y=5,\ x-y=1\Rightarrow(3,2)\)`},
+{n:'متباينة',s:'بدل = تجي ‎< أو >',h:'مثل المعادلة، بس اقلب الإشارة عند الضرب بسالب. للكسرية والتربيعية استخدم جدول الإشارات',e:T`\(x^2-4\lt0\Rightarrow-2\lt x\lt2\)`},
+{n:'تفاضلية',f:T`y'=ky`,s:'المجهول دالة كاملة، والمعادلة بيها مشتقتها',h:'لها قسم خاص بالتفاضل والتكامل',e:T`\(y=Ce^{kx}\)`}])],
+['جدول الإشارات للمتباينات',ol(['انقل كل الحدود لطرف واحد حتى يصير الطرف الثاني صفر','أوجد أصفار البسط والمقام','قسّم خط الأعداد على هاي النقاط، واختبر إشارة كل فترة','اختر الفترات اللي تحقق المطلوب، ولا تدخل أصفار المقام أبداً'])+ex('مثال:',T`\(\frac{x-1}{x+2}\ge0\): النقاط −2 و 1، والحل \((-\infty,-2)\cup[1,\infty)\)`)]
+]);
+
+add('prep','poly','كثيرات الحدود والقسمة','كثيرة حدود قسمة مطولة تركيبية نظرية الباقي العامل جذور نسبية',
+T`أدوات تنزيل درجة كثيرة الحدود لحد ما توصل لتربيعية تعرف تحلها.`,null,[
+['نظرية الباقي ونظرية العامل',eq(T`P(x)\div(x-a)\ \Rightarrow\ \text{الباقي}=P(a)`,T`P(a)=0\iff(x-a)\ \text{عامل من عوامل }P`)],
+['الجذور النسبية',T`<p>إذا \(\frac pq\) جذر نسبي فإن p يقسم الحد الثابت و q يقسم المعامل الرئيسي.</p>`+ex('مثال:',T`\(P(x)=2x^3-3x^2-11x+6\): المرشحون \(\pm1,\pm2,\pm3,\pm6,\pm\tfrac12,\pm\tfrac32\). نلكي \(P(3)=0\)، فنقسم على \(x-3\) ونحصل \(2x^2+3x-2=(2x-1)(x+2)\)، والجذور \(3,\ \tfrac12,\ -2\)`)],
+['القسمة التركيبية',T`<p>للقسمة على \(x-a\): اكتب المعاملات، نزّل الأول، اضربه بـ a وأضفه للي بعده، وكرر. آخر رقم هو الباقي.</p>`+ex('قسمة',T`\(x^3-6x^2+11x-6\) على \(x-1\): المعاملات 1، −6، 11، −6 تنطي 1، −5، 6، والباقي 0، يعني \(x^2-5x+6\)`)]
+]);
+
+add('prep','explog','الأسس واللوغاريتمات','لوغاريتم ln e اساس طبيعي قوانين تغيير الاساس نمو تحلل نصف عمر',
+T`اللوغاريتم هو عكس الأس: \(\log_a b\) = "شكد لازم أرفع a حتى أحصل b؟"`,null,[
+['التعريف',eq(T`\log_a b=c\iff a^c=b\qquad(a\gt0,\ a\neq1,\ b\gt0)`)+T`<p>\(\ln x=\log_e x\) بحيث \(e\approx2.71828\)، و \(\log x=\log_{10}x\).</p>`],
+['القوانين',tbl(['القانون','الصيغة'],[['الضرب',T`\(\log(xy)=\log x+\log y\)`],['القسمة',T`\(\log\frac xy=\log x-\log y\)`],['القوة',T`\(\log x^n=n\log x\)`],['تغيير الأساس',T`\(\log_a b=\dfrac{\ln b}{\ln a}\)`],['خاصيتان',T`\(\log_a 1=0,\ \log_a a=1,\ a^{\log_a x}=x\)`]])+warn(T`\(\log(x+y)\neq\log x+\log y\)`)],
+['حل المعادلات',ex('أسية:',T`\(3^x=20\Rightarrow x=\dfrac{\ln20}{\ln3}\approx2.727\)`)+ex('لوغاريتمية:',T`\(\ln x+\ln(x-1)=\ln6\Rightarrow x(x-1)=6\Rightarrow x=3\) (و −2 مرفوض لأن داخل ln لازم يكون موجب)`)],
+['النمو والتحلل',eq(T`N(t)=N_0e^{kt}\qquad t_{1/2}=\frac{\ln2}{|k|}`)+T`<p>إذا k موجب فهو نمو، وإذا سالب فهو تحلل. ونفس هذا يطلع كحل لمعادلة تفاضلية بسيطة \(N'=kN\).</p>`]
+]);
+
+add('prep','trig','حساب المثلثات','جيب جيب تمام ظل راديان دائرة الوحدة متطابقات قانون الجيوب جيب التمام ضعف الزاوية',
+T`حرّك الزاوية على دائرة الوحدة وشوف الجيب وجيب التمام يتولدون.`,'unitcircle',[
+['النسب والراديان',eq(T`\sin\theta=\frac{\text{المقابل}}{\text{الوتر}},\ \cos\theta=\frac{\text{المجاور}}{\text{الوتر}},\ \tan\theta=\frac{\sin\theta}{\cos\theta}`,T`\pi\ \text{rad}=180^\circ`)+tbl(['θ','0','30°','45°','60°','90°'],[['sin','0','½',T`\(\tfrac{\sqrt2}2\)`,T`\(\tfrac{\sqrt3}2\)`,'1'],['cos','1',T`\(\tfrac{\sqrt3}2\)`,T`\(\tfrac{\sqrt2}2\)`,'½','0'],['tan','0',T`\(\tfrac1{\sqrt3}\)`,'1',T`\(\sqrt3\)`,'∞']],'')],
+['المتطابقات الأساسية',eq(T`\sin^2\theta+\cos^2\theta=1,\quad1+\tan^2\theta=\sec^2\theta,\quad1+\cot^2\theta=\csc^2\theta`,T`\sin(a\pm b)=\sin a\cos b\pm\cos a\sin b`,T`\cos(a\pm b)=\cos a\cos b\mp\sin a\sin b`,T`\sin2\theta=2\sin\theta\cos\theta,\quad\cos2\theta=\cos^2\theta-\sin^2\theta=1-2\sin^2\theta`,T`\sin^2\theta=\frac{1-\cos2\theta}2,\quad\cos^2\theta=\frac{1+\cos2\theta}2`)+tip('آخر متطابقتين (نصف الزاوية) هم مفتاح تكامل القوى الزوجية للجيب وجيب التمام.')],
+['حل المثلثات',eq(T`\text{الجيوب: }\frac a{\sin A}=\frac b{\sin B}=\frac c{\sin C}=2R`,T`\text{جيب التمام: }c^2=a^2+b^2-2ab\cos C`)+T`<p>قانون جيب التمام هو تعميم لفيثاغورس، لأن \(\cos90^\circ=0\).</p>`],
+['الرسوم والدورات',T`<p>\(y=A\sin(Bx-C)+D\): السعة |A|، والدورة \(2\pi/|B|\)، والإزاحة الطورية \(C/B\)، والإزاحة الرأسية D.</p>`]
+]);
+
+add('prep','sequences','المتتابعات والمتسلسلات والاستقراء','متتابعة حسابية هندسية مجموع سيجما متسلسلة لانهائية استقراء رياضي',
+T`أنماط الأعداد ومجاميعها، وهي البوابة لمتسلسلات تايلور وفورييه.`,null,[
+['الحسابية والهندسية',tbl(['','الحسابية (فرق ثابت d)','الهندسية (نسبة ثابتة r)'],[['الحد العام',T`\(a_n=a_1+(n-1)d\)`,T`\(a_n=a_1r^{n-1}\)`],['مجموع n حد',T`\(S_n=\tfrac n2(a_1+a_n)\)`,T`\(S_n=a_1\dfrac{1-r^n}{1-r}\)`],['المجموع اللانهائي','يتباعد (إذا d≠0)',T`\(S_\infty=\dfrac{a_1}{1-r},\ |r|\lt1\)`]])],
+['مجاميع مشهورة',eq(T`\sum_{k=1}^n k=\frac{n(n+1)}2,\quad\sum_{k=1}^n k^2=\frac{n(n+1)(2n+1)}6,\quad\sum_{k=1}^n k^3=\left(\frac{n(n+1)}2\right)^2`)],
+['الاستقراء الرياضي',ol(['أثبت العبارة عند n = 1','افترض صحتها عند n = k','أثبت صحتها عند n = k + 1 باستخدام الفرض'])+tip('مثل أحجار الدومينو: الأول يوقع، وكل حجر يوقّع اللي بعده، فكلها توقع.')]
+]);
+
+add('prep','combinatorics','العد والاحتمالات وذات الحدين','مضروب تباديل توافيق باسكال ذات الحدين احتمال شرطي مستقل بايز توزيع',
+T`طرق العد الذكي، وقوانين الاحتمال اللي تتبنى عليها الإحصاء.`,null,[
+['التباديل والتوافيق',eq(T`n!=n(n-1)\cdots1,\qquad P(n,r)=\frac{n!}{(n-r)!},\qquad\binom nr=\frac{n!}{r!(n-r)!}`)+tip('التباديل الترتيب بيها مهم (رئيس ونائب)، والتوافيق الترتيب ما مهم (لجنة).')],
+['نظرية ذات الحدين',eq(T`(a+b)^n=\sum_{k=0}^n\binom nk a^{n-k}b^k,\qquad T_{k+1}=\binom nk a^{n-k}b^k`)+T`<p>المعاملات هي صفوف مثلث باسكال: 1، 1 1، 1 2 1، 1 3 3 1…</p>`],
+['قوانين الاحتمال',tbl(['القانون','الصيغة'],[['الجمع',T`\(P(A\cup B)=P(A)+P(B)-P(A\cap B)\)`],['الشرطي',T`\(P(A|B)=\dfrac{P(A\cap B)}{P(B)}\)`],['الاستقلال',T`\(P(A\cap B)=P(A)P(B)\)`],['بايز',T`\(P(A|B)=\dfrac{P(B|A)P(A)}{P(B)}\)`]])],
+['التوزيعات الأساسية',tbl(['التوزيع','الاحتمال','التوقع والتباين'],[['ذو الحدين',T`\(\binom nk p^k(1-p)^{n-k}\)`,T`\(np,\ np(1-p)\)`],['بواسون',T`\(\dfrac{\lambda^ke^{-\lambda}}{k!}\)`,T`\(\lambda,\ \lambda\)`],['الطبيعي',T`\(\dfrac1{\sigma\sqrt{2\pi}}e^{-\frac{(x-\mu)^2}{2\sigma^2}}\)`,T`\(\mu,\ \sigma^2\)`]])+tip('قاعدة 68-95-99.7: ضمن 1 و2 و3 انحرافات معيارية من الوسط بالتوزيع الطبيعي.')]
+]);
+
+add('prep','complex','الأعداد المركبة','عدد مركب تخيلي i مرافق مقياس سعة قطبية ديموافر اويلر جذور',
+T`\(i=\sqrt{-1}\) تفتح حلولاً للمعادلات اللي ماكو إلها حل حقيقي، وتبسّط الاهتزازات والكهرباء.`,'complex',[
+['العمليات',eq(T`z=a+bi,\quad \bar z=a-bi,\quad |z|=\sqrt{a^2+b^2},\quad z\bar z=|z|^2`)+ex('القسمة:',T`\(\dfrac{1+2i}{3-i}=\dfrac{(1+2i)(3+i)}{9+1}=\dfrac{1+7i}{10}\)`)+tip(T`قوى i تتكرر كل 4: \(i,\,-1,\,-i,\,1\).`)],
+['الصيغة القطبية وأويلر',eq(T`z=r(\cos\theta+i\sin\theta)=re^{i\theta},\quad r=|z|,\ \theta=\arg z`,T`e^{i\pi}+1=0`)],
+['ديموافر والجذور',eq(T`z^n=r^ne^{in\theta}`,T`\sqrt[n]z=\sqrt[n]r\,e^{i\frac{\theta+2\pi k}n},\quad k=0,\dots,n-1`)+T`<p>الجذور النونية تتوزع بانتظام على دائرة، وتشكّل مضلعاً منتظماً (شوفها بالمختبر).</p>`]
+]);
+
+add('prep','matrices','المصفوفات والمحددات','مصفوفة محدد معكوس ضرب مصفوفات كرامر مصفوفة الوحدة مدورة',
+T`أداة لحل الأنظمة الكبيرة، وأساس الجبر الخطي. احسب المحدد والمعكوس بالمختبر.`,'matrix',[
+['العمليات',ul(['الجمع عنصراً بعنصر، ولازم نفس الأبعاد',T`الضرب: \((AB)_{ij}=\sum_k a_{ik}b_{kj}\)، ويحتاج عدد أعمدة A = عدد صفوف B`,T`<b>الضرب ما تبديلي</b>: \(AB\neq BA\) غالباً`,T`المدوّرة: \((AB)^T=B^TA^T\)`])],
+['المحدد',eq(T`\begin{vmatrix}a&b\\c&d\end{vmatrix}=ad-bc`,T`\begin{vmatrix}a&b&c\\d&e&f\\g&h&i\end{vmatrix}=a(ei-fh)-b(di-fg)+c(dh-eg)`)+ul([T`\(\det(AB)=\det A\det B\)`,'تبديل صفين يقلب إشارة المحدد',T`إذا \(\det A=0\) فالمصفوفة منفردة وما إلها معكوس`])],
+['المعكوس وكرامر',eq(T`A^{-1}=\frac1{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix},\qquad A\mathbf x=\mathbf b\Rightarrow\mathbf x=A^{-1}\mathbf b`,T`x_i=\frac{\det A_i}{\det A}`)+T`<p>\(A_i\) = المصفوفة بعد ما نبدل العمود i بعمود الثوابت b.</p>`]
+]);
+
+add('prep','vectors','المتجهات','متجه ضرب قياسي اتجاهي زاوية اسقاط مقدار وحدة',
+T`كميات بإلها مقدار واتجاه، مثل القوة والسرعة.`,null,[
+['الأساسيات',eq(T`\mathbf v=\langle v_1,v_2,v_3\rangle,\quad|\mathbf v|=\sqrt{v_1^2+v_2^2+v_3^2},\quad\hat{\mathbf v}=\frac{\mathbf v}{|\mathbf v|}`)],
+['الضرب القياسي (Dot)',eq(T`\mathbf a\cdot\mathbf b=a_1b_1+a_2b_2+a_3b_3=|\mathbf a||\mathbf b|\cos\theta`)+ul(['يساوي صفر إذا المتجهان متعامدان',T`الإسقاط: \(\operatorname{proj}_{\mathbf b}\mathbf a=\dfrac{\mathbf a\cdot\mathbf b}{|\mathbf b|^2}\mathbf b\)`,T`الشغل \(W=\mathbf F\cdot\mathbf d\)`])],
+['الضرب الاتجاهي (Cross)',eq(T`\mathbf a\times\mathbf b=\begin{vmatrix}\mathbf i&\mathbf j&\mathbf k\\a_1&a_2&a_3\\b_1&b_2&b_3\end{vmatrix},\qquad|\mathbf a\times\mathbf b|=|\mathbf a||\mathbf b|\sin\theta`)+ul(['الناتج عمودي على الاثنين (قاعدة اليد اليمنى)','مقداره = مساحة متوازي الأضلاع',T`العزم \(\boldsymbol\tau=\mathbf r\times\mathbf F\)`,T`الضرب الثلاثي \(\mathbf a\cdot(\mathbf b\times\mathbf c)\) = حجم متوازي السطوح`])],
+['المستقيم والمستوي في الفضاء',eq(T`\text{مستقيم: }\mathbf r=\mathbf r_0+t\mathbf v\qquad\text{مستوي: }a(x-x_0)+b(y-y_0)+c(z-z_0)=0`)+T`<p>بحيث \(\langle a,b,c\rangle\) هو المتجه العمودي على المستوي.</p>`]
+]);
+
+add('prep','conics','القطوع المخروطية','دائرة قطع مكافئ ناقص زائد بؤرة دليل اختلاف مركزي',
+T`أربع منحنيات تطلع من قطع مخروط بمستوي، والاختلاف المركزي e يميز بينهم.`,'conic',[
+['المعادلات القياسية',tbl(['القطع','المعادلة','e','ملاحظات'],[
+['الدائرة',T`\((x-h)^2+(y-k)^2=r^2\)`,'0','المركز (h,k)'],
+['المكافئ',T`\(y^2=4px\)`,'1',T`البؤرة \((p,0)\)، والدليل \(x=-p\)`],
+['الناقص',T`\(\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1\)`,T`\(\lt1\)`,T`\(c^2=a^2-b^2\)، والبؤرتان \((\pm c,0)\)`],
+['الزائد',T`\(\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1\)`,T`\(\gt1\)`,T`\(c^2=a^2+b^2\)، والتقارب \(y=\pm\frac bax\)`]])],
+['شلون تميزها من المعادلة العامة',T`<p>\(Ax^2+Cy^2+Dx+Ey+F=0\) (بدون حد xy):</p>`+ul([T`A = C ← دائرة`,T`A أو C صفر (واحد منهم بس) ← قطع مكافئ`,T`A و C بنفس الإشارة ← ناقص`,T`A و C بإشارتين مختلفتين ← زائد`])+tip('إكمال المربع يحوّل المعادلة العامة للقياسية ويطلّع المركز.')],
+['التعريف بالبؤرة',ul(['الناقص: مجموع البعدين عن البؤرتين ثابت = 2a (مدارات الكواكب)','الزائد: الفرق بين البعدين ثابت = 2a','المكافئ: البعد عن البؤرة = البعد عن الدليل (الصحون اللاقطة)'])]
+]);
+/* ================= التفاضل والتكامل ================= */
+add('calc','limits','النهايات والاتصال','نهاية اقتراب يمين يسار عدم تعيين صفر على صفر لانهاية لوبيتال اتصال انقطاع',
+T`النهاية تجاوب على سؤال: لمن x تقترب من a، الدالة لوين تروح؟ اختار مثال بالمختبر وشوف جدول الاقتراب من الجهتين.`,'limit',[
+['الفكرة والتعريف',eq(T`\lim_{x\to a}f(x)=L\iff\lim_{x\to a^-}f(x)=\lim_{x\to a^+}f(x)=L`)+T`<p>النهاية ما تهتم بقيمة الدالة <b>عند</b> a، تهتم بقيمها <b>قرب</b> a. التعريف الدقيق (ε-δ): لكل \(\varepsilon\gt0\) يوجد \(\delta\gt0\) بحيث \(0\lt|x-a|\lt\delta\Rightarrow|f(x)-L|\lt\varepsilon\).</p>`],
+['خطوات الحساب',ol([T`<b>عوّض مباشرة.</b> إذا طلع رقم فهو الجواب`,T`إذا طلع \(\frac00\): حلّل واختصر، أو اضرب بالمرافق، أو استخدم لوبيتال`,T`إذا طلع \(\frac k0\): النهاية ±∞ أو غير موجودة، فافحص الجهتين`,T`عند \(x\to\infty\) للكسور: قسّم على أعلى أس بالمقام`])],
+['صيغ عدم التعيين وطرقها',tbl(['الصيغة','الطريقة'],[[T`\(\frac00\)`,'تحليل، مرافق، لوبيتال، نهايات خاصة'],[T`\(\frac\infty\infty\)`,'قسمة على أعلى أس، أو لوبيتال'],[T`\(0\cdot\infty\)`,T`حوّلها لكسر: \(fg=\dfrac{f}{1/g}\)`],[T`\(\infty-\infty\)`,'وحّد المقامات أو اضرب بالمرافق'],[T`\(1^\infty,\ 0^0,\ \infty^0\)`,T`خذ ln: \(\lim f^g=e^{\lim g\ln f}\)`]])],
+['قاعدة لوبيتال',eq(T`\lim_{x\to a}\frac{f(x)}{g(x)}=\lim_{x\to a}\frac{f'(x)}{g'(x)}\quad\text{(فقط لصيغة }\tfrac00\text{ أو }\tfrac\infty\infty)`)+warn('مو قاعدة القسمة! نشتق البسط لحاله والمقام لحاله.')],
+['نهايات خاصة',eq(T`\lim_{x\to0}\frac{\sin x}x=1,\quad\lim_{x\to0}\frac{1-\cos x}{x^2}=\frac12,\quad\lim_{x\to\infty}\left(1+\frac1x\right)^x=e,\quad\lim_{x\to0}\frac{e^x-1}x=1`)+T`<p>ونهاية الكسر عند ∞: إذا درجة البسط أصغر فالنهاية 0، وإذا تساوت فهي نسبة المعاملات الرئيسية، وإذا كانت أكبر فهي ±∞.</p>`],
+['الاتصال',T`<p>f متصلة عند a إذا: \(f(a)\) معرّفة، والنهاية موجودة، و\(\lim_{x\to a}f(x)=f(a)\).</p>`+tbl(['نوع الانقطاع','الوصف','مثال'],[['قابل للإزالة','النهاية موجودة لكن ≠ f(a) أو f(a) مو معرّفة',T`\(\frac{x^2-1}{x-1}\) عند 1`],['قفزة','النهايتان من الجهتين مختلفتان',T`\(\frac{|x|}x\) عند 0`],['لا نهائي','خط تقارب رأسي',T`\(\frac1x\) عند 0`]])+tip('مبرهنة القيمة الوسطية: إذا الدالة متصلة على [a,b] وتغيرت إشارتها، فإلها جذر بالنص. على هاي الفكرة يشتغل التنصيف العددي.')]
+]);
+
+add('calc','derivative','المشتقة: التعريف والمعنى','مشتقة تعريف ميل مماس قاطع معدل تغير لحظي h',
+T`المشتقة = ميل المماس = معدل التغير اللحظي. صغّر h بالمختبر وشوف القاطع يصير مماس.`,'secant',[
+['التعريف',eq(T`f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}h`)+T`<p>الكسر هو ميل القاطع بين نقطتين، ولما h تقترب من الصفر يصير ميل المماس. الرموز: \(f'(x)=\frac{dy}{dx}=\frac{d}{dx}f=\dot y\) (بالفيزياء للزمن).</p>`+ex('من التعريف:',T`\(f=x^2\Rightarrow\dfrac{(x+h)^2-x^2}{h}=\dfrac{2xh+h^2}h=2x+h\to2x\)`)],
+['المعنى الفيزيائي والهندسي',ul(['الموقع s(t) ← السرعة s′ ← التعجيل s″','معادلة المماس عند a: \\(y=f(a)+f\'(a)(x-a)\\)','التقريب الخطي: \\(f(a+\\Delta x)\\approx f(a)+f\'(a)\\Delta x\\)'.replace(/\\\\/g,'\\')])],
+['متى ما تكون الدالة قابلة للاشتقاق',ul(['عند الزاوية الحادة: |x| عند 0','عند الانقطاع','عند المماس العمودي: \\(\\sqrt[3]x\\) عند 0'.replace(/\\\\/g,'\\')])+tip('كل دالة قابلة للاشتقاق متصلة، بس مو كل متصلة قابلة للاشتقاق.')]
+]);
+
+add('calc','rules','قواعد الاشتقاق وجدول المشتقات','قاعدة ضرب قسمة سلسلة اشتقاق ضمني لوغاريتمي مشتقات عليا جدول',
+T`القواعد اللي تخليك تشتق أي دالة بدون الرجوع للتعريف.`,null,[
+['القواعد',tbl(['القاعدة','الصيغة'],[['الثابت',T`\((c)'=0\)`],['القوة',T`\((x^n)'=nx^{n-1}\)`],['الجمع والمضاعف',T`\((af+bg)'=af'+bg'\)`],['الضرب',T`\((fg)'=f'g+fg'\)`],['القسمة',T`\(\left(\dfrac fg\right)'=\dfrac{f'g-fg'}{g^2}\)`],['السلسلة',T`\(\big(f(g(x))\big)'=f'(g(x))\,g'(x)\)`],['المعكوس',T`\((f^{-1})'(y)=\dfrac1{f'(x)}\)`]])+ex('سلسلة:',T`\(\dfrac{d}{dx}\sin(x^3)=\cos(x^3)\cdot3x^2\)`)],
+['جدول المشتقات',tbl(['f(x)',"f′(x)",'f(x)',"f′(x)"],[[T`\(\sin x\)`,T`\(\cos x\)`,T`\(e^x\)`,T`\(e^x\)`],[T`\(\cos x\)`,T`\(-\sin x\)`,T`\(a^x\)`,T`\(a^x\ln a\)`],[T`\(\tan x\)`,T`\(\sec^2x\)`,T`\(\ln x\)`,T`\(\frac1x\)`],[T`\(\cot x\)`,T`\(-\csc^2x\)`,T`\(\log_ax\)`,T`\(\frac1{x\ln a}\)`],[T`\(\sec x\)`,T`\(\sec x\tan x\)`,T`\(\arcsin x\)`,T`\(\frac1{\sqrt{1-x^2}}\)`],[T`\(\csc x\)`,T`\(-\csc x\cot x\)`,T`\(\arctan x\)`,T`\(\frac1{1+x^2}\)`],[T`\(\sqrt x\)`,T`\(\frac1{2\sqrt x}\)`,T`\(\sinh x\)`,T`\(\cosh x\)`]],'')],
+['الاشتقاق الضمني',T`<p>إذا y مو معزولة، اشتق الطرفين وعامل y كدالة بـ x، يعني كل ما تشتق y اضرب بـ y′.</p>`+ex('مثال:',T`\(x^2+y^2=25\Rightarrow2x+2yy'=0\Rightarrow y'=-\dfrac xy\)`)],
+['الاشتقاق اللوغاريتمي',T`<p>للدوال مثل \(x^x\) أو حاصل ضرب طويل: خذ ln للطرفين بعدين اشتق.</p>`+ex('مثال:',T`\(y=x^x\Rightarrow\ln y=x\ln x\Rightarrow\dfrac{y'}y=\ln x+1\Rightarrow y'=x^x(\ln x+1)\)`)],
+['المشتقات العليا',T`<p>\(f''\) تقيس التقعر (تغير الميل)، و \(f^{(n)}\) هي المشتقة رقم n. مثال: \((\sin x)^{(4)}=\sin x\).</p>`]
+]);
+
+add('calc','derivapps','تطبيقات التفاضل','قيم عظمى صغرى نقطة حرجة تقعر انقلاب رسم منحني تحسين معدلات مرتبطة نيوتن القيمة المتوسطة',
+T`ارسم أي دالة ووياها \(f'\) و \(f''\)، وشوف الجذور والقمم والقيعان تطلع تلقائياً.`,'plotter',[
+['الدراسة الكاملة لدالة',ol(['المجال والتقاطع مع المحاور','خطوط التقارب: الرأسية من أصفار المقام، والأفقية والمائلة من النهاية عند ∞',T`\(f'\): النقاط الحرجة (\(f'=0\) أو غير معرّفة)، والتزايد (\(f'\gt0\)) والتناقص (\(f'\lt0\))`,T`\(f''\): التقعر (\(f''\gt0\) للأعلى ∪، و \(f''\lt0\) للأسفل ∩)، ونقاط الانقلاب`,'ارسم'])],
+['اختبارات القيم القصوى',tbl(['الاختبار','النتيجة'],[['المشتقة الأولى','إشارة f′ تتحول من + إلى − فهي عظمى، ومن − إلى + فهي صغرى'],['المشتقة الثانية',T`\(f'(c)=0\) و \(f''(c)\gt0\) صغرى، و \(f''(c)\lt0\) عظمى، و \(=0\) ما يحسم`],['على فترة مغلقة','قارن f عند النقاط الحرجة وعند الطرفين']])],
+['مسائل التحسين (Optimization)',ol(['ارسم وسمِّ المتغيرات','اكتب الدالة اللي تريد تكبّرها أو تصغّرها','استخدم القيد حتى تخليها بمتغير واحد','اشتق وساوِ بالصفر، وتحقق إنها عظمى أو صغرى'])+ex('مثال:',T`سياج طوله 40 م لمستطيل: \(A=x(20-x)\Rightarrow A'=20-2x=0\Rightarrow x=10\)، يعني مربع مساحته 100 م²`)],
+['المعدلات المرتبطة',T`<p>اشتق العلاقة بالنسبة للزمن t.</p>`+ex('مثال:',T`بالون كروي: \(V=\frac43\pi r^3\Rightarrow\dfrac{dV}{dt}=4\pi r^2\dfrac{dr}{dt}\)`)],
+['مبرهنات مهمة',ul([T`<b>رول</b>: إذا \(f(a)=f(b)\) فيوجد c بالنص فيه \(f'(c)=0\)`,T`<b>القيمة المتوسطة</b>: \(f'(c)=\dfrac{f(b)-f(a)}{b-a}\)`,T`<b>نيوتن-رافسون</b>: \(x_{n+1}=x_n-\dfrac{f(x_n)}{f'(x_n)}\)، وهو موجود بالطرق العددية`])]
+]);
+
+add('calc','integral','التكامل والمساحة','تكامل محدد غير محدد مشتقة عكسية ريمان مستطيلات النظرية الاساسية مساحة',
+T`التكامل = تجميع شرائح صغيرة جداً. زيّد عدد المستطيلات بالمختبر وشوف التقريب يقترب من المساحة الحقيقية.`,'riemann',[
+['غير المحدد والمحدد',eq(T`\int f(x)\,dx=F(x)+C\iff F'(x)=f(x)`,T`\int_a^bf(x)\,dx=\lim_{n\to\infty}\sum_{i=1}^nf(x_i^*)\Delta x`)+tip('المساحة تحت محور x تنحسب سالبة. إذا تريد المساحة الهندسية، قسّم عند الجذور وخذ القيمة المطلقة.')],
+['النظرية الأساسية للتفاضل والتكامل',eq(T`\int_a^bf(x)\,dx=F(b)-F(a),\qquad\frac{d}{dx}\int_a^{x}f(t)\,dt=f(x)`)+T`<p>هاي النظرية تربط الاثنين: التكامل عكس الاشتقاق.</p>`],
+['جدول التكاملات الأساسية',tbl(['التكامل','الناتج'],[[T`\(\int x^n\,dx\)`,T`\(\frac{x^{n+1}}{n+1}+C,\ n\neq-1\)`],[T`\(\int\frac1x\,dx\)`,T`\(\ln|x|+C\)`],[T`\(\int e^{ax}dx\)`,T`\(\frac1ae^{ax}+C\)`],[T`\(\int a^x\,dx\)`,T`\(\frac{a^x}{\ln a}+C\)`],[T`\(\int\sin x\,dx\)`,T`\(-\cos x+C\)`],[T`\(\int\cos x\,dx\)`,T`\(\sin x+C\)`],[T`\(\int\sec^2x\,dx\)`,T`\(\tan x+C\)`],[T`\(\int\tan x\,dx\)`,T`\(-\ln|\cos x|+C\)`],[T`\(\int\sec x\,dx\)`,T`\(\ln|\sec x+\tan x|+C\)`],[T`\(\int\frac{dx}{a^2+x^2}\)`,T`\(\frac1a\arctan\frac xa+C\)`],[T`\(\int\frac{dx}{\sqrt{a^2-x^2}}\)`,T`\(\arcsin\frac xa+C\)`],[T`\(\int\frac{dx}{x^2-a^2}\)`,T`\(\frac1{2a}\ln\left|\frac{x-a}{x+a}\right|+C\)`]])],
+['الخواص',eq(T`\int_a^b(f\pm g)=\int_a^bf\pm\int_a^bg,\quad\int_a^bf=-\int_b^af,\quad\int_a^bf=\int_a^cf+\int_c^bf`)]
+]);
+
+add('calc','techniques','طرق التكامل بكل أنواعها','تعويض بالاجزاء LIATE جدولية كسور جزئية تعويض مثلثي متطابقات اكمال مربع معتل عددي اختيار الطريقة',
+T`جاوب على أسئلة المساعد حتى يوصلك للطريقة الصح، وبعدها اقرأ بطاقتها والمثال المحلول.`,'intwizard',[
+['الطرق',methods([
+{id:'m-basic',n:'1. مباشر أو بعد تبسيط',s:'يطابق الجدول بعد ما توزع أو تقسم أو تستخدم متطابقة',h:'بسّط بعدين طبّق الجدول',e:T`\(\int\frac{x^2+1}{x}dx=\int\left(x+\frac1x\right)dx=\frac{x^2}2+\ln|x|+C\)`},
+{id:'m-sub',n:'2. التعويض (u-substitution)',s:'تشوف دالة داخلية ومشتقتها (أو مضاعف منها) موجودة كمضروب',h:T`\(u=g(x),\ du=g'(x)dx\)، بدّل كلشي بـ u، كامل، وارجع لـ x. وبالمحدد غيّر الحدود أيضاً`,e:T`\(\int2x\cos(x^2)dx\): \(u=x^2\Rightarrow\int\cos u\,du=\sin(x^2)+C\)`},
+{id:'m-parts',n:'3. بالأجزاء',f:T`\int u\,dv=uv-\int v\,du`,s:'حاصل ضرب نوعين مختلفين: جبرية×أسية، جبرية×مثلثية، ln×أي شي، أسية×مثلثية',h:'اختار u حسب LIATE: لوغاريتمية ← مثلثية عكسية ← جبرية ← مثلثية ← أسية (اللي أولاً تصير u)',e:T`\(\int xe^xdx\): \(u=x,\ dv=e^xdx\Rightarrow xe^x-e^x+C\)`},
+{id:'m-tab',n:'3ب. الطريقة الجدولية',s:T`كثيرة حدود × (أسية أو جيب): \(\int x^3e^{x}dx\)`,h:'عمود: اشتق كثيرة الحدود لحد الصفر. عمود: كامل الثانية. واضرب قطرياً بإشارات + − + −',e:T`\(\int x^2e^xdx=e^x(x^2-2x+2)+C\)`},
+{id:'m-cyc',n:'3ج. الأجزاء الدورية',s:T`\(\int e^{ax}\sin bx\,dx\)`,h:'طبّق بالأجزاء مرتين، يرجع التكامل الأصلي، فتنقله للطرف الثاني وتقسم',e:T`\(\int e^x\sin x\,dx=\frac{e^x(\sin x-\cos x)}2+C\)`},
+{id:'m-pf',n:'4. الكسور الجزئية',s:'كسر نسبي (كثيرة حدود ÷ كثيرة حدود) والمقام يتحلل',h:T`إذا درجة البسط ≥ المقام اقسم أولاً. بعدين: \(\frac A{x-a}\) لكل عامل خطي، و \(\frac A{x-a}+\frac B{(x-a)^2}\) للمكرر، و \(\frac{Ax+B}{x^2+px+q}\) للتربيعي غير القابل للتحليل`,e:T`\(\int\frac{dx}{x^2-1}=\frac12\ln|x-1|-\frac12\ln|x+1|+C\)`},
+{id:'m-trigsub',n:'5. التعويض المثلثي',s:T`جذر بأحد الأشكال: \(\sqrt{a^2-x^2}\)، \(\sqrt{a^2+x^2}\)، \(\sqrt{x^2-a^2}\)`,h:T`بالترتيب: \(x=a\sin\theta\)، \(x=a\tan\theta\)، \(x=a\sec\theta\). ارسم مثلثاً حتى ترجع لـ x`,e:T`\(\int\sqrt{1-x^2}dx\): \(x=\sin\theta\Rightarrow\int\cos^2\theta\,d\theta=\frac12(\arcsin x+x\sqrt{1-x^2})+C\)`},
+{id:'m-trigpow',n:'6. قوى الدوال المثلثية',s:T`\(\int\sin^mx\cos^nx\,dx\) أو \(\tan^m\sec^n\)`,h:T`إذا أس واحد منهم فردي: احجز عاملاً واحداً وحوّل الباقي بـ \(\sin^2+\cos^2=1\) ثم عوّض. وإذا الاثنين زوجيين: استخدم نصف الزاوية`,e:T`\(\int\sin^3x\,dx=\int(1-\cos^2x)\sin x\,dx=-\cos x+\frac{\cos^3x}3+C\)`},
+{id:'m-sq',n:'7. إكمال المربع',s:'مقام تربيعي ما يتحلل، أو جذر لتربيعية',h:T`حوّل \(x^2+bx+c\) إلى \((x+\frac b2)^2+k\) وبعدها arctan أو تعويض مثلثي`,e:T`\(\int\frac{dx}{x^2+2x+5}=\frac12\arctan\frac{x+1}2+C\)`},
+{id:'m-rat',n:'8. تعويضات خاصة',s:T`جذور مثل \(\sqrt[n]{ax+b}\)، أو كسور بـ sin وcos`,h:T`\(u=\sqrt[n]{ax+b}\)، أو تعويض فايرشتراس \(t=\tan\frac x2\): \(\sin x=\frac{2t}{1+t^2},\ \cos x=\frac{1-t^2}{1+t^2},\ dx=\frac{2dt}{1+t^2}\)`},
+{id:'m-improper',n:'9. التكاملات المعتلة',s:'حد لا نهائي، أو الدالة تنفجر داخل الفترة',h:'بدّل الحد بمتغير t وخذ النهاية. إذا طلعت النهاية رقماً فالتكامل متقارب',e:T`\(\int_1^\infty\frac{dx}{x^2}=\lim_{t\to\infty}\left[-\frac1x\right]_1^t=1\)، و \(\int_1^\infty\frac{dx}{x^p}\) يتقارب إذا \(p\gt1\)`},
+{id:'m-num',n:'10. التكامل العددي',s:T`ما إله صيغة مغلقة، مثل \(\int e^{-x^2}dx\) و \(\int\frac{\sin x}x dx\)`,h:'شبه المنحرف أو سمبسون (شوف مختبر ريمان، وموضوع الطرق العددية)'}])],
+['أخطاء شائعة',ul(['نسيان + C','نسيان تغيير الحدود بعد التعويض بالمحدد',T`\(\int\frac1{x^2+1}dx\) هو arctan مو ln، لأن مشتقة المقام مو موجودة بالبسط`,T`\(\int f\cdot g\neq\int f\cdot\int g\)`])]
+]);
+
+add('calc','intapps','تطبيقات التكامل','مساحة بين منحنيين حجم دوران اقراص حلقات اصداف طول قوس قيمة متوسطة شغل مركز ثقل عزم',
+T`المساحات والحجوم والشغل ومراكز الثقل، كلها نفس الفكرة: جمّع شرائح صغيرة.`,null,[
+['القوانين',tbl(['التطبيق','القانون'],[['المساحة بين منحنيين',T`\(\int_a^b\big(f(x)-g(x)\big)dx\) (اللي فوق − اللي تحت)`],['حجم الدوران (أقراص)',T`\(V=\pi\int_a^bf(x)^2dx\)`],['الحلقات (Washers)',T`\(V=\pi\int_a^b(R^2-r^2)dx\)`],['الأصداف الأسطوانية',T`\(V=2\pi\int_a^bx\,f(x)\,dx\) (دوران حول محور y)`],['طول القوس',T`\(L=\int_a^b\sqrt{1+f'(x)^2}\,dx\)`],['مساحة سطح الدوران',T`\(S=2\pi\int_a^bf\sqrt{1+f'^2}\,dx\)`],['القيمة المتوسطة',T`\(\bar f=\dfrac1{b-a}\int_a^bf\,dx\)`],['الشغل',T`\(W=\int_a^bF(x)\,dx\)`],['مركز الثقل',T`\(\bar x=\dfrac{\int x\,dA}{\int dA}\)`],['عزم القصور',T`\(I=\int r^2\,dm\)`]])],
+['مثال: حجم الكرة',ex('',T`ندوّر \(y=\sqrt{r^2-x^2}\): \(V=\pi\int_{-r}^{r}(r^2-x^2)dx=\pi\left[r^2x-\frac{x^3}3\right]_{-r}^{r}=\frac43\pi r^3\)`)]
+]);
+
+add('calc','odeintro','المعادلات التفاضلية: شلون تميزها وتصنفها','معادلة تفاضلية تمييز رتبة درجة خطية غير خطية عادية جزئية متجانسة حل عام خاص',
+T`أهم سؤال: شلون أعرف إن هاي معادلة تفاضلية، وشنو نوعها؟ جرّب المصنّف بالأسفل.`,'odeclass',[
+['جبرية لو تفاضلية؟',tbl(['','المعادلة الجبرية','المعادلة التفاضلية'],[['المجهول','رقم (x)','دالة كاملة y(x)'],['تحتوي على','x، قوى، دوال',T`\(y',\ y'',\ \frac{dy}{dx},\ \frac{\partial u}{\partial t}\)`],['الحل',T`قيم مثل \(x=2\)`,T`دالة أو عائلة دوال مثل \(y=Ce^{2x}\)`],['التحقق','عوّض الرقم','عوّض الدالة ومشتقاتها بالمعادلة']])+tip('القاعدة الذهبية: إذا شفت مشتقة للمجهول، فهي تفاضلية.')],
+['التصنيف خطوة بخطوة',tbl(['السؤال','الخيارات'],[['عادية لو جزئية؟',T`<b>ODE</b>: متغير مستقل واحد \(y(x)\). <b>PDE</b>: أكثر من متغير \(u(x,t)\) وبيها \(\partial\)`],['الرتبة؟',T`أعلى مشتقة موجودة: \(y''+y=0\) رتبة 2`],['الدرجة؟',T`أس أعلى مشتقة بعد ما تشيل الجذور والكسور: \((y'')^3+y'=x\) درجة 3`],['خطية؟',T`خطية إذا y ومشتقاتها كلها بأس 1، ما تتضرب ببعض، ما تجي داخل دوال (\(\sin y,\ e^y\) ممنوعة)، ومعاملاتها بدلالة x فقط`],['متجانسة؟',T`للخطية: الطرف الأيمن (اللي ما بيه y) = صفر`]])+eq(T`\underbrace{a_n(x)y^{(n)}+\dots+a_1(x)y'+a_0(x)y}_{\text{خطية}}=g(x)`)],
+['الحل العام والخاص',T`<p>الحل العام لمعادلة رتبتها n يحتوي n من الثوابت الاختيارية. الشروط الابتدائية (مثل \(y(0)=1\)) تحدد الثوابت فتعطي الحل الخاص.</p>`],
+['شجرة القرار لمعادلات الرتبة الأولى',ol([T`هل تنفصل لـ \(g(x)h(y)\)؟ ← <b>قابلة للفصل</b>`,T`هل شكلها \(y'+P(x)y=Q(x)\)؟ ← <b>خطية</b> (عامل تكامل)`,T`هل \(M_y=N_x\)؟ ← <b>تامة</b>`,T`هل الطرف الأيمن دالة بـ \(y/x\)؟ ← <b>متجانسة</b>`,T`هل \(y'+Py=Qy^n\)؟ ← <b>برنولي</b>`,'ولا وحدة منها؟ جرّب عامل تكامل خاص، أو حلاً عددياً (أويلر أو RK4)'])]
+]);
+
+add('calc','odefirst','معادلات الرتبة الأولى وطرق حلها','قابلة للفصل خطية عامل تكامل تامة متجانسة برنولي حقل اتجاهات نمو تبريد نيوتن لوجستي',
+T`\(y'=f(x,y)\) تعطي ميلاً عند كل نقطة. المس أي مكان بحقل الاتجاهات حتى يترسم الحل اللي يمر بيه.`,'slope',[
+['الأنواع',methods([
+{n:'القابلة للفصل',f:T`y'=g(x)h(y)`,s:'الطرف الأيمن حاصل ضرب دالة بـ x فقط ودالة بـ y فقط',h:T`\(\int\frac{dy}{h(y)}=\int g(x)\,dx\)`,e:T`\(y'=xy\Rightarrow\ln|y|=\frac{x^2}2+C\Rightarrow y=Ce^{x^2/2}\)`},
+{n:'الخطية',f:T`y'+P(x)y=Q(x)`,s:'y و y′ بأس 1 ومعاملاتهم بدلالة x',h:T`عامل التكامل \(\mu=e^{\int P\,dx}\)، و \((\mu y)'=\mu Q\)`,e:T`\(y'+y=x\): \(\mu=e^x\Rightarrow y=x-1+Ce^{-x}\)`},
+{n:'التامة',f:T`M\,dx+N\,dy=0`,s:T`\(\dfrac{\partial M}{\partial y}=\dfrac{\partial N}{\partial x}\)`,h:T`أوجد F بحيث \(F_x=M,\ F_y=N\)، والحل \(F=C\)`,e:T`\(2xy\,dx+(x^2+1)dy=0\Rightarrow x^2y+y=C\)`},
+{n:'المتجانسة',f:T`y'=F(y/x)`,s:T`إذا بدّلت \(x\to tx,\ y\to ty\) ما تتغير`,h:T`\(v=\frac yx\Rightarrow y'=v+xv'\)، فتصير قابلة للفصل`,e:T`\(y'=1+\frac yx\Rightarrow y=x\ln|x|+Cx\)`},
+{n:'برنولي',f:T`y'+P(x)y=Q(x)y^n`,s:'مثل الخطية بس الطرف الأيمن بيه yⁿ',h:T`\(v=y^{1-n}\) يحوّلها لخطية`,e:T`\(y'+y=y^2\Rightarrow y=\dfrac1{1+Ce^x}\)`},
+{n:'ريكاتي وغيرها',f:T`y'=q_0+q_1y+q_2y^2`,s:'غير خطية بـ y²',h:'إذا تعرف حلاً خاصاً y₁ عوّض y = y₁ + 1/v، وإلا فالحل العددي'}])],
+['تطبيقات',tbl(['النموذج','المعادلة','الحل'],[['النمو والتحلل',T`\(N'=kN\)`,T`\(N_0e^{kt}\)`],['تبريد نيوتن',T`\(T'=-k(T-T_a)\)`,T`\(T_a+(T_0-T_a)e^{-kt}\)`],['النمو اللوجستي',T`\(P'=rP(1-\frac PK)\)`,T`\(\dfrac{K}{1+Ae^{-rt}}\)`],['دائرة RC',T`\(RC\,V'+V=E\)`,T`\(E(1-e^{-t/RC})\)`],['خلط المحاليل',T`\(Q'=\text{داخل}-\text{خارج}\)`,'خطية']])]
+]);
+
+add('calc','odesecond','المعادلات التفاضلية من الرتبة الثانية والاهتزازات','رتبة ثانية معاملات ثابتة معادلة مميزة متجانسة غير متجانسة معاملات غير محددة تغيير الوسائط نابض تخميد رنين',
+T`\(m\ddot x+c\dot x+kx=0\): غيّر التخميد بالمختبر وشوف الحالات الثلاث (تحت حرج، حرج، فوق حرج).`,'spring',[
+['المتجانسة بمعاملات ثابتة',eq(T`ay''+by'+cy=0\ \Rightarrow\ ar^2+br+c=0\ \text{(المعادلة المميزة)}`)+tbl(['الجذور','الحل العام'],[[T`حقيقيان مختلفان \(r_1,r_2\)`,T`\(C_1e^{r_1x}+C_2e^{r_2x}\)`],[T`مكرر \(r\)`,T`\((C_1+C_2x)e^{rx}\)`],[T`مركبان \(\alpha\pm\beta i\)`,T`\(e^{\alpha x}(C_1\cos\beta x+C_2\sin\beta x)\)`]])+ex('مثال:',T`\(y''-3y'+2y=0\Rightarrow r=1,2\Rightarrow y=C_1e^x+C_2e^{2x}\)`)],
+['غير المتجانسة',eq(T`y=y_h+y_p`)+T`<p><b>المعاملات غير المحددة</b>: خمّن \(y_p\) بنفس شكل g(x):</p>`+tbl(['g(x)','التخمين'],[[T`كثيرة حدود درجتها n`,T`\(A_nx^n+\dots+A_0\)`],[T`\(e^{ax}\)`,T`\(Ae^{ax}\)`],[T`\(\sin bx\) أو \(\cos bx\)`,T`\(A\cos bx+B\sin bx\)`]])+warn(T`إذا التخمين موجود أصلاً بـ \(y_h\)، اضربه بـ x (حالة الرنين).`)+T`<p><b>تغيير الوسائط</b>: طريقة عامة تشتغل لأي g: \(y_p=-y_1\int\frac{y_2g}{W}dx+y_2\int\frac{y_1g}{W}dx\) بحيث \(W=y_1y_2'-y_1'y_2\) (الرونسكيان).</p>`],
+['الاهتزاز الميكانيكي',eq(T`m\ddot x+c\dot x+kx=F(t),\qquad\omega_n=\sqrt{\frac km},\qquad\zeta=\frac{c}{2\sqrt{mk}}`)+tbl(['ζ','الحالة','السلوك'],[[T`\(\zeta\lt1\)`,'تحت حرج','يهتز ويخمد تدريجياً'],[T`\(\zeta=1\)`,'حرج','أسرع رجوع بلا اهتزاز'],[T`\(\zeta\gt1\)`,'فوق حرج','يرجع ببطء بلا اهتزاز']])+tip(T`الرنين: إذا القوة الخارجية ترددها قريب من \(\omega_n\) والتخميد قليل، فالسعة تكبر جداً.`)],
+['معادلة أويلر-كوشي',eq(T`ax^2y''+bxy'+cy=0\ \Rightarrow\ y=x^r,\quad ar(r-1)+br+c=0`)]
+]);
+
+add('calc','series','المتسلسلات ومتسلسلة تايلور','متسلسلة تقارب تباعد اختبار نسبة جذر مقارنة تكامل متناوبة متسلسلة قوى تايلور ماكلورين نصف قطر',
+T`أي دالة ناعمة تتقرب بكثيرة حدود. زيّد عدد الحدود بالمختبر وشوف تايلور يلتصق بالدالة.`,'taylor',[
+['اختبارات التقارب',tbl(['الاختبار','الشرط والنتيجة'],[['الحد النوني',T`إذا \(a_n\not\to0\) فهي تتباعد`],['المتسلسلة الهندسية',T`\(\sum ar^n\) تتقارب إذا \(|r|\lt1\)`],['p-series',T`\(\sum\frac1{n^p}\) تتقارب إذا \(p\gt1\)`],['النسبة',T`\(L=\lim\left|\frac{a_{n+1}}{a_n}\right|\): تتقارب إذا \(L\lt1\)، وتتباعد إذا \(L\gt1\)`],['الجذر',T`\(\lim\sqrt[n]{|a_n|}\lt1\) تتقارب`],['المقارنة','قارنها بمتسلسلة تعرفها'],['التكامل',T`\(\sum f(n)\) و \(\int_1^\infty f\) يتقاربون سوا`],['المتناوبة',T`\(\sum(-1)^nb_n\) تتقارب إذا \(b_n\) تتناقص إلى 0`]])],
+['تايلور وماكلورين',eq(T`f(x)=\sum_{n=0}^\infty\frac{f^{(n)}(a)}{n!}(x-a)^n`)+tbl(['الدالة','متسلسلة ماكلورين (a = 0)','تتقارب'],[[T`\(e^x\)`,T`\(1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\dots\)`,'لكل x'],[T`\(\sin x\)`,T`\(x-\frac{x^3}{3!}+\frac{x^5}{5!}-\dots\)`,'لكل x'],[T`\(\cos x\)`,T`\(1-\frac{x^2}{2!}+\frac{x^4}{4!}-\dots\)`,'لكل x'],[T`\(\ln(1+x)\)`,T`\(x-\frac{x^2}2+\frac{x^3}3-\dots\)`,T`\(-1\lt x\le1\)`],[T`\(\frac1{1-x}\)`,T`\(1+x+x^2+\dots\)`,T`\(|x|\lt1\)`],[T`\((1+x)^k\)`,T`\(1+kx+\frac{k(k-1)}{2!}x^2+\dots\)`,T`\(|x|\lt1\)`]])+tip(T`باستخدام هاي المتسلسلات تثبت \(e^{i\theta}=\cos\theta+i\sin\theta\) وتحسب \(\lim\frac{\sin x}x\) بسرعة.`)],
+['الخطأ',eq(T`R_n(x)=\frac{f^{(n+1)}(c)}{(n+1)!}(x-a)^{n+1}`)]
+]);
+/* ================= المتقدم ================= */
+add('adv','partial','الدوال متعددة المتغيرات والمشتقات الجزئية','مشتقة جزئية تدرج gradient مشتقة اتجاهية قاعدة سلسلة مستوي مماس يعقوبي',
+T`لمن الدالة تعتمد على أكثر من متغير، نشتق بالنسبة لواحد ونثبّت الباقي.`,null,[
+['المشتقة الجزئية',eq(T`f_x=\frac{\partial f}{\partial x}=\lim_{h\to0}\frac{f(x+h,y)-f(x,y)}h`)+ex('مثال:',T`\(f=x^2y+\sin y\Rightarrow f_x=2xy,\ f_y=x^2+\cos y,\ f_{xy}=f_{yx}=2x\)`)+tip('مبرهنة كليرو: إذا المشتقات متصلة، فترتيب الاشتقاق ما يهم: fxy = fyx.')],
+['التدرج والمشتقة الاتجاهية',eq(T`\nabla f=\left\langle f_x,f_y,f_z\right\rangle,\qquad D_{\mathbf u}f=\nabla f\cdot\hat{\mathbf u}`)+ul([T`\(\nabla f\) يؤشر لاتجاه أسرع صعود، ومقداره هو أكبر معدل تغير`,'عمودي على منحنيات (أو سطوح) المستوى','عند النقطة الحرجة: ∇f = 0'])],
+['قاعدة السلسلة',eq(T`z=f(x(t),y(t))\Rightarrow\frac{dz}{dt}=f_x\frac{dx}{dt}+f_y\frac{dy}{dt}`)],
+['المستوي المماس والتفاضل الكلي',eq(T`z-z_0=f_x(x_0,y_0)(x-x_0)+f_y(x_0,y_0)(y-y_0)`,T`dz=f_x\,dx+f_y\,dy`)+T`<p>التفاضل الكلي يُستخدم بتقدير أخطاء القياس بالهندسة.</p>`],
+['اليعقوبي (Jacobian)',eq(T`J=\frac{\partial(f_1,f_2)}{\partial(x,y)}=\begin{pmatrix}\partial_xf_1&\partial_yf_1\\\partial_xf_2&\partial_yf_2\end{pmatrix}`)+T`<p>محدده يقيس تمدد المساحة عند تغيير الإحداثيات (يُستخدم بالتكاملات المتعددة)، والمصفوفة نفسها هي التقريب الخطي لدالة متجهة.</p>`]
+]);
+
+add('adv','hessian','مصفوفة هيس والقيم القصوى','هيس Hessian نقطة حرجة سرج عظمى صغرى اختبار المشتقة الثانية قيم ذاتية محدب',
+T`هيس هي "المشتقة الثانية" للدوال متعددة المتغيرات. اكتب أي \(f(x,y)\) ونقطة، والمختبر يحسب التدرج وهيس ويصنّف النقطة على خريطة الكنتور.`,'hessian',[
+['التعريف',eq(T`H(f)=\begin{pmatrix}f_{xx}&f_{xy}\\f_{yx}&f_{yy}\end{pmatrix}\qquad\text{(وبثلاث متغيرات مصفوفة }3\times3)`)+T`<p>المصفوفة متناظرة (كليرو)، وتصف شكل الدالة قرب النقطة: \(f(\mathbf x_0+\mathbf h)\approx f+\nabla f\cdot\mathbf h+\tfrac12\mathbf h^TH\mathbf h\).</p>`],
+['اختبار المشتقة الثانية',T`<p>عند نقطة حرجة (\(\nabla f=0\)) احسب:</p>`+eq(T`D=\det H=f_{xx}f_{yy}-f_{xy}^2`)+tbl(['الحالة','النتيجة'],[[T`\(D\gt0,\ f_{xx}\gt0\)`,'صغرى محلية (وعاء)'],[T`\(D\gt0,\ f_{xx}\lt0\)`,'عظمى محلية (قبة)'],[T`\(D\lt0\)`,'نقطة سرج'],[T`\(D=0\)`,'الاختبار ما يحسم']])],
+['بالقيم الذاتية (لأي عدد متغيرات)',ul(['كل القيم الذاتية لـ H موجبة (موجبة التحديد) ← صغرى','كلها سالبة ← عظمى','مختلطة الإشارة ← سرج','إذا H موجبة شبه محددة بكل مكان، فالدالة محدبة وأي صغرى محلية هي عامة'])+ex('مثال:',T`\(f=x^3-3x+y^2\): \(\nabla f=(3x^2-3,\,2y)=0\Rightarrow(\pm1,0)\). عند (1,0): \(H=\mathrm{diag}(6,2)\) صغرى. وعند (−1,0): \(H=\mathrm{diag}(-6,2)\) سرج`)],
+['أين تُستخدم',ul(['طريقة نيوتن للأمثلية: \\(\\mathbf x_{k+1}=\\mathbf x_k-H^{-1}\\nabla f\\)'.replace(/\\\\/g,'\\'),'تدريب الشبكات العصبية (تحليل الانحناء)','تحليل الاستقرار والطاقة بالميكانيك'])]
+]);
+
+add('adv','lagrange','الأمثلية المقيدة ومضاعفات لاغرانج','لاغرانج مضاعف قيد امثلية KKT تحسين مقيد',
+T`كبّر أو صغّر دالة بشرط قيد معين.`,null,[
+['الطريقة',eq(T`\nabla f=\lambda\nabla g,\qquad g(x,y)=c`)+T`<p>بالمعنى الهندسي: عند الحل يكون منحني المستوى لـ f مماساً للقيد. وبالعملي: حل المعادلات \(f_x=\lambda g_x,\ f_y=\lambda g_y,\ g=c\).</p>`+ex('مثال:',T`كبّر \(f=xy\) بشرط \(x+y=10\): \(y=\lambda,\ x=\lambda\Rightarrow x=y=5,\ f=25\)`)],
+['قيدان',eq(T`\nabla f=\lambda\nabla g+\mu\nabla h`)],
+['شروط KKT (قيود متباينة)',T`<p>لـ \(g_i(\mathbf x)\le0\): \(\nabla f+\sum\mu_i\nabla g_i=0\)، و \(\mu_i\ge0\)، و \(\mu_ig_i=0\). هاي أساس البرمجة غير الخطية وتعلم الآلة (SVM).</p>`]
+]);
+
+add('adv','multint','التكاملات الثنائية والثلاثية','تكامل ثنائي ثلاثي فوبيني تغيير الترتيب قطبي اسطواني كروي يعقوبي حجم كتلة',
+T`نكامل على منطقة أو حجم بدل فترة.`,null,[
+['التكامل الثنائي (فوبيني)',eq(T`\iint_R f\,dA=\int_a^b\!\!\int_{g_1(x)}^{g_2(x)}f(x,y)\,dy\,dx`)+tip('تغيير ترتيب التكامل: ارسم المنطقة أولاً، وبعدها اكتب الحدود من جديد. أحياناً التكامل المستحيل يصير سهلاً.')],
+['تغيير الإحداثيات',tbl(['النظام','التحويل','عنصر الحجم/المساحة'],[['قطبي',T`\(x=r\cos\theta,\ y=r\sin\theta\)`,T`\(dA=r\,dr\,d\theta\)`],['أسطواني',T`\((r,\theta,z)\)`,T`\(dV=r\,dr\,d\theta\,dz\)`],['كروي',T`\(x=\rho\sin\phi\cos\theta,\dots\)`,T`\(dV=\rho^2\sin\phi\,d\rho\,d\phi\,d\theta\)`],['عام',T`\((u,v)\)`,T`\(dA=|J|\,du\,dv\)`]])+ex('تكامل غاوس:',T`\(\left(\int_{-\infty}^{\infty}e^{-x^2}dx\right)^2=\int_0^{2\pi}\!\!\int_0^\infty e^{-r^2}r\,dr\,d\theta=\pi\Rightarrow\int e^{-x^2}=\sqrt\pi\)`)],
+['التطبيقات',ul([T`المساحة \(\iint dA\)، والحجم \(\iiint dV\)`,T`الكتلة \(\iiint\rho\,dV\)، ومركز الكتلة \(\bar x=\frac1M\iiint x\rho\,dV\)`,T`عزم القصور \(I_z=\iiint(x^2+y^2)\rho\,dV\)`])]
+]);
+
+add('adv','vectorcalc','حساب المتجهات: التباعد والدوران والمبرهنات','تباعد divergence دوران curl تكامل خطي سطحي جرين ستوكس غاوس حقل محافظ',
+T`الأدوات الأساسية لميكانيك الموائع والكهرومغناطيسية وانتقال الحرارة.`,null,[
+['المؤثرات',tbl(['المؤثر','الصيغة','المعنى'],[['التدرج',T`\(\nabla f\)`,'اتجاه أسرع زيادة لكمية قياسية'],['التباعد',T`\(\nabla\cdot\mathbf F=P_x+Q_y+R_z\)`,'شكد الحقل "يطلع" من النقطة (مصدر أو بالوعة)'],['الدوران',T`\(\nabla\times\mathbf F\)`,'شكد الحقل يدور حول النقطة'],['لابلاسيان',T`\(\nabla^2f=f_{xx}+f_{yy}+f_{zz}\)`,'الانتشار والتوازن']])+eq(T`\nabla\times(\nabla f)=\mathbf 0,\qquad\nabla\cdot(\nabla\times\mathbf F)=0`)],
+['التكامل الخطي والحقل المحافظ',eq(T`\int_C\mathbf F\cdot d\mathbf r=\int_a^b\mathbf F(\mathbf r(t))\cdot\mathbf r'(t)\,dt`)+T`<p>إذا \(\mathbf F=\nabla f\) (محافظ، يعني \(\nabla\times\mathbf F=0\) بمنطقة بسيطة) فالتكامل ما يعتمد على المسار: \(f(B)-f(A)\).</p>`],
+['المبرهنات الكبرى',tbl(['المبرهنة','الصيغة'],[['جرين',T`\(\oint_C P\,dx+Q\,dy=\iint_D(Q_x-P_y)\,dA\)`],['ستوكس',T`\(\oint_C\mathbf F\cdot d\mathbf r=\iint_S(\nabla\times\mathbf F)\cdot d\mathbf S\)`],['غاوس (التباعد)',T`\(\oiint_S\mathbf F\cdot d\mathbf S=\iiint_V\nabla\cdot\mathbf F\,dV\)`]])+tip('كلها تعميم للنظرية الأساسية: تكامل المشتقة على منطقة = قيم الدالة على حدودها.')]
+]);
+
+add('adv','linalg','الجبر الخطي والقيم الذاتية','جبر خطي فضاء متجهات استقلال رتبة قيم ذاتية متجهات ذاتية تقطير SVD نظام Ax=b',
+T`كل مصفوفة هي تحويل للفضاء. حرّك عناصر المصفوفة بالمختبر وشوف الدائرة تتحول لقطع ناقص، والمتجهات الذاتية ما يتغير اتجاهها.`,'eigen',[
+['المفاهيم الأساسية',ul(['<b>الاستقلال الخطي</b>: ماكو متجه يتكتب كتركيبة من الباقيات',T`<b>الرتبة</b>: عدد الصفوف (أو الأعمدة) المستقلة`,T`<b>نظام \(A\mathbf x=\mathbf b\)</b>: إذا \(\det A\neq0\) فحل وحيد، وإلا قارن رتبة A برتبة المصفوفة الموسعة`,T`<b>حذف غاوس</b>: عمليات صفية لحد الشكل الدرجي`])],
+['القيم والمتجهات الذاتية',eq(T`A\mathbf v=\lambda\mathbf v\quad\Rightarrow\quad\det(A-\lambda I)=0`)+ex('مثال:',T`\(A=\begin{pmatrix}2&1\\1&2\end{pmatrix}\): \((2-\lambda)^2-1=0\Rightarrow\lambda=1,3\)، والمتجهات \((1,-1)\) و \((1,1)\)`)+ul([T`مجموع القيم = الأثر \(\operatorname{tr}A\)، وحاصل ضربها = \(\det A\)`,'المصفوفة المتناظرة قيمها حقيقية ومتجهاتها متعامدة'])],
+['التقطير والتطبيقات',eq(T`A=PDP^{-1}\ \Rightarrow\ A^n=PD^nP^{-1},\qquad e^{At}=Pe^{Dt}P^{-1}`)+ul([T`حل الأنظمة التفاضلية \(\mathbf x'=A\mathbf x\): \(\mathbf x=\sum c_ie^{\lambda_it}\mathbf v_i\)`,'الاهتزازات: الترددات الطبيعية من القيم الذاتية','تحليل الإجهاد: الإجهادات الرئيسية هي القيم الذاتية لموتر الإجهاد',T`SVD: \(A=U\Sigma V^T\)، وهو أساس ضغط الصور وPCA`])]
+]);
+
+add('adv','laplace','تحويل لابلاس','لابلاس تحويل جدول خواص ازاحة مشتقة التفاف دالة خطوة دلتا هيفيسايد معكوس حل معادلات تفاضلية دالة نقل',
+T`لابلاس يحوّل المعادلة التفاضلية إلى معادلة جبرية: تحل بـ s وترجع بالمعكوس. اختار دالة بالمختبر وشوف زوجها \(F(s)\).`,'laplace',[
+['التعريف',eq(T`\mathcal L\{f(t)\}=F(s)=\int_0^\infty e^{-st}f(t)\,dt`)],
+['جدول التحويلات',tbl(['f(t)','F(s)'],[[T`\(1\)`,T`\(\frac1s\)`],[T`\(t^n\)`,T`\(\frac{n!}{s^{n+1}}\)`],[T`\(e^{at}\)`,T`\(\frac1{s-a}\)`],[T`\(\sin bt\)`,T`\(\frac b{s^2+b^2}\)`],[T`\(\cos bt\)`,T`\(\frac s{s^2+b^2}\)`],[T`\(e^{at}\sin bt\)`,T`\(\frac b{(s-a)^2+b^2}\)`],[T`\(e^{at}\cos bt\)`,T`\(\frac{s-a}{(s-a)^2+b^2}\)`],[T`\(t^ne^{at}\)`,T`\(\frac{n!}{(s-a)^{n+1}}\)`],[T`\(\sinh bt\)`,T`\(\frac b{s^2-b^2}\)`],[T`\(u(t-a)\)`,T`\(\frac{e^{-as}}s\)`],[T`\(\delta(t-a)\)`,T`\(e^{-as}\)`],[T`\(t\sin bt\)`,T`\(\frac{2bs}{(s^2+b^2)^2}\)`]])],
+['الخواص',tbl(['الخاصية','الصيغة'],[['الخطية',T`\(\mathcal L\{af+bg\}=aF+bG\)`],['إزاحة s',T`\(\mathcal L\{e^{at}f\}=F(s-a)\)`],['إزاحة t',T`\(\mathcal L\{f(t-a)u(t-a)\}=e^{-as}F(s)\)`],['المشتقة',T`\(\mathcal L\{f'\}=sF-f(0),\ \ \mathcal L\{f''\}=s^2F-sf(0)-f'(0)\)`],['التكامل',T`\(\mathcal L\{\int_0^tf\}=\frac{F}s\)`],['الضرب بـ t',T`\(\mathcal L\{tf\}=-F'(s)\)`],['الالتفاف',T`\(\mathcal L\{f*g\}=FG\)`],['القيمة الابتدائية والنهائية',T`\(f(0^+)=\lim_{s\to\infty}sF,\ \ f(\infty)=\lim_{s\to0}sF\)`]])],
+['مثال: حل معادلة تفاضلية',ex('حل',T`\(y''+3y'+2y=0,\ y(0)=1,\ y'(0)=0\):<br>\(s^2Y-s+3(sY-1)+2Y=0\Rightarrow Y=\dfrac{s+3}{(s+1)(s+2)}=\dfrac2{s+1}-\dfrac1{s+2}\)<br>\(\Rightarrow y=2e^{-t}-e^{-2t}\)`)+tip('المعكوس غالباً يحتاج كسوراً جزئية أو إكمال مربع. ونسبة الخرج للدخل بأصفار ابتدائية H(s) هي دالة النقل بأنظمة التحكم.')]
+]);
+
+add('adv','fourier','متسلسلات وتحويل فورييه','فورييه متسلسلة معاملات جيبس زوجية فردية تحويل طيف تردد اشارة FFT',
+T`أي إشارة دورية = مجموع جيوب وجيوب تمام. زيّد عدد التوافقيات بالمختبر وشوف الموجة المربعة تتكوّن.`,'fourier',[
+['متسلسلة فورييه (الدورة 2L)',eq(T`f(x)=\frac{a_0}2+\sum_{n=1}^\infty\left(a_n\cos\frac{n\pi x}L+b_n\sin\frac{n\pi x}L\right)`,T`a_n=\frac1L\int_{-L}^{L}f\cos\frac{n\pi x}L\,dx,\qquad b_n=\frac1L\int_{-L}^{L}f\sin\frac{n\pi x}L\,dx`)+tip(T`إذا الدالة زوجية فكل \(b_n=0\) (جيوب تمام فقط)، وإذا فردية فكل \(a_n=0\) (جيوب فقط).`)],
+['أمثلة مشهورة',tbl(['الموجة','المتسلسلة'],[['المربعة',T`\(\frac4\pi\left(\sin x+\frac{\sin3x}3+\frac{\sin5x}5+\dots\right)\)`],['سن المنشار',T`\(2\left(\sin x-\frac{\sin2x}2+\frac{\sin3x}3-\dots\right)\)`],['المثلثية',T`\(\frac8{\pi^2}\left(\sin x-\frac{\sin3x}9+\frac{\sin5x}{25}-\dots\right)\)`]])+T`<p><b>ظاهرة جيبس</b>: عند القفزات يبقى تجاوز حوالي 9% مهما زيّدت الحدود.</p>`],
+['الصيغة المركبة والتحويل',eq(T`f(x)=\sum_{n=-\infty}^{\infty}c_ne^{in\pi x/L}`,T`\hat f(\omega)=\int_{-\infty}^\infty f(t)e^{-i\omega t}dt,\qquad f(t)=\frac1{2\pi}\int_{-\infty}^\infty\hat f(\omega)e^{i\omega t}d\omega`)+ul(['التحويل يحوّل الإشارة من الزمن إلى التردد (الطيف)','الالتفاف بالزمن = ضرب بالتردد','FFT خوارزمية سريعة تحسبه رقمياً، وعليها تشتغل الاتصالات والصوت والصور وتحليل الاهتزاز'])]
+]);
+
+add('adv','pde','المعادلات التفاضلية الجزئية','معادلة جزئية الحرارة الموجة لابلاس فصل المتغيرات شروط حدية ابتدائية',
+T`المعادلات الثلاث الكلاسيكية للهندسة والفيزياء، وطريقة فصل المتغيرات.`,null,[
+['الثلاث الكلاسيكية',tbl(['المعادلة','الصيغة','النوع','تصف'],[['الحرارة',T`\(u_t=\alpha u_{xx}\)`,'قطعية مكافئة','الانتشار والتوصيل'],['الموجة',T`\(u_{tt}=c^2u_{xx}\)`,'زائدية','الاهتزاز والصوت'],['لابلاس',T`\(u_{xx}+u_{yy}=0\)`,'ناقصية','التوازن والجهد']])+T`<p>التصنيف لـ \(Au_{xx}+Bu_{xy}+Cu_{yy}+\dots\): المميز \(B^2-4AC\)؛ سالب ناقصية، وصفر مكافئة، وموجب زائدية.</p>`],
+['فصل المتغيرات',ol([T`افترض \(u(x,t)=X(x)T(t)\)`,T`عوّض وافصل: \(\frac{T'}{\alpha T}=\frac{X''}X=-\lambda\)`,T`حل مسألة القيم الذاتية لـ X مع الشروط الحدية: \(X_n=\sin\frac{n\pi x}L\)`,T`حل T: \(T_n=e^{-\alpha(n\pi/L)^2t}\)`,T`ركّب: \(u=\sum b_n\sin\frac{n\pi x}Le^{-\alpha(n\pi/L)^2t}\)، و \(b_n\) من فورييه للشرط الابتدائي`])],
+['حل دالمبير للموجة',eq(T`u(x,t)=\frac{f(x-ct)+f(x+ct)}2+\frac1{2c}\int_{x-ct}^{x+ct}g(s)\,ds`)]
+]);
+
+add('adv','complexan','التحليل العقدي','دالة تحليلية كوشي ريمان تكامل كوشي رواسب residue لوران قطب',
+T`التفاضل والتكامل على الأعداد المركبة، بنتائج قوية جداً لحساب تكاملات حقيقية صعبة.`,null,[
+['الدوال التحليلية وكوشي-ريمان',eq(T`f=u+iv\ \text{تحليلية}\iff u_x=v_y,\quad u_y=-v_x`)+T`<p>وأجزاؤها توافقية: \(\nabla^2u=\nabla^2v=0\)، فتحل معادلة لابلاس (جريان الموائع المثالية والكهروستاتيكا).</p>`],
+['مبرهنات كوشي',eq(T`\oint_Cf(z)\,dz=0\quad\text{(إذا }f\text{ تحليلية داخل }C)`,T`f(a)=\frac1{2\pi i}\oint_C\frac{f(z)}{z-a}dz`)],
+['الرواسب (Residues)',eq(T`\oint_Cf\,dz=2\pi i\sum\operatorname{Res}(f,z_k),\qquad\operatorname{Res}_{z=a}=\lim_{z\to a}(z-a)f(z)\ \text{(قطب بسيط)}`)+ex('تطبيق:',T`\(\int_{-\infty}^\infty\frac{dx}{1+x^2}\): القطب \(z=i\) بالنصف العلوي، و \(\operatorname{Res}=\frac1{2i}\)، فالتكامل = \(2\pi i\cdot\frac1{2i}=\pi\)`)]
+]);
+
+add('adv','numerical','الطرق العددية','نيوتن رافسون تنصيف اويلر رونج كوتا RK4 شبه منحرف سمبسون خطأ تقارب استيفاء',
+T`لمن ماكو حل رمزي، الحاسوب يقرّب. جرّب نيوتن-رافسون خطوة بخطوة بالمختبر وشوف شكد يتقارب بسرعة.`,'newton',[
+['إيجاد الجذور',tbl(['الطريقة','الصيغة','الميزة والعيب'],[['التنصيف',T`\(m=\frac{a+b}2\)، وتحتفظ بالنصف اللي يتغير بيه الإشارة`,'مضمونة لكن بطيئة'],['نيوتن-رافسون',T`\(x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}\)`,'تقارب تربيعي سريع، بس تحتاج تخمين جيد'],['القاطع',T`\(x_{n+1}=x_n-f_n\frac{x_n-x_{n-1}}{f_n-f_{n-1}}\)`,'بدون مشتقة']])],
+['التكامل العددي',tbl(['الطريقة','الصيغة','الخطأ'],[['شبه المنحرف',T`\(\frac h2\left[f_0+2f_1+\dots+2f_{n-1}+f_n\right]\)`,T`\(O(h^2)\)`],['سمبسون 1/3',T`\(\frac h3\left[f_0+4f_1+2f_2+\dots+4f_{n-1}+f_n\right]\)`,T`\(O(h^4)\)`]])],
+['المعادلات التفاضلية العددية',eq(T`\text{أويلر: }y_{n+1}=y_n+hf(x_n,y_n)`,T`\text{RK4: }y_{n+1}=y_n+\tfrac h6(k_1+2k_2+2k_3+k_4)`)+T`<p>بحيث \(k_1=f(x_n,y_n)\)، و \(k_2=f(x_n+\frac h2,y_n+\frac h2k_1)\)، و \(k_3=f(x_n+\frac h2,y_n+\frac h2k_2)\)، و \(k_4=f(x_n+h,y_n+hk_3)\). مختبر حقل الاتجاهات يستخدم RK4.</p>`]
+]);
+
+add('adv','probadv','الاحتمالات والإحصاء المتقدم','متغير عشوائي توقع تباين كثافة توزيع طبيعي اسي انحدار ارتباط نظرية النهاية المركزية',
+T`الأدوات الإحصائية اللي تحتاجها للبيانات والجودة والموثوقية.`,null,[
+['المتغيرات العشوائية',eq(T`E[X]=\int x\,f(x)\,dx,\qquad\operatorname{Var}(X)=E[X^2]-E[X]^2`)+tbl(['التوزيع','الكثافة','الوسط','التباين'],[['المنتظم [a,b]',T`\(\frac1{b-a}\)`,T`\(\frac{a+b}2\)`,T`\(\frac{(b-a)^2}{12}\)`],['الأسي',T`\(\lambda e^{-\lambda x}\)`,T`\(\frac1\lambda\)`,T`\(\frac1{\lambda^2}\)`],['الطبيعي',T`\(\frac{1}{\sigma\sqrt{2\pi}}e^{-\frac{(x-\mu)^2}{2\sigma^2}}\)`,T`\(\mu\)`,T`\(\sigma^2\)`]])],
+['نظرية النهاية المركزية',T`<p>معدل عينة كبيرة يتوزع تقريباً طبيعياً مهما كان التوزيع الأصلي: \(\bar X\sim N(\mu,\sigma^2/n)\). وعليها تنبني فترات الثقة \(\bar x\pm z\frac{\sigma}{\sqrt n}\).</p>`],
+['الانحدار الخطي',eq(T`y=a+bx,\quad b=\frac{\sum(x-\bar x)(y-\bar y)}{\sum(x-\bar x)^2},\quad a=\bar y-b\bar x`)+T`<p>ومعامل الارتباط r بين −1 و 1، و \(R^2\) يقيس نسبة التباين المفسَّر.</p>`]
+]);
+/* ================= المختبرات (1) ================= */
+const KV=(k,v)=>'<div><span class="k">'+(AR.test(k)?ltrRuns(k):'<span class="ltr">'+k+'</span>')+'</span> <span class="v">'+v+'</span></div>';
+const svals=(el,ids)=>ids.forEach(i=>{const s=el.querySelector('#'+i),o=el.querySelector('#'+i+'v');if(s&&o)o.textContent=fmt(+s.value,4)});
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+function frac(v,maxD=1000){if(!isFinite(v))return fmt(v);if(Math.abs(v-Math.round(v))<1e-9)return fmt(Math.round(v));let h1=1,h0=0,k1=0,k0=1,b=v;for(let i=0;i<20;i++){const a=Math.floor(b);[h1,h0]=[a*h1+h0,h1];[k1,k0]=[a*k1+k0,k1];if(k1>maxD)break;if(Math.abs(v-h1/k1)<1e-9)return (h1<0?'−':'')+Math.abs(h1)+'/'+k1;b=1/(b-a);if(!isFinite(b))break}return fmt(v,5)}
+
+/* --- quadratic --- */
+LABS.quad=el=>{labBox(el,'مختبر المعادلة التربيعية','<div class="labin two"><div class="fig" id="qf"></div><div class="ctl">'+sl('qa','a =',-3,3,0.1,1)+sl('qb','b =',-6,6,0.1,-1)+sl('qc','c =',-6,6,0.1,-2)+'<div class="out" id="qo"></div></div></div>');
+ const q=i=>el.querySelector('#'+i);let A=1,B=-1,C=-2;
+ const P=new Plot(q('qf'),{view:{x0:-6,x1:6},fns:[{f:x=>A*x*x+B*x+C}],post:p=>{if(Math.abs(A)<1e-9)return;const d=B*B-4*A*C,h=-B/(2*A);p.dot(h,A*h*h+B*h+C,p.col.c3,5);p.text('الرأس',h,A*h*h+B*h+C,p.col.c3,'left',A>0?24:-8);if(d>=0){const s=Math.sqrt(d);[(-B-s)/(2*A),(-B+s)/(2*A)].forEach(r=>p.dot(r,0,p.col.c2,6))}}});
+ function up(){A=+q('qa').value;B=+q('qb').value;C=+q('qc').value;svals(el,['qa','qb','qc']);let h='';
+  if(Math.abs(A)<1e-9){h=KV('','a = 0 ← صارت خطية: x = '+fmt(-C/B))}else{const d=B*B-4*A*C,vx=-B/(2*A),vy=A*vx*vx+B*vx+C;
+   h+='<div class="big">Δ = '+r2(d)+'</div>';
+   if(d>1e-12){const s=Math.sqrt(d);h+=KV('جذران حقيقيان:','x₁ = '+r2((-B-s)/(2*A))+' ، x₂ = '+r2((-B+s)/(2*A)))}
+   else if(Math.abs(d)<=1e-12)h+=KV('جذر مكرر:','x = '+r2(vx));
+   else{const s=Math.sqrt(-d)/(2*Math.abs(A));h+=KV('جذران مركبان:','x = '+r2(vx)+' ± '+r2(s)+'i')}
+   h+=KV('الرأس:','('+r2(vx)+' , '+r2(vy)+')')+KV('يفتح:',A>0?'للأعلى، والرأس قيمة صغرى':'للأسفل، والرأس قيمة عظمى')+KV('فييتا:','x₁+x₂ = '+r2(-B/A)+' ، x₁x₂ = '+r2(C/A))}
+  q('qo').innerHTML=h;P.draw()}
+ el.addEventListener('input',up);up()};
+
+/* --- factor trinomial --- */
+LABS.factor=el=>{labBox(el,'محلّل ثلاثي الحدود ax² + bx + c','<div class="ctl"><div class="row"><label>a<input class="f num" id="fa" value="6" inputmode="decimal"></label><label>b<input class="f num" id="fb" value="1" inputmode="decimal"></label><label>c<input class="f num" id="fc" value="-2" inputmode="decimal"></label></div><div class="out" id="fo"></div></div>');
+ const q=i=>el.querySelector('#'+i);
+ const lin=(p,qq)=>{const s=(p===1?'':p===-1?'-':p)+'x'+(qq===0?'':qq>0?'+'+qq:qq);return '('+s+')'};
+ function up(){const a=Math.round(+q('fa').value),b=Math.round(+q('fb').value),c=Math.round(+q('fc').value);let h='';
+  if(!a){q('fo').innerHTML='a لازم يكون عدداً صحيحاً غير الصفر';return}
+  const ac=a*c;let m=null;for(let i=-Math.abs(ac)-Math.abs(b)-1;i<=Math.abs(ac)+Math.abs(b)+1;i++){if(i!==0&&ac%i===0&&i+ac/i===b){m=i;break}if(i===0&&ac===0&&b===0){m=0;break}}
+  if(ac===0&&m===null)m=b===0?0:(c===0?0:null);
+  const d=b*b-4*a*c,sq=Math.round(Math.sqrt(Math.max(d,0)));
+  h+=KV('ac = ','<b>'+ac+'</b>')+KV('Δ = ',d);
+  if(d<0||sq*sq!==d){h+='<p style="margin:8px 0 0">ما يتحلل على الأعداد النسبية'+(d<0?' (Δ سالب، فالجذور مركبة).':' (Δ مو مربع كامل).')+T` استخدم القانون العام.</p>`;q('fo').innerHTML=h;return}
+  if(c===0){const g=gcd(a,b)||1,s=a<0?-1:1;h+='<p>عامل مشترك: \\('+(s*g===1?'':s*g===-1?'-':s*g)+'x'+lin(a/(s*g),b/(s*g))+'\\)</p>'}
+  else{const n=ac/m;h+=T`<p>عددان ضربهم \(ac\) ومجموعهم \(b\): <b class="ltr">`+m+' و '+n+'</b></p>';
+   let p1=2*a,q1=-(-b+sq),g1=gcd(p1,q1);p1/=g1;q1/=g1;let p2=2*a,q2=-(-b-sq),g2=gcd(p2,q2);p2/=g2;q2/=g2;if(p1<0){p1=-p1;q1=-q1}if(p2<0){p2=-p2;q2=-q2}
+   const k=a/(p1*p2);h+='<p>\\['+(k===1?'':k===-1?'-':k)+lin(p1,q1)+lin(p2,q2)+'\\]</p><p>الجذور: <span class="ltr">x = '+frac((-b-sq)/(2*a))+' ، '+frac((-b+sq)/(2*a))+'</span></p>'}
+  q('fo').innerHTML=h;tex(q('fo'))}
+ el.addEventListener('input',up);up()};
+
+/* --- 2x2 system --- */
+LABS.system=el=>{const I=(id,v)=>'<input class="f num" id="'+id+'" value="'+v+'" inputmode="decimal">';
+ labBox(el,'مختبر نظام معادلتين','<div class="labin two"><div class="fig" id="sf"></div><div class="ctl"><div class="row ltr">'+I('a1',1)+' x + '+I('b1',1)+' y = '+I('c1',5)+'</div><div class="row ltr">'+I('a2',1)+' x + '+I('b2',-1)+' y = '+I('c2',1)+'</div><div class="out" id="so"></div></div></div>');
+ const q=i=>el.querySelector('#'+i);let L=[];
+ const P=new Plot(q('sf'),{view:{x0:-8,x1:8},post:p=>{L.forEach(([a,b,c],i)=>{const col=i?p.col.c2:p.col.c1;if(Math.abs(b)>1e-12)p.curve(x=>(c-a*x)/b,col,2.6);else if(Math.abs(a)>1e-12)p.line(c/a,p.v.y0,c/a,p.v.y1,col,2.6)});const s=sol();if(s)p.dot(s[0],s[1],p.col.c3,7)}});
+ function sol(){const[[a1,b1,c1],[a2,b2,c2]]=L;const D=a1*b2-a2*b1;if(Math.abs(D)<1e-12)return null;return[(c1*b2-c2*b1)/D,(a1*c2-a2*c1)/D]}
+ function up(){L=[['a1','b1','c1'],['a2','b2','c2']].map(r=>r.map(i=>+q(i).value||0));const[[a1,b1,c1],[a2,b2,c2]]=L;const D=a1*b2-a2*b1,Dx=c1*b2-c2*b1,Dy=a1*c2-a2*c1;let h=KV('D =',r2(D))+KV('Dx =',r2(Dx))+KV('Dy =',r2(Dy));
+  if(Math.abs(D)>1e-12)h+='<div class="big">x = '+frac(Dx/D)+' ، y = '+frac(Dy/D)+'</div>'+KV('','مستقيمان متقاطعان: حل وحيد');
+  else h+=KV('',(Math.abs(Dx)<1e-12&&Math.abs(Dy)<1e-12)?'منطبقان: عدد لا نهائي من الحلول':'متوازيان: لا يوجد حل');
+  q('so').innerHTML=h;P.draw()}
+ el.addEventListener('input',up);up()};
+
+/* --- coordinate geometry --- */
+LABS.coord=el=>{labBox(el,'المس نقطتين على المستوي','<div class="labin two"><div class="fig" id="cf"></div><div class="ctl"><p style="color:var(--mute);margin:0">كل لمسة تحرك A ثم B بالتناوب. تتقرب النقاط لأقرب 0.5</p><div class="out" id="co"></div></div></div>');
+ const q=i=>el.querySelector('#'+i);let A=[-3,-1],B=[3,2],turn=0;
+ const P=new Plot(q('cf'),{view:{x0:-7,x1:7},onTap:(x,y)=>{const pt=[Math.round(x*2)/2,Math.round(y*2)/2];if(turn)B=pt;else A=pt;turn^=1;up()},post:p=>{const dx=B[0]-A[0],dy=B[1]-A[1];if(Math.abs(dx)>1e-12)p.lineThrough(A[0],A[1],dy/dx,alpha(p.col.c1,.45),1.6,[6,5]);else p.line(A[0],p.v.y0,A[0],p.v.y1,alpha(p.col.c1,.45),1.6,[6,5]);
+  p.path([[A[0],A[1]],[B[0],A[1]],[B[0],B[1]]],p.col.c3,1.6,[3,4]);p.line(A[0],A[1],B[0],B[1],p.col.c1,3);const M=[(A[0]+B[0])/2,(A[1]+B[1])/2];p.dot(M[0],M[1],p.col.c4,5);p.dot(A[0],A[1],p.col.c2,7);p.dot(B[0],B[1],p.col.c2,7);p.text('A',A[0],A[1],p.col.c2,'left',-10);p.text('B',B[0],B[1],p.col.c2,'left',-10);p.text('M',M[0],M[1],p.col.c4,'left',-10)}});
+ function up(){const dx=B[0]-A[0],dy=B[1]-A[1],d=Math.hypot(dx,dy);let h=KV('A =','('+fmt(A[0])+' , '+fmt(A[1])+')')+KV('B =','('+fmt(B[0])+' , '+fmt(B[1])+')')+KV('المسافة:','√('+fmt(dx*dx+dy*dy)+') ≈ '+r2(d))+KV('المنتصف:','('+fmt((A[0]+B[0])/2)+' , '+fmt((A[1]+B[1])/2)+')');
+  if(Math.abs(dx)>1e-12){const m=dy/dx,b=A[1]-m*A[0];h+=KV('الميل:','m = '+frac(m))+KV('المعادلة:','y = '+frac(m)+'x '+(b<0?'− '+frac(-b):'+ '+frac(b)))+KV('ميل العمودي:',Math.abs(m)>1e-12?frac(-1/m):'غير معرّف (عمودي)')}else h+=KV('','مستقيم عمودي: x = '+fmt(A[0]));
+  q('co').innerHTML=h;P.draw()}
+ up()};
+
+/* --- function plotter --- */
+const PRE=['x^3-3x','x^2-4','sin(x)','sin(x)/x','e^x','ln(x)','1/x','sqrt(x)','abs(x)','tan(x)','x^4-4x^2','e^(-x^2)','x*sin(x)'];
+LABS.plotter=el=>{labBox(el,'راسم الدوال والتحليل','<div class="labin two"><div class="fig" id="pf"></div><div class="ctl">'+fin('p1','<span style="color:var(--c1)">f(x) =</span>','x^3-3x')+fin('p2','<span style="color:var(--c2)">g(x) =</span>','','اختياري')+fin('p3','<span style="color:var(--c3)">h(x) =</span>','','اختياري')+'<div class="row"><label class="inl"><input type="checkbox" id="pd1"> ارسم f′</label><label class="inl"><input type="checkbox" id="pd2"> ارسم f″</label></div>'+chips('pp',PRE)+'<div class="out" id="po"></div><p style="font-size:13px;color:var(--mute);margin:0">أمثلة للكتابة: 2x^2-3 ، e^(-x) ، sqrt(x+1) ، abs(x) ، ln(x)/x ، pi*sin(2x)</p></div></div>');
+ const q=i=>el.querySelector('#'+i);let F=[null,null,null];
+ const P=new Plot(q('pf'),{view:{x0:-5,x1:5}});
+ function up(){F=['p1','p2','p3'].map(i=>q(i).value.trim()?tryCompile(q(i)):null);const f=F[0],c=CS();
+  P.fns=[{f:F[0],c:c.c1},{f:F[1],c:c.c2},{f:F[2],c:c.c3}];
+  if(f&&q('pd1').checked)P.fns.push({f:x=>D1(f,x),c:c.c4,w:2,dash:[7,5]});
+  if(f&&q('pd2').checked)P.fns.push({f:x=>D2(f,x),c:c.mute,w:2,dash:[2,4]});
+  P.o.post=p=>{if(!f)return;an.r.forEach(x=>p.dot(x,0,p.col.c2,5));an.e.forEach(([x,y,t])=>{p.dot(x,y,p.col.c3,5);p.text(t,x,y,p.col.c3,'left',t==='قمة'?-8:24)})};
+  P.draw();analyze()}
+ const an={r:[],e:[]};
+ function analyze(){const f=F[0];an.r=[];an.e=[];if(!f){q('po').innerHTML='اكتب دالة بالحقل الأول';P.draw();return}
+  const{x0,x1}=P.v;an.r=roots(f,x0,x1,1500).slice(0,8);const n=600;let pd=null,ex=[],inf=[],pdd=null;
+  for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n,d=D1(f,x),dd=D2(f,x);if(pd!==null&&isFinite(d)&&isFinite(pd)&&pd*d<0&&isFinite(f(x))){const xm=x-(x1-x0)/n*d/(d-pd);ex.push([xm,f(xm),pd>0?'قمة':'قاع'])}if(pdd!==null&&isFinite(dd)&&isFinite(pdd)&&pdd*dd<0&&Math.abs(dd-pdd)<50&&isFinite(f(x)))inf.push(x);pd=d;pdd=dd}
+  an.e=ex.slice(0,8);const y0=f(0);
+  q('po').innerHTML=KV('الجذور بالمدى الظاهر:',an.r.length?an.r.map(x=>r2(x)).join(' ، '):'ماكو')+KV('القمم والقيعان:',an.e.length?an.e.map(([x,y,t])=>t+' ('+r2(x)+', '+r2(y)+')').join(' ، '):'ماكو')+KV('نقاط الانقلاب:',inf.length?inf.slice(0,6).map(x=>r2(x)).join(' ، '):'ماكو')+KV('f(0) =',fmt(y0,5));P.draw()}
+ el.addEventListener('input',up);
+ q('pp').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;q('p1').value=PRE[+b.dataset.i];pressed(q('pp'),+b.dataset.i);up()});
+ $$('.pc button',q('pf')).forEach(b=>b.addEventListener('click',()=>setTimeout(analyze,0)));
+ up()};
+
+/* --- transformations --- */
+const BASES=[['x²',x=>x*x,'x^2'],['|x|',Math.abs,'|x|'],['√x',Math.sqrt,'\\sqrt{x}'],['x³',x=>x**3,'x^3'],['sin x',Math.sin,'\\sin x'],['1/x',x=>1/x,'1/x'],['eˣ',Math.exp,'e^x']];
+LABS.transform=el=>{labBox(el,'مختبر التحويلات: g(x) = a·f(b(x−h)) + k','<div class="labin two"><div class="fig" id="tf"></div><div class="ctl">'+chips('tb',BASES.map(b=>b[0]))+sl('ta','a (رأسي)',-3,3,0.1,1)+sl('tbb','b (أفقي)',-3,3,0.1,1)+sl('th','h (يمين/يسار)',-5,5,0.1,0)+sl('tk','k (أعلى/أسفل)',-5,5,0.1,0)+'<div class="out" id="to"></div><div class="legend"><span><i style="background:var(--mute)"></i>الأصل f</span><span><i style="background:var(--c2)"></i>بعد التحويل g</span></div></div></div>');
+ const q=i=>el.querySelector('#'+i);let bi=0;pressed(q('tb'),0);
+ const P=new Plot(q('tf'),{view:{x0:-7,x1:7}});
+ function up(){svals(el,['ta','tbb','th','tk']);const a=+q('ta').value,b=+q('tbb').value,h=+q('th').value,k=+q('tk').value,f=BASES[bi][1],c=CS();
+  P.fns=[{f,c:c.mute,w:2,dash:[6,5]},{f:x=>a*f(b*(x-h))+k,c:c.c2,w:3}];P.draw();const e=[];
+  if(a<0)e.push('انعكاس حول محور x');if(Math.abs(a)!==1&&a!==0)e.push(Math.abs(a)>1?'تمدد رأسي ×'+fmt(Math.abs(a)):'انكماش رأسي ×'+fmt(Math.abs(a)));if(a===0)e.push('a = 0 ← تصير ثابتاً');
+  if(b<0)e.push('انعكاس حول محور y');if(Math.abs(b)!==1&&b!==0)e.push(Math.abs(b)>1?'انضغاط أفقي ×1/'+fmt(Math.abs(b)):'تمدد أفقي ×'+fmt(1/Math.abs(b),3));
+  if(h)e.push('إزاحة '+(h>0?'لليمين ':'لليسار ')+fmt(Math.abs(h)));if(k)e.push('إزاحة '+(k>0?'للأعلى ':'للأسفل ')+fmt(Math.abs(k)));
+  q('to').innerHTML='<div class="big" style="font-size:20px">g(x) = '+fmt(a)+'·f('+fmt(b)+'(x '+(h<0?'+ '+fmt(-h):'− '+fmt(h))+')) '+(k<0?'− '+fmt(-k):'+ '+fmt(k))+'</div>'+(e.length?ul(e):'<p>بدون تحويل</p>')}
+ el.addEventListener('input',up);q('tb').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;bi=+b.dataset.i;pressed(q('tb'),bi);up()});up()};
+
+/* --- equation classifier + numeric solver --- */
+function classifyEq(src){const t=src.replace(/\s+/g,'').toLowerCase();
+ if(/y'|y''|dy\/dx|d\^2y|y′/.test(t))return['معادلة تفاضلية','بيها مشتقة للدالة المجهولة (y′ أو dy/dx)، فالمجهول دالة كاملة مو رقم','روح لقسم المعادلات التفاضلية: صنّف الرتبة والخطية، بعدين اختار الطريقة'];
+ if(/[<>≤≥]/.test(t))return['متباينة','بيها علامة < أو > بدل =','حل مثل المعادلة واقلب الإشارة عند الضرب بسالب، واستخدم جدول الإشارات'];
+ if(/y/.test(t))return['معادلة بمتغيرين','بيها x و y، فهي تمثل منحنياً (أو مستقيماً) مو قيمة واحدة','تحتاج معادلة ثانية (نظام)، أو تعزل y وترسمها'];
+ if(/sin|cos|tan|sec|csc|cot/.test(t))return['مثلثية','المجهول داخل دالة مثلثية','اعزل الدالة، أوجد الزاوية المرجعية، وأضف الدورة (2πk). الحلول لا نهائية'];
+ if(/ln|log/.test(t))return['لوغاريتمية','المجهول داخل لوغاريتم','اجمع اللوغاريتمات بالقوانين، حوّلها لأسية، وتأكد إن الداخل موجب'];
+ if(/\^\(?-?[0-9.]*[a-z]*x/.test(t.replace(/x\^/g,'X^'))||/exp\(/.test(t))return['أسية','المجهول بالأس','وحّد الأساس، أو خذ ln للطرفين'];
+ if(/sqrt|\^\(?1\/|\^0?\.5|cbrt/.test(t))return['جذرية','المجهول تحت جذر','اعزل الجذر، ربّع الطرفين، وتحقق من الحلول لأن التربيع يجيب حلولاً دخيلة'];
+ if(/abs\(/.test(t))return['قيمة مطلقة','المجهول داخل |…|','قسّمها لحالتين: الداخل = +k، والداخل = −k'];
+ if(/\/\(?[^=]*x/.test(t)&&/\/[^=]*x/.test(t))return['كسرية (نسبية)','المجهول بالمقام','اضرب بالمقام المشترك، حل، واستبعد القيم اللي تصفّر المقام'];
+ let deg=/x/.test(t)?1:0;(t.match(/x\^\(?(\d+)/g)||[]).forEach(m=>{deg=Math.max(deg,+m.replace(/\D/g,''))});(t.match(/\)\^(\d+)/g)||[]).forEach(m=>{deg=Math.max(deg,+m.replace(/\D/g,''))});
+ if(deg<=1)return['خطية','أعلى أس للمجهول = 1','اعزل المجهول'];
+ if(deg===2)return['تربيعية','أعلى أس = 2','حلّل، أو أكمل المربع، أو استخدم القانون العام، والمميز يحدد عدد الحلول'];
+ return['كثيرة حدود من الدرجة '+deg,'أعلى أس = '+deg,'جرّب الجذور النسبية، وبعدها قسمة تركيبية حتى تنزل الدرجة']}
+const EQP=['x^3-6x^2+11x-6=0','2x-7=3','x^2+x-6=0','sqrt(x+3)=x-3','abs(x-2)=5','2^(x+1)=16','ln(x)=2','2sin(x)=1','(x+1)/(x-2)=3',"y'=2y",'x^2-4<0'];
+LABS.eqsolver=el=>{labBox(el,'مُميِّز المعادلات وحلها العددي','<div class="labin two"><div class="fig" id="ef"></div><div class="ctl">'+fin('ei','المعادلة','x^3-6x^2+11x-6=0')+chips('ep',EQP)+'<div class="out" id="eo"></div></div></div>');
+ const q=i=>el.querySelector('#'+i);let g=null,rs=[];
+ const P=new Plot(q('ef'),{view:{x0:-6,x1:6},post:p=>rs.forEach(r=>p.dot(r,0,p.col.c2,6))});
+ function up(){const s=q('ei').value;const[n,why,how]=classifyEq(s);let h='<span class="badge">'+n+'</span><p style="margin:8px 0 4px"><b>شلون عرفنا:</b> '+why+'</p><p style="margin:0 0 8px"><b>الطريقة:</b> '+how+'</p>';g=null;rs=[];
+  if(!/[<>≤≥]|y/.test(s.toLowerCase().replace(/\s/g,''))){const parts=s.split('=');try{const L=compile(parts[0]),R=parts[1]!==undefined&&parts[1].trim()?compile(parts[1]):()=>0;g=x=>L(x)-R(x);q('ei').classList.remove('err');
+   rs=roots(g,-12,12,6000);h+=KV('الحلول العددية (بين −12 و 12):',rs.length?rs.slice(0,10).map(x=>frac(x)).join(' ، ')+(rs.length>10?' …':''):'ماكو حل حقيقي بالمدى')+'<p style="font-size:13px;color:var(--mute);margin:6px 0 0">الرسم يبين y = الطرف الأيسر − الطرف الأيمن، والحلول هي أصفاره.</p>'}catch(e){q('ei').classList.add('err');h+=KV('','ما كدرت أفهم الكتابة: '+esc(e.message))}}
+  P.fns=[{f:g,c:CS().c1}];q('eo').innerHTML=h;P.draw()}
+ q('ei').addEventListener('input',up);q('ep').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;q('ei').value=EQP[+b.dataset.i];pressed(q('ep'),+b.dataset.i);up()});up()};
+
+/* --- unit circle --- */
+LABS.unitcircle=el=>{labBox(el,'دائرة الوحدة','<div class="labin two"><div class="fig" id="uf"></div><div class="ctl">'+sl('ut','الزاوية θ (درجة)',0,360,1,30)+'<div class="out" id="uo"></div></div></div><div class="fig sm" id="uw" style="margin-top:12px"></div><div class="legend" style="margin-top:6px"><span><i style="background:var(--c1)"></i>cos</span><span><i style="background:var(--c2)"></i>sin</span><span><i style="background:var(--c3)"></i>tan</span></div>');
+ const q=i=>el.querySelector('#'+i);let th=Math.PI/6;
+ const P=new Plot(q('uf'),{view:{x0:-1.8,x1:1.8},controls:false,post:p=>{const c=p.col,pts=[];for(let i=0;i<=100;i++){const a=i/100*2*Math.PI;pts.push([Math.cos(a),Math.sin(a)])}p.path(pts,c.ink,1.8);
+  const x=Math.cos(th),y=Math.sin(th),arc=[];for(let i=0;i<=30;i++){const a=th*i/30;arc.push([.25*Math.cos(a),.25*Math.sin(a)])}p.path(arc,c.c3,2);
+  p.line(0,0,x,y,c.ink,2.2);p.line(0,0,x,0,c.c1,4);p.line(x,0,x,y,c.c2,4);if(Math.abs(Math.tan(th))<3)p.line(1,0,1,Math.tan(th),c.c3,3);p.dot(x,y,c.c2,6);p.text('(cos θ, sin θ)',x,y,c.ink,'left',-10)}});
+ const W=new Plot(q('uw'),{view:{x0:-.4,x1:6.7,y0:-1.7,y1:1.7},aspect:false,controls:false,fns:[{f:Math.cos},{f:Math.sin},{f:Math.tan,w:1.6}],post:p=>{p.line(th,p.v.y0,th,p.v.y1,p.col.mute,1.4,[4,4]);p.dot(th,Math.sin(th),p.col.c2,5);p.dot(th,Math.cos(th),p.col.c1,5)}});
+ function piFrac(d){const g=gcd(d,180);return d===0?'0':(d/g===1?'':d/g)+'π'+(180/g===1?'':'/'+180/g)}
+ function up(){const d=+q('ut').value;th=d*Math.PI/180;svals(el,['ut']);const c=CS();W.fns=[{f:Math.cos,c:c.c1},{f:Math.sin,c:c.c2},{f:Math.tan,c:c.c3,w:1.6}];
+  const qd=d%90===0?'على محور':'الربع '+['الأول','الثاني','الثالث','الرابع'][Math.floor(d/90)%4],ref=[d,180-d,d-180,360-d][Math.floor(d/90)%4];const t=Math.tan(th);
+  q('uo').innerHTML='<div class="big">θ = '+d+'° = '+piFrac(d)+'</div>'+KV('بالراديان:',r2(th,4))+KV('sin θ =',r2(Math.sin(th),4))+KV('cos θ =',r2(Math.cos(th),4))+KV('tan θ =',Math.abs(t)>1e10?'غير معرّف':r2(t,4))+KV('',qd+(d%90?' ، الزاوية المرجعية '+ref+'°':''));P.draw();W.draw()}
+ el.addEventListener('input',up);up()};
+
+/* --- complex plane --- */
+LABS.complex=el=>{labBox(el,'المستوي المركب والجذور النونية','<div class="labin two"><div class="fig" id="xf"></div><div class="ctl">'+sl('xa','الجزء الحقيقي a',-3,3,0.1,1)+sl('xb','الجزء التخيلي b',-3,3,0.1,1.7)+sl('xn','n للجذور النونية',2,8,1,3)+'<div class="out" id="xo"></div></div></div>');
+ const q=i=>el.querySelector('#'+i);let a=1,b=1.7,n=3;
+ const P=new Plot(q('xf'),{view:{x0:-4,x1:4},post:p=>{const c=p.col,r=Math.hypot(a,b),t=Math.atan2(b,a),rr=r**(1/n),R=[];for(let k=0;k<=n;k++){const an=(t+2*Math.PI*k)/n;R.push([rr*Math.cos(an),rr*Math.sin(an)])}
+  const cir=[];for(let i=0;i<=80;i++){const u=i/80*2*Math.PI;cir.push([rr*Math.cos(u),rr*Math.sin(u)])}p.path(cir,c.mute,1.2,[4,4]);p.path(R,c.c2,2,null,alpha(c.c2,.1));R.slice(0,n).forEach(([x,y])=>p.dot(x,y,c.c2,5));
+  p.line(0,0,a,b,c.c1,3);p.dot(a,b,c.c1,7);p.text('z',a,b,c.c1,'left',-10);p.dot(a,-b,c.mute,5,true);p.text('z̄',a,-b,c.mute,'left',22);p.text('Re',p.v.x1-0.4,0,c.mute,'left',-4);p.text('Im',0.1,p.v.y1-0.2,c.mute,'left',14)}});
+ function up(){a=+q('xa').value;b=+q('xb').value;n=+q('xn').value;svals(el,['xa','xb','xn']);const r=Math.hypot(a,b),t=Math.atan2(b,a),z2=[a*a-b*b,2*a*b];
+  q('xo').innerHTML='<div class="big">z = '+fmt(a)+(b<0?' − ':' + ')+fmt(Math.abs(b))+'i</div>'+KV('|z| =',r2(r))+KV('arg z =',r2(t)+' rad = '+r2(t*180/Math.PI,1)+'°')+KV('قطبية:',r2(r)+'·e^('+r2(t)+'i)')+KV('z² =',r2(z2[0])+(z2[1]<0?' − ':' + ')+r2(Math.abs(z2[1]))+'i')+KV('الجذور النونية:','عدد '+n+' على دائرة نصف قطرها '+r2(r**(1/n))+'، والفرق بينها '+r2(360/n,1)+'°');P.draw()}
+ el.addEventListener('input',up);up()};
+
+/* --- matrix --- */
+LABS.matrix=el=>{labBox(el,'حاسبة المحدد والمعكوس','<div class="ctl"><div class="chips" id="ms"><button class="chip ar" type="button" data-n="2">2×2</button><button class="chip ar" type="button" data-n="3" aria-pressed="true">3×3</button></div><div id="mg"></div><div class="out" id="mo"></div></div>');
+ const q=i=>el.querySelector('#'+i);let N=3;const def={2:[[2,1],[1,3]],3:[[2,1,0],[1,3,1],[0,1,4]]};
+ function grid(){q('mg').innerHTML='<div class="ltr" style="display:grid;grid-template-columns:repeat('+N+',84px);gap:6px">'+def[N].flat().map((v,i)=>'<input class="f num" data-i="'+i+'" value="'+v+'" inputmode="decimal">').join('')+'</div>';up()}
+ function det(M){const n=M.length;if(n===1)return M[0][0];if(n===2)return M[0][0]*M[1][1]-M[0][1]*M[1][0];let s=0;for(let j=0;j<n;j++)s+=(j%2?-1:1)*M[0][j]*det(M.slice(1).map(r=>r.filter((_,k)=>k!==j)));return s}
+ function inv(M){const n=M.length,A=M.map((r,i)=>[...r,...r.map((_,j)=>i===j?1:0)]);for(let c=0;c<n;c++){let p=c;for(let r=c+1;r<n;r++)if(Math.abs(A[r][c])>Math.abs(A[p][c]))p=r;if(Math.abs(A[p][c])<1e-12)return null;[A[c],A[p]]=[A[p],A[c]];const d=A[c][c];A[c]=A[c].map(v=>v/d);for(let r=0;r<n;r++)if(r!==c){const f=A[r][c];A[r]=A[r].map((v,j)=>v-f*A[c][j])}}return A.map(r=>r.slice(n))}
+ function up(){const v=$$('input',q('mg')).map(i=>+i.value||0);const M=[];for(let i=0;i<N;i++)M.push(v.slice(i*N,i*N+N));def[N]=M;const d=det(M),I=inv(M),tr=M.reduce((s,r,i)=>s+r[i],0);
+  let h='<div class="big">det = '+frac(d)+'</div>'+KV('الأثر (tr) =',frac(tr));
+  h+=I?'<p style="margin:8px 0 4px">المعكوس:</p><div class="scroll"><table class="dtab" style="width:auto">'+I.map(r=>'<tr>'+r.map(x=>'<td>'+frac(x)+'</td>').join('')+'</tr>').join('')+'</table></div>':'<p>det = 0 ← المصفوفة منفردة وما إلها معكوس (الصفوف مرتبطة خطياً)</p>';
+  q('mo').innerHTML=h}
+ q('mg').addEventListener('input',up);q('ms').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;N=+b.dataset.n;$$('.chip',q('ms')).forEach(c=>c.setAttribute('aria-pressed',String(c===b)));grid()});grid()};
+
+/* --- conics --- */
+LABS.conic=el=>{labBox(el,'مستكشف القطوع المخروطية','<div class="labin two"><div class="fig" id="kf"></div><div class="ctl">'+chips('kt',['دائرة','مكافئ','ناقص','زائد'],1)+sl('ka','a (أو p للمكافئ)',0.5,5,0.1,3)+sl('kb','b',0.5,5,0.1,2)+'<div class="out" id="ko"></div></div></div>');
+ const q=i=>el.querySelector('#'+i);let T0=2,a=3,b=2;pressed(q('kt'),2);
+ const P=new Plot(q('kf'),{view:{x0:-8,x1:8},post:p=>{const c=p.col,pts=[],N=240;
+  if(T0===0){for(let i=0;i<=N;i++){const t=i/N*2*Math.PI;pts.push([a*Math.cos(t),a*Math.sin(t)])}p.path(pts,c.c1,3);p.dot(0,0,c.c2,5)}
+  if(T0===1){for(let i=0;i<=N;i++){const t=-10+20*i/N;pts.push([t*t/(4*a),t])}p.path(pts,c.c1,3);p.dot(a,0,c.c2,6);p.text('البؤرة',a,0,c.c2,'left',-10);p.line(-a,p.v.y0,-a,p.v.y1,c.c3,2,[6,5]);p.text('الدليل',-a,p.v.y1-1,c.c3,'left',0)}
+  if(T0===2){for(let i=0;i<=N;i++){const t=i/N*2*Math.PI;pts.push([a*Math.cos(t),b*Math.sin(t)])}p.path(pts,c.c1,3);const cc=Math.sqrt(Math.abs(a*a-b*b));if(a>=b){p.dot(cc,0,c.c2,6);p.dot(-cc,0,c.c2,6)}else{p.dot(0,cc,c.c2,6);p.dot(0,-cc,c.c2,6)}}
+  if(T0===3){for(const s of[1,-1]){const br=[];for(let i=0;i<=N;i++){const t=-3+6*i/N;br.push([s*a*Math.cosh(t),b*Math.sinh(t)])}p.path(br,c.c1,3)}p.lineThrough(0,0,b/a,c.c3,1.6,[6,5]);p.lineThrough(0,0,-b/a,c.c3,1.6,[6,5]);const cc=Math.hypot(a,b);p.dot(cc,0,c.c2,6);p.dot(-cc,0,c.c2,6)}}});
+ function up(){a=+q('ka').value;b=+q('kb').value;svals(el,['ka','kb']);let h='';const A2=fmt(a*a,4),B2=fmt(b*b,4);
+  if(T0===0)h='<div class="big">x² + y² = '+A2+'</div>'+KV('نصف القطر:',fmt(a))+KV('e =','0');
+  if(T0===1)h='<div class="big">y² = '+fmt(4*a,4)+'x</div>'+KV('البؤرة:','('+fmt(a)+', 0)')+KV('الدليل:','x = −'+fmt(a))+KV('e =','1');
+  if(T0===2){const cc=Math.sqrt(Math.abs(a*a-b*b)),M=Math.max(a,b);h='<div class="big">x²/'+A2+' + y²/'+B2+' = 1</div>'+KV('c =','√|a² − b²| = '+r2(cc))+KV('e = c/'+(a>=b?'a':'b')+' =',r2(cc/M))+KV('',a===b?'لمن a = b تصير دائرة':'البؤرتان على المحور '+(a>b?'الأفقي':'العمودي'))}
+  if(T0===3){const cc=Math.hypot(a,b);h='<div class="big">x²/'+A2+' − y²/'+B2+' = 1</div>'+KV('c =','√(a² + b²) = '+r2(cc))+KV('e =',r2(cc/a))+KV('التقارب:','y = ±'+r2(b/a)+'x')}
+  q('ko').innerHTML=h;P.draw()}
+ el.addEventListener('input',up);q('kt').addEventListener('click',e=>{const bt=e.target.closest('.chip');if(!bt)return;T0=+bt.dataset.i;pressed(q('kt'),T0);up()});up()};
+/* ================= المختبرات (2) ================= */
+/* --- limits --- */
+const LIMP=[['sin(x)/x','0'],['(x^2-1)/(x-1)','1'],['1/x','0'],['abs(x)/x','0'],['(1+1/x)^x','inf'],['(3x^2+1)/(x^2-5)','inf'],['(1-cos(x))/x^2','0'],['1/x^2','0'],['(sqrt(x+4)-2)/x','0'],['x*ln(x)','0'],['sin(1/x)','0']];
+function judge(v){const n=v.length,L=v[n-1],P=v[n-2];if(v.slice(-3).every(isFinite)){if(Math.abs(L-P)<1e-3*(1+Math.abs(L))&&Math.abs(v[n-3]-P)<5e-2*(1+Math.abs(L)))return{k:'n',v:L};
+  const g=v.slice(-4).map(Math.abs);if(Math.abs(L)>1e3&&g.every((x,i)=>i===0||x>g[i-1]*1.5)&&v.slice(-3).every(x=>Math.sign(x)===Math.sign(L)))return{k:'i',v:Math.sign(L)}}
+ if(!isFinite(L)&&!Number.isNaN(L))return{k:'i',v:Math.sign(L)};return{k:'x'}}
+const niceV=v=>{const r=Math.round(v*1e4)/1e4;return Math.abs(r-v)<5e-5?fmt(r):fmt(v,6)};
+LABS.limit=el=>{labBox(el,'مختبر النهايات','<div class="labin two"><div class="fig" id="lf"></div><div class="ctl">'+fin('lfx','f(x) =','sin(x)/x')+'<label>x تقترب من (رقم، أو inf، أو -inf)<input class="f" id="la" value="0" spellcheck="false" autocapitalize="off"></label>'+chips('lp',LIMP.map(p=>p[0]+' → '+(p[1]==='inf'?'∞':p[1])))+'</div></div><div class="out" id="lo" style="margin-top:12px"></div>');
+ const q=i=>el.querySelector('#'+i);let f=null,a=0,res=null;
+ const P=new Plot(q('lf'),{view:{x0:-5,x1:5},post:p=>{if(!f)return;if(isFinite(a)){p.line(a,p.v.y0,a,p.v.y1,p.col.mute,1.2,[4,4]);if(res&&res.k==='n')p.dot(a,res.v,p.col.c2,6,true)}}});
+ function up(){f=tryCompile(q('lfx'));const as=q('la').value.trim().toLowerCase().replace('∞','inf');let rows='',verdict='';
+  if(!f){q('lo').innerHTML='اكتب دالة صحيحة';return}
+  if(/inf/.test(as)){const s=as.includes('-')||as.includes('−')?-1:1;a=s*Infinity;const xs=[10,100,1e3,1e4,1e5,1e6].map(x=>x*s),vs=xs.map(x=>f(x));res=judge(vs);
+   rows='<thead><tr><th>x</th><th>f(x)</th></tr></thead>'+xs.map((x,i)=>'<tr><td>'+fmt(x)+'</td><td>'+fmt(vs[i],8)+'</td></tr>').join('');
+   verdict=res.k==='n'?'النهاية = '+niceV(res.v):res.k==='i'?'النهاية = '+(res.v>0?'+∞':'−∞'):'ما تستقر على قيمة: النهاية غير موجودة';
+   P.setView({x0:-2,x1:s>0?40:2,...(s<0?{x0:-40}:{})})}
+  else{a=+as;if(!isFinite(a)){q('lo').innerHTML='اكتب رقماً أو inf';return}const hs=[0.1,0.01,1e-3,1e-4,1e-5,1e-6],L=hs.map(h=>f(a-h)),R=hs.map(h=>f(a+h));const jl=judge(L),jr=judge(R);
+   rows='<thead><tr><th>h</th><th>f(a − h) من اليسار</th><th>f(a + h) من اليمين</th></tr></thead>'+hs.map((h,i)=>'<tr><td>'+fmt(h)+'</td><td>'+fmt(L[i],8)+'</td><td>'+fmt(R[i],8)+'</td></tr>').join('');
+   const d=x=>x.k==='n'?niceV(x.v):x.k==='i'?(x.v>0?'+∞':'−∞'):'غير مستقرة';
+   if(jl.k==='n'&&jr.k==='n'&&Math.abs(jl.v-jr.v)<1e-3*(1+Math.abs(jr.v))){res=jr;verdict='النهاية = '+niceV(jr.v)}else if(jl.k==='i'&&jr.k==='i'&&jl.v===jr.v){res=jr;verdict='النهاية = '+(jr.v>0?'+∞':'−∞')}else{res=null;verdict='النهاية غير موجودة: من اليسار '+d(jl)+' ومن اليمين '+d(jr)}
+   const fa=f(a);verdict+=' <span style="font-weight:400;color:var(--mute)">، و f(a) '+(isFinite(fa)?'= '+fmt(fa):'غير معرّفة')+(res&&res.k==='n'&&isFinite(fa)&&Math.abs(fa-res.v)<1e-6?' ← متصلة عند a':'')+'</span>';
+   P.setView({x0:a-5,x1:a+5,y0:-4,y1:4})}
+  q('lo').innerHTML='<div class="big" style="font-size:21px;direction:rtl">'+verdict+'</div><div class="scroll"><table class="dtab">'+rows+'</table></div>';P.fns=[{f,c:CS().c1}];P.draw()}
+ el.addEventListener('input',up);q('lp').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const[x,y]=LIMP[+b.dataset.i];q('lfx').value=x;q('la').value=y;pressed(q('lp'),+b.dataset.i);up()});up()};
+
+/* --- secant → tangent --- */
+LABS.secant=el=>{labBox(el,'من القاطع إلى المماس','<div class="labin two"><div class="fig" id="df"></div><div class="ctl">'+fin('dfx','f(x) =','x^2')+sl('da','النقطة a',-3,3,0.05,1)+sl('dh','حجم h (سحب لليسار = أصغر)',-3,0.5,0.01,0.3)+'<label class="inl"><input type="checkbox" id="dd"> ارسم المشتقة f′(x)</label><div class="out" id="do"></div><div class="legend"><span><i style="background:var(--c2)"></i>القاطع</span><span><i style="background:var(--c4)"></i>المماس</span></div></div></div>');
+ const q=i=>el.querySelector('#'+i);let f=x=>x*x,a=1,h=2;
+ const P=new Plot(q('df'),{view:{x0:-4,x1:4},post:p=>{const c=p.col,fa=f(a),fb=f(a+h),m=(fb-fa)/h,t=D1(f,a);p.lineThrough(a,fa,m,c.c2,2.2);p.lineThrough(a,fa,t,c.c4,2,[7,5]);p.dot(a,fa,c.ink,6);p.dot(a+h,fb,c.c2,6);p.text('a',a,fa,c.ink,'left',-10)}});
+ function up(){f=tryCompile(q('dfx'))||f;a=+q('da').value;h=10**(+q('dh').value);q('dav').textContent=fmt(a,3);q('dhv').textContent='h = '+fmt(h,3);
+  const fa=f(a),m=(f(a+h)-fa)/h,t=D1(f,a);const c=CS();P.fns=[{f,c:c.c1}];if(q('dd').checked)P.fns.push({f:x=>D1(f,x),c:c.c3,w:2,dash:[2,4]});
+  q('do').innerHTML=KV('ميل القاطع [f(a+h) − f(a)]/h =',fmt(m,7))+'<div class="big">f′(a) ≈ '+fmt(t,7)+'</div>'+KV('الفرق:',fmt(Math.abs(m-t),3))+'<p style="font-size:14px;color:var(--mute);margin:6px 0 0">كل ما تصغّر h، ميل القاطع يقترب من المشتقة. هذا هو التعريف بالضبط.</p>';P.draw()}
+ el.addEventListener('input',up);up()};
+
+/* --- Riemann sums --- */
+LABS.riemann=el=>{labBox(el,'مجاميع ريمان','<div class="labin two"><div class="fig" id="rf"></div><div class="ctl">'+fin('rfx','f(x) =','x^2')+'<div class="row"><label>من a<input class="f num" id="ra" value="0" inputmode="decimal"></label><label>إلى b<input class="f num" id="rb" value="2" inputmode="decimal"></label></div>'+sl('rn','عدد المستطيلات n',1,100,1,6)+chips('rm',['يسار','يمين','منتصف','شبه منحرف'],1)+'<div class="out" id="ro"></div></div></div>');
+ const q=i=>el.querySelector('#'+i);let f=x=>x*x,a=0,b=2,n=6,M=0;pressed(q('rm'),0);
+ const P=new Plot(q('rf'),{aspect:false,pre:p=>{const c=p.col,dx=(b-a)/n;for(let i=0;i<n;i++){const x0=a+i*dx,x1=x0+dx;let pts;
+   if(M===3)pts=[[x0,0],[x0,f(x0)],[x1,f(x1)],[x1,0]];else{const y=f(M===0?x0:M===1?x1:(x0+x1)/2);pts=[[x0,0],[x0,y],[x1,y],[x1,0]]}
+   p.path([...pts,pts[0]],c.c3,1.2,null,alpha(c.c3,.28))}}});
+ function sum(){const dx=(b-a)/n;let s=0;for(let i=0;i<n;i++){const x0=a+i*dx,x1=x0+dx;s+=M===3?(f(x0)+f(x1))/2:f(M===0?x0:M===1?x1:(x0+x1)/2)}return s*dx}
+ function up(){f=tryCompile(q('rfx'))||f;a=+q('ra').value;b=+q('rb').value;n=+q('rn').value;svals(el,['rn']);if(!(b>a)){q('ro').innerHTML='لازم b أكبر من a';return}
+  let lo=0,hi=0;for(let i=0;i<=200;i++){const y=f(a+(b-a)*i/200);if(isFinite(y)){lo=Math.min(lo,y);hi=Math.max(hi,y)}}const pad=(hi-lo)*.15||1,px=(b-a)*.2;P.setView({x0:a-px,x1:b+px,y0:lo-pad,y1:hi+pad});
+  P.fns=[{f,c:CS().c1,w:3}];const S=sum(),E=simpson(f,a,b,2000);
+  q('ro').innerHTML=KV('المجموع التقريبي:','<span class="big">'+fmt(S,7)+'</span>')+KV('التكامل (سمبسون):',fmt(E,8))+KV('الخطأ:',fmt(Math.abs(S-E),3)+(Math.abs(E)>1e-12?' ('+fmt(Math.abs(S-E)/Math.abs(E)*100,3)+'%)':''));P.draw()}
+ el.addEventListener('input',up);q('rm').addEventListener('click',e=>{const bt=e.target.closest('.chip');if(!bt)return;M=+bt.dataset.i;pressed(q('rm'),M);up()});up()};
+
+/* --- integration method wizard --- */
+const WZ={
+ s:[T`هل يتحول لتكامل من الجدول بعد تبسيط بسيط (توزيع، قسمة كل حد على المقام، متطابقة)؟`,'@m-basic','a'],
+ a:[T`هل تشوف دالة داخلية ومشتقتها (أو مضاعف منها) مضروبة بيها؟ مثل \(x\,e^{x^2}\) أو \(\frac{\ln x}{x}\) أو \(\frac{2x}{x^2+1}\)`,'@m-sub','b'],
+ b:['هل هو كسر نسبي (كثيرة حدود ÷ كثيرة حدود)؟','b2','c'],
+ b2:['هل المقام يتحلل لعوامل خطية أو تربيعية؟','@m-pf','@m-sq'],
+ c:[T`هل بيه جذر بشكل \(\sqrt{a^2-x^2}\) أو \(\sqrt{a^2+x^2}\) أو \(\sqrt{x^2-a^2}\)؟`,'@m-trigsub','d'],
+ d:[T`هل هو حاصل ضرب نوعين مختلفين؟ مثل \(x\cos x\)، \(x^2e^x\)، \(\ln x\)، \(e^x\sin x\)، \(\arctan x\)`,'d2','e'],
+ d2:['هل الاثنين أسية × مثلثية، فالتكامل يرجع لنفسه؟','@m-cyc','d3'],
+ d3:['هل هو كثيرة حدود درجتها 2 فما فوق × (أسية أو جيب)؟','@m-tab','@m-parts'],
+ e:[T`هل بيه قوى لدوال مثلثية مثل \(\sin^mx\cos^nx\) أو \(\tan^mx\sec^nx\)؟`,'@m-trigpow','f'],
+ f:['هل حد التكامل لا نهائي، أو الدالة تنفجر داخل الفترة؟','@m-improper','g'],
+ g:[T`هل بيه جذر مثل \(\sqrt[n]{ax+b}\)، أو كسر بدلالة sin و cos؟`,'@m-rat','@m-num']};
+LABS.intwizard=el=>{labBox(el,'مساعد: شنو طريقة التكامل المناسبة؟','<div class="wiz" id="wz"></div>');
+ const box=el.querySelector('#wz');let trail=[];
+ function show(k){if(k[0]==='@'){const card=document.getElementById(k.slice(1));const name=card?card.querySelector('h3').textContent:'';box.innerHTML='<div class="trail">'+trail.length+' أسئلة</div><div class="card"><span class="k" style="color:var(--mute)">الطريقة المقترحة</span><h3 style="font-size:22px;margin:4px 0 8px">'+esc(name)+'</h3><div class="row"><button class="btn" type="button" id="wgo">افتح البطاقة والمثال</button><button class="btn ghost" type="button" id="wre">من جديد</button></div></div>';
+   box.querySelector('#wgo').onclick=()=>{if(card){card.scrollIntoView({behavior:'smooth',block:'center'});card.style.outline='3px solid var(--c2)';setTimeout(()=>card.style.outline='',2200)}};box.querySelector('#wre').onclick=()=>{trail=[];show('s')};return}
+  const[qq,y,n]=WZ[k];box.innerHTML='<div class="trail">سؤال '+(trail.length+1)+'</div><div class="q">'+qq+'</div><div class="row"><button class="btn" type="button" data-g="'+y+'">نعم</button><button class="btn ghost" type="button" data-g="'+n+'">لا</button>'+(trail.length?'<button class="btn ghost" type="button" data-b="1">رجوع</button>':'')+'</div>';
+  $$('button',box).forEach(b=>b.onclick=()=>{if(b.dataset.b){show(trail.pop())}else{trail.push(k);show(b.dataset.g)}});tex(box)}
+ show('s')};
+
+/* --- ODE classifier --- */
+LABS.odeclass=el=>{labBox(el,'المصنّف: حاول تعرف النوع بنفسك ثم اكشف',reveal([
+ [T`\(\dfrac{dy}{dx}=x^2y\)`,T`تفاضلية عادية، رتبة 1، خطية، وتنفصل أيضاً. الحل بفصل المتغيرات: \(y=Ce^{x^3/3}\)`],
+ [T`\(y'+2y=e^x\)`,T`رتبة 1، خطية غير متجانسة. الحل بعامل التكامل \(e^{2x}\): \(y=\frac{e^x}3+Ce^{-2x}\)`],
+ [T`\(y''+4y=0\)`,T`رتبة 2، خطية متجانسة بمعاملات ثابتة. \(r=\pm2i\Rightarrow y=C_1\cos2x+C_2\sin2x\)`],
+ [T`\(y'=\dfrac{x^2+y^2}{xy}\)`,T`رتبة 1، غير خطية، متجانسة (دالة بـ y/x). نعوّض \(v=y/x\)`],
+ [T`\((y')^2+y=x\)`,T`رتبة 1 ودرجة 2، وغير خطية لأن y′ مرفوعة لأس 2`],
+ [T`\(y'+y=xy^3\)`,T`برنولي بـ n = 3. نعوّض \(v=y^{-2}\) فتصير خطية`],
+ [T`\(\dfrac{\partial u}{\partial t}=k\dfrac{\partial^2u}{\partial x^2}\)`,T`جزئية (PDE) رتبة 2، معادلة الحرارة. الحل بفصل المتغيرات`],
+ [T`\(x^2-5x+6=0\)`,T`<b>مو تفاضلية!</b> جبرية تربيعية، المجهول رقم وماكو مشتقة. الحلول 2 و 3`],
+ [T`\(y''+y'\sin y=0\)`,T`رتبة 2، غير خطية بسبب \(\sin y\)`],
+ [T`\((3x^2+y)\,dx+(x+2y)\,dy=0\)`,T`تامة لأن \(M_y=1=N_x\). الحل \(x^3+xy+y^2=C\)`],
+ [T`\(x^2y''-2xy'+2y=0\)`,T`أويلر-كوشي. نعوّض \(y=x^r\): \(r^2-3r+2=0\Rightarrow y=C_1x+C_2x^2\)`],
+ [T`\(my''+cy'+ky=F_0\cos\omega t\)`,T`رتبة 2، خطية غير متجانسة: اهتزاز قسري. \(y_h\) من المعادلة المميزة، و \(y_p\) بالمعاملات غير المحددة`]]))};
+
+/* --- slope field --- */
+const SFP=[['x+y','خطية'],['-y','تحلل أسي (قابلة للفصل)'],['y*(1-y/4)','لوجستي'],['x*y','قابلة للفصل'],['sin(x)','تكامل مباشر'],['x-y','خطية'],['-x/y','دوائر (قابلة للفصل)'],['y^2-x','ريكاتي، غير خطية']];
+LABS.slope=el=>{labBox(el,"حقل الاتجاهات: y′ = f(x, y)",'<div class="labin two"><div class="fig" id="ff"></div><div class="ctl">'+fin('ffx',"y′ =",'x+y')+chips('fp',SFP.map(p=>p[0]))+'<div class="out" id="fo2"></div><button class="btn ghost" type="button" id="fclr">امسح الحلول</button><p style="font-size:14px;color:var(--mute);margin:0">المس أي نقطة بالرسم حتى يترسم منحني الحل اللي يمر بيها (بطريقة RK4).</p></div></div>');
+ const q=i=>el.querySelector('#'+i);let f=(x,y)=>x+y,sols=[];
+ function rk(x,y,h,lim){const pts=[[x,y]];for(let i=0;i<4000;i++){const k1=f(x,y),k2=f(x+h/2,y+h/2*k1),k3=f(x+h/2,y+h/2*k2),k4=f(x+h,y+h*k3);y+=h/6*(k1+2*k2+2*k3+k4);x+=h;if(!isFinite(y)||Math.abs(y)>lim||x<P.v.x0-1||x>P.v.x1+1)break;pts.push([x,y])}return pts}
+ const P=new Plot(q('ff'),{view:{x0:-5,x1:5},onTap:(x,y)=>{sols.push([x,y]);P.draw()},pre:p=>{const c=p.col,g=p.g,st=Math.max(26,Math.min(p.W,p.H)/18);g.strokeStyle=c.mute;g.lineWidth=1.4;g.beginPath();
+   for(let px=st/2;px<p.W;px+=st)for(let py=st/2;py<p.H;py+=st){const x=p.ix(px),y=p.iy(py);let m;try{m=f(x,y)}catch(e){continue}if(!isFinite(m))continue;const sx=p.W/(p.v.x1-p.v.x0),sy=p.H/(p.v.y1-p.v.y0),dx=sx,dy=-m*sy,L=Math.hypot(dx,dy),l=st*.36;g.moveTo(px-dx/L*l,py-dy/L*l);g.lineTo(px+dx/L*l,py+dy/L*l)}g.stroke()},
+  post:p=>{const lim=(p.v.y1-p.v.y0)*3;sols.forEach(([x,y],i)=>{const col=[p.col.c2,p.col.c1,p.col.c4,p.col.c3][i%4];const A=rk(x,y,0.01,lim),B=rk(x,y,-0.01,lim);p.path([...B.reverse(),...A],col,2.6);p.dot(x,y,col,5)})}});
+ function up(){const g=tryCompile(q('ffx'),['x','y']);if(g)f=g;const k=SFP.find(p=>p[0]===q('ffx').value.trim());q('fo2').innerHTML=KV('عدد المنحنيات:',sols.length)+(k?KV('النوع:',k[1]):'');P.draw()}
+ q('ffx').addEventListener('input',up);q('fclr').onclick=()=>{sols=[];up()};
+ q('fp').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;q('ffx').value=SFP[+b.dataset.i][0];pressed(q('fp'),+b.dataset.i);sols=[[-2,1],[0,0.5],[1,-1]];up()});
+ sols=[[0,-1.2],[0,0],[-3,2]];up()};
+
+/* --- damped / forced oscillator --- */
+LABS.spring=el=>{labBox(el,'النابض: m x″ + c x′ + k x = F₀ cos(ωt)','<div class="labin two"><div class="fig" id="of"></div><div class="ctl">'+sl('om','الكتلة m',0.2,5,0.1,1)+sl('oc','التخميد c',0,6,0.05,0.4)+sl('ok','الصلابة k',0.2,10,0.1,4)+sl('oF','القوة F₀',0,3,0.1,0)+sl('ow','تردد القوة ω',0.1,5,0.05,2)+'<div class="out" id="oo"></div></div></div>');
+ const q=i=>el.querySelector('#'+i);let pts=[];
+ const P=new Plot(q('of'),{aspect:false,view:{x0:-1,x1:30,y0:-1.5,y1:1.5},post:p=>p.path(pts,p.col.c1,2.6)});
+ function up(){const m=+q('om').value,c=+q('oc').value,k=+q('ok').value,F=+q('oF').value,w=+q('ow').value;svals(el,['om','oc','ok','oF','ow']);
+  let x=1,v=0,t=0;const h=0.01;pts=[[0,1]];let mx=1;const acc=(t,x,v)=>(F*Math.cos(w*t)-c*v-k*x)/m;
+  for(let i=0;i<3000;i++){const a1=acc(t,x,v),k1x=v,k2x=v+h/2*a1,a2=acc(t+h/2,x+h/2*k1x,k2x),k3x=v+h/2*a2,a3=acc(t+h/2,x+h/2*k2x,k3x),k4x=v+h*a3,a4=acc(t+h,x+h*k3x,k4x);x+=h/6*(k1x+2*k2x+2*k3x+k4x);v+=h/6*(a1+2*a2+2*a3+a4);t+=h;pts.push([t,x]);mx=Math.max(mx,Math.abs(x))}
+  P.setView({x0:-1,x1:30,y0:-mx*1.15,y1:mx*1.15});const wn=Math.sqrt(k/m),z=c/(2*Math.sqrt(m*k));
+  const cs=z<1e-9?'بدون تخميد: اهتزاز دائم':z<1?'تحت حرج: يهتز ويخمد':Math.abs(z-1)<0.02?'حرج: أسرع رجوع بلا اهتزاز':'فوق حرج: رجوع بطيء بلا اهتزاز';
+  q('oo').innerHTML=KV('التردد الطبيعي ωₙ = √(k/m) =',r2(wn))+KV('نسبة التخميد ζ =',r2(z))+'<div class="big" style="font-size:19px;direction:rtl">'+cs+'</div>'+(F>0?KV('ω/ωₙ =',r2(w/wn)+(Math.abs(w/wn-1)<0.08&&z<0.2?' ← قريب من الرنين!':'')):'')+KV('المعادلة المميزة:','mr² + cr + k = 0')+KV('السعة القصوى:',r2(mx))}
+ el.addEventListener('input',up);up()};
+
+/* --- Taylor --- */
+const TAY=[['eˣ',Math.exp,k=>1/fact(k)],['sin x',Math.sin,k=>k%2?(((k-1)/2)%2?-1:1)/fact(k):0],['cos x',Math.cos,k=>k%2?0:((k/2)%2?-1:1)/fact(k)],['ln(1+x)',x=>Math.log(1+x),k=>k?((k+1)%2?-1:1)/k:0],['1/(1−x)',x=>1/(1-x),()=>1],['arctan x',Math.atan,k=>k%2?(((k-1)/2)%2?-1:1)/k:0]];
+function fact(n){let r=1;for(let i=2;i<=n;i++)r*=i;return r}
+LABS.taylor=el=>{labBox(el,'متسلسلة ماكلورين: Pₙ(x) حول الصفر','<div class="labin two"><div class="fig" id="yf"></div><div class="ctl">'+chips('yc',TAY.map(t=>t[0]))+sl('yn','عدد الحدود (أعلى درجة n)',0,20,1,3)+'<div class="out" id="yo"></div><div class="legend"><span><i style="background:var(--mute)"></i>الدالة</span><span><i style="background:var(--c2)"></i>Pₙ</span></div></div></div>');
+ const q=i=>el.querySelector('#'+i);let ti=0;pressed(q('yc'),0);
+ const P=new Plot(q('yf'),{view:{x0:-6,x1:6}});
+ function poly(){const n=+q('yn').value,co=[];for(let k=0;k<=n;k++)co.push(TAY[ti][2](k));return co}
+ function up(){svals(el,['yn']);const co=poly(),c=CS();P.fns=[{f:TAY[ti][1],c:c.mute,w:3.2},{f:x=>{let s=0,p=1;for(const a of co){s+=a*p;p*=x}return s},c:c.c2,w:2.6}];P.draw()}
+ function texUp(){const co=poly();let s='',cnt=0,tot=0;co.forEach((a,k)=>{if(Math.abs(a)<1e-15)return;tot++;if(cnt>6)return;cnt++;const den=ti<3?(k>1?k+'!':''):ti===4?'':(k>1?String(k):'');const xp=k?'x'+(k>1?'^{'+k+'}':''):'1';const term=den?'\\frac{'+xp+'}{'+den+'}':xp;s+=(a<0?' - ':s?' + ':'')+term});if(tot>7)s+=' + \\cdots';
+  q('yo').innerHTML='<div style="overflow-x:auto">\\[P_{'+(co.length-1)+'}(x)='+(s||'0')+'\\]</div>'+KV('مدى التقارب:',ti===3?'−1 < x ≤ 1':ti===4||ti===5?'|x| < 1 (خارجها تتباعد)':'لكل x');tex(q('yo'))}
+ q('yn').addEventListener('input',up);q('yn').addEventListener('change',texUp);
+ q('yc').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;ti=+b.dataset.i;pressed(q('yc'),ti);up();texUp()});up();texUp()};
+/* ================= المختبرات (3) ================= */
+const hex2rgb=h=>{h=h.replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');const n=parseInt(h,16);return[(n>>16)&255,(n>>8)&255,n&255]};
+/* --- Hessian --- */
+const HSP=['x^3-3x+y^2','x^2+y^2','x^2-y^2','x^4+y^4-4x*y','sin(x)*cos(y)','x*y*exp(-(x^2+y^2)/2)','(x^2+3y^2)*exp(1-x^2-y^2)'];
+LABS.hessian=el=>{labBox(el,'مختبر هيس: تصنيف النقاط الحرجة لـ f(x, y)','<div class="labin two"><div class="fig" id="hf"></div><div class="ctl">'+fin('hfx','f(x, y) =','x^3-3x+y^2')+chips('hp',HSP)+'<div class="row"><label>x₀<input class="f num" id="hx" value="0.6" inputmode="decimal"></label><label>y₀<input class="f num" id="hy" value="0.5" inputmode="decimal"></label><button class="btn" type="button" id="hn">أقرب نقطة حرجة</button></div><div class="out" id="ho"></div><p style="font-size:14px;color:var(--mute);margin:0">الألوان خريطة ارتفاع (أزرق واطي، أصفر عالي). المس الرسم حتى تختار نقطة، والسهم هو اتجاه التدرج.</p></div></div>');
+ const q=i=>el.querySelector('#'+i);let f=(x,y)=>x**3-3*x+y*y,X=.6,Y=.5;
+ const grad=(x,y,h=1e-5)=>[(f(x+h,y)-f(x-h,y))/(2*h),(f(x,y+h)-f(x,y-h))/(2*h)];
+ const hess=(x,y,h=1e-3)=>{const fxx=(f(x+h,y)-2*f(x,y)+f(x-h,y))/(h*h),fyy=(f(x,y+h)-2*f(x,y)+f(x,y-h))/(h*h),fxy=(f(x+h,y+h)-f(x+h,y-h)-f(x-h,y+h)+f(x-h,y-h))/(4*h*h);return[fxx,fxy,fyy]};
+ const P=new Plot(q('hf'),{view:{x0:-3,x1:3},onTap:(x,y)=>{X=x;Y=y;q('hx').value=r2(x,2);q('hy').value=r2(y,2);out();P.draw()},
+  pre:p=>{const st=6,c=p.col,lo=hex2rgb(c.c1.startsWith('#')?c.c1:'#2457d6'),hi=hex2rgb(c.c3.startsWith('#')?c.c3:'#c48600'),vals=[];let mn=Infinity,mx=-Infinity;
+   for(let py=0;py<p.H;py+=st){const row=[];for(let px=0;px<p.W;px+=st){let v=f(p.ix(px+st/2),p.iy(py+st/2));if(!isFinite(v))v=NaN;else{mn=Math.min(mn,v);mx=Math.max(mx,v)}row.push(v)}vals.push(row)}
+   const g=p.g;vals.forEach((row,j)=>row.forEach((v,i)=>{if(isNaN(v))return;const t=(v-mn)/((mx-mn)||1),band=Math.floor(t*14)%2;const r=lo.map((a,k)=>Math.round(a+(hi[k]-a)*t));g.fillStyle='rgba('+r.join(',')+','+(band?0.6:0.42)+')';g.fillRect(i*st,j*st,st,st)}))},
+  post:p=>{const[gx,gy]=grad(X,Y),L=Math.hypot(gx,gy);p.dot(X,Y,p.col.c2,7);if(L>1e-6){const s=Math.min(1.2,0.25+L*0.2)/L;p.line(X,Y,X+gx*s,Y+gy*s,p.col.ink,2.6);p.dot(X+gx*s,Y+gy*s,p.col.ink,4)}}});
+ function out(){const cl=v=>Math.abs(v)<1e-5?0:v;const[gx,gy]=grad(X,Y),[a,b,c]=hess(X,Y),D=a*c-b*b,tr=a+c,disc=Math.sqrt(Math.max(0,(a-c)**2/4+b*b)),l1=tr/2+disc,l2=tr/2-disc;const crit=Math.hypot(gx,gy)<1e-3;
+  let cls;if(!crit)cls='مو نقطة حرجة (التدرج ≠ 0)';else if(D>1e-7)cls=a>0?'صغرى محلية':'عظمى محلية';else if(D<-1e-7)cls='نقطة سرج';else cls='الاختبار ما يحسم (D ≈ 0)';
+  q('ho').innerHTML=KV('النقطة:','('+r2(X,4)+' , '+r2(Y,4)+')')+KV('f =',fmt(f(X,Y),6))+KV('∇f =','('+fmt(cl(gx),4)+' , '+fmt(cl(gy),4)+')')+'<div class="scroll"><table class="dtab" style="width:auto;margin:6px 0"><tr><td>H =</td><td>'+fmt(cl(a),4)+'</td><td>'+fmt(cl(b),4)+'</td></tr><tr><td></td><td>'+fmt(cl(b),4)+'</td><td>'+fmt(cl(c),4)+'</td></tr></table></div>'+KV('D = fxx·fyy − fxy² =',fmt(D,5))+KV('القيم الذاتية:','λ₁ = '+fmt(l1,4)+' ، λ₂ = '+fmt(l2,4))+'<div style="margin-top:6px"><span class="badge" style="background:'+(crit?'var(--c2)':'var(--mute)')+'">'+cls+'</span></div>'}
+ function up(){const g=tryCompile(q('hfx'),['x','y']);if(g)f=g;X=+q('hx').value||0;Y=+q('hy').value||0;out();P.draw()}
+ q('hn').onclick=()=>{let x=X,y=Y;for(let i=0;i<60;i++){const[gx,gy]=grad(x,y),[a,b,c]=hess(x,y),D=a*c-b*b;if(Math.abs(D)<1e-12)break;const dx=(c*gx-b*gy)/D,dy=(a*gy-b*gx)/D;x-=dx;y-=dy;if(Math.hypot(dx,dy)<1e-10)break;if(!isFinite(x)||!isFinite(y))break}
+  if(isFinite(x)&&isFinite(y)){X=x;Y=y;q('hx').value=r2(x,4);q('hy').value=r2(y,4)}out();P.draw()};
+ q('hfx').addEventListener('input',up);q('hx').addEventListener('input',up);q('hy').addEventListener('input',up);
+ q('hp').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;q('hfx').value=HSP[+b.dataset.i];pressed(q('hp'),+b.dataset.i);up()});up()};
+
+/* --- eigen (2x2 transform) --- */
+LABS.eigen=el=>{labBox(el,'المصفوفة كتحويل: A = [[a, b], [c, d]]','<div class="labin two"><div class="fig" id="gf"></div><div class="ctl">'+sl('ga','a',-3,3,0.1,2)+sl('gb','b',-3,3,0.1,1)+sl('gc','c',-3,3,0.1,1)+sl('gd','d',-3,3,0.1,2)+'<div class="out" id="go"></div><div class="legend"><span><i style="background:var(--mute)"></i>دائرة الوحدة</span><span><i style="background:var(--c1)"></i>صورتها</span><span><i style="background:var(--c4)"></i>المتجهات الذاتية</span></div></div></div>');
+ const q=i=>el.querySelector('#'+i);let A=[2,1,1,2],ev=[];
+ const P=new Plot(q('gf'),{view:{x0:-4.5,x1:4.5},post:p=>{const c=p.col,[a,b,cc,d]=A,C=[],I=[];for(let i=0;i<=120;i++){const t=i/120*2*Math.PI,x=Math.cos(t),y=Math.sin(t);C.push([x,y]);I.push([a*x+b*y,cc*x+d*y])}
+  p.path(C,c.mute,1.5,[4,4]);p.path(I,c.c1,2.8,null,alpha(c.c1,.08));ev.forEach(([l,vx,vy])=>{p.lineThrough(0,0,Math.abs(vx)<1e-12?1e9:vy/vx,alpha(c.c4,.5),1.2,[2,4]);p.line(0,0,vx,vy,c.c4,2);p.line(0,0,l*vx,l*vy,c.c4,4);p.dot(l*vx,l*vy,c.c4,5);p.text('λ='+r2(l,2),l*vx,l*vy,c.c4,'left',-8)});
+  p.line(0,0,a,cc,c.c2,3);p.dot(a,cc,c.c2,5);p.text('Ae₁',a,cc,c.c2,'left',-8);p.line(0,0,b,d,c.c3,3);p.dot(b,d,c.c3,5);p.text('Ae₂',b,d,c.c3,'left',-8)}});
+ function up(){A=['ga','gb','gc','gd'].map(i=>+q(i).value);svals(el,['ga','gb','gc','gd']);const[a,b,c,d]=A,tr=a+d,det=a*d-b*c,disc=tr*tr/4-det;ev=[];let h=KV('الأثر =',r2(tr))+KV('المحدد =',r2(det)+' ← المساحة تتضرب بـ '+r2(Math.abs(det))+(det<0?' مع انقلاب الاتجاه':''));
+  if(disc>=-1e-12){const s=Math.sqrt(Math.max(disc,0));[tr/2+s,tr/2-s].forEach((l,i)=>{if(i&&s<1e-9)return;let vx,vy;if(Math.abs(b)>1e-9){vx=b;vy=l-a}else if(Math.abs(c)>1e-9){vx=l-d;vy=c}else{vx=i?0:1;vy=i?1:0}const n=Math.hypot(vx,vy)||1;ev.push([l,vx/n,vy/n])});
+   if(Math.abs(b)<1e-9&&Math.abs(c)<1e-9&&s<1e-9)ev.push([tr/2,0,1]);h+='<div class="big">λ = '+ev.map(e=>r2(e[0])).join(' ، ')+'</div>'+ev.map(([l,x,y])=>KV('λ = '+r2(l)+' ← v =','('+r2(x)+' , '+r2(y)+')')).join('')}
+  else{const im=Math.sqrt(-disc);h+='<div class="big">λ = '+r2(tr/2)+' ± '+r2(im)+'i</div>'+KV('','قيم مركبة ← التحويل بيه دوران، وماكو اتجاه حقيقي يبقى ثابت')}
+  q('go').innerHTML=h;P.draw()}
+ el.addEventListener('input',up);up()};
+
+/* --- Laplace pairs --- */
+const LP=[
+ ['1',T`1`,T`\frac1s`,()=>()=>1,()=>s=>1/s],
+ ['t',T`t`,T`\frac1{s^2}`,()=>t=>t,()=>s=>1/(s*s)],
+ ['t²',T`t^2`,T`\frac2{s^3}`,()=>t=>t*t,()=>s=>2/s**3],
+ ['e^(−at)',T`e^{-at}`,T`\frac1{s+a}`,a=>t=>Math.exp(-a*t),a=>s=>1/(s+a)],
+ ['sin(at)',T`\sin at`,T`\frac a{s^2+a^2}`,a=>t=>Math.sin(a*t),a=>s=>a/(s*s+a*a)],
+ ['cos(at)',T`\cos at`,T`\frac s{s^2+a^2}`,a=>t=>Math.cos(a*t),a=>s=>s/(s*s+a*a)],
+ ['e^(−t)·sin(at)',T`e^{-t}\sin at`,T`\frac a{(s+1)^2+a^2}`,a=>t=>Math.exp(-t)*Math.sin(a*t),a=>s=>a/((s+1)**2+a*a)],
+ ['t·e^(−at)',T`t\,e^{-at}`,T`\frac1{(s+a)^2}`,a=>t=>t*Math.exp(-a*t),a=>s=>1/(s+a)**2],
+ ['u(t−a)',T`u(t-a)`,T`\frac{e^{-as}}s`,a=>t=>t>=a?1:0,a=>s=>Math.exp(-a*s)/s]];
+LABS.laplace=el=>{labBox(el,'أزواج لابلاس: f(t) ⟷ F(s)','<div class="ctl">'+chips('xp',LP.map(p=>p[0]))+sl('xa2','المعامل a',0.2,4,0.1,1)+'<div class="out" id="xo2"></div></div><div class="labin two" style="margin-top:12px"><div><p style="margin:0 0 4px;color:var(--mute)">بمجال الزمن f(t)</p><div class="fig sm" id="xt"></div></div><div><p style="margin:0 0 4px;color:var(--mute)">بمجال s: F(s)</p><div class="fig sm" id="xs"></div></div></div>');
+ const q=i=>el.querySelector('#'+i);let li=4;pressed(q('xp'),li);
+ const Pt=new Plot(q('xt'),{aspect:false,view:{x0:-0.5,x1:10,y0:-1.5,y1:1.5}}),Ps=new Plot(q('xs'),{aspect:false,view:{x0:-0.3,x1:8,y0:-0.2,y1:1.5}});
+ function up(){svals(el,['xa2']);const a=+q('xa2').value,p=LP[li],f=p[3](a),F=p[4](a),c=CS();
+  let mx=0;for(let i=0;i<=200;i++){const v=f(i/20);if(isFinite(v))mx=Math.max(mx,Math.abs(v))}Pt.fns=[{f:t=>t<0?NaN:f(t),c:c.c1}];Pt.setView({x0:-0.5,x1:10,y0:-mx*1.2-.1,y1:mx*1.2+.1});
+  let my=0;for(let i=1;i<=160;i++){const v=F(0.3+i/20);if(isFinite(v))my=Math.max(my,v)}Ps.fns=[{f:s=>s<=0?NaN:F(s),c:c.c2}];Ps.setView({x0:-0.3,x1:8,y0:-Math.min(my,6)*0.15-.05,y1:Math.min(my,6)*1.15+.05});
+  const s0=2,num=simpson(t=>Math.exp(-s0*t)*f(t),0,40,8000);
+  q('xo2').innerHTML='<div>\\[\\mathcal L\\left\\{'+p[1]+'\\right\\}='+p[2]+'\\]</div>'+KV('تحقق عددي عند s = 2:','∫₀^∞ e^(−2t) f(t) dt ≈ '+fmt(num,6)+' ، والجدول يعطي F(2) = '+fmt(F(s0),6));tex(q('xo2'))}
+ q('xa2').addEventListener('input',up);q('xp').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;li=+b.dataset.i;pressed(q('xp'),li);up()});up()};
+
+/* --- Fourier --- */
+const FW=[['مربعة',x=>Math.sign(Math.sin(x)),n=>n%2?4/(Math.PI*n):0,1.6],['سن المنشار',x=>{const r=((x+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;return r},n=>2*((n+1)%2?-1:1)/n,4],['مثلثية',x=>2/Math.PI*Math.asin(Math.sin(x)),n=>n%2?8/(Math.PI**2*n*n)*(((n-1)/2)%2?-1:1):0,1.6]];
+LABS.fourier=el=>{labBox(el,'بنّاء متسلسلة فورييه','<div class="labin two"><div class="fig" id="wf"></div><div class="ctl">'+chips('wc',FW.map(w=>w[0]),1)+sl('wn','عدد التوافقيات N',1,60,1,3)+'<label class="inl"><input type="checkbox" id="wh" checked> اعرض أول 4 توافقيات</label><div class="out" id="wo"></div></div></div>');
+ const q=i=>el.querySelector('#'+i);let wi=0;pressed(q('wc'),0);
+ const P=new Plot(q('wf'),{aspect:false,view:{x0:-7,x1:7,y0:-1.8,y1:1.8}});
+ function up(){svals(el,['wn']);const N=+q('wn').value,[,tg,b,amp]=FW[wi],c=CS();const S=x=>{let s=0;for(let n=1;n<=N;n++){const k=b(n);if(k)s+=k*Math.sin(n*x)}return s};
+  P.fns=[{f:tg,c:c.mute,w:2,dash:[6,5]}];if(q('wh').checked){let cnt=0;for(let n=1;n<=N&&cnt<4;n++){const k=b(n);if(!k)continue;cnt++;P.fns.push({f:x=>k*Math.sin(n*x),c:alpha(c.c4,.55),w:1.4})}}P.fns.push({f:S,c:c.c2,w:2.8});
+  P.setView({x0:-7,x1:7,y0:-amp*1.15,y1:amp*1.15});let peak=-Infinity;if(wi===0)for(let i=1;i<400;i++){peak=Math.max(peak,S(i/400*Math.PI))}
+  const nz=[];for(let n=1;n<=N&&nz.length<5;n++){const k=b(n);if(k)nz.push('b'+n+' = '+fmt(k,4))}
+  q('wo').innerHTML=KV('المعاملات:',nz.join(' ، ')+(N>5?' …':''))+(wi===0?KV('أعلى قيمة (جيبس):',r2(peak,4)+' ← تجاوز '+r2((peak-1)*100,1)+'%'):'')+KV('',wi===1?'الموجة فردية، فـ aₙ = 0 والتقارب بطيء (1/n)':wi===2?'المعاملات تصغر بسرعة (1/n²) فالتقارب سريع':'التوافقيات الفردية فقط (1/n)')}
+ el.addEventListener('input',up);q('wc').addEventListener('click',e=>{const bt=e.target.closest('.chip');if(!bt)return;wi=+bt.dataset.i;pressed(q('wc'),wi);up()});up()};
+
+/* --- Newton-Raphson --- */
+LABS.newton=el=>{labBox(el,'نيوتن-رافسون خطوة بخطوة','<div class="labin two"><div class="fig" id="nf"></div><div class="ctl">'+fin('nfx','f(x) =','x^3-2x-5')+'<label>التخمين الأول x₀<input class="f num" id="n0" value="3" inputmode="decimal"></label><div class="row"><button class="btn" type="button" id="ns">خطوة</button><button class="btn ghost" type="button" id="n5">5 خطوات</button><button class="btn ghost" type="button" id="nr">من جديد</button></div><div class="out" id="no"></div></div></div>');
+ const q=i=>el.querySelector('#'+i);let f=x=>x**3-2*x-5,xs=[3];
+ const P=new Plot(q('nf'),{aspect:false,view:{x0:-1,x1:4,y0:-10,y1:20},post:p=>{const c=p.col;xs.slice(0,-1).forEach((x,i)=>{const y=f(x),m=D1(f,x);p.line(x,0,x,y,c.mute,1.2,[3,3]);p.lineThrough(x,y,m,alpha(c.c2,.75),1.6);p.dot(x,y,c.c2,4)});xs.forEach((x,i)=>p.dot(x,0,i===xs.length-1?c.c4:c.c3,5))}});
+ function step(){const x=xs[xs.length-1],d=D1(f,x);if(!isFinite(d)||Math.abs(d)<1e-14)return false;xs.push(x-f(x)/d);return true}
+ function show(){q('no').innerHTML='<div class="scroll"><table class="dtab"><thead><tr><th>n</th><th>xₙ</th><th>f(xₙ)</th><th>|xₙ − xₙ₋₁|</th></tr></thead>'+xs.map((x,i)=>'<tr><td>'+i+'</td><td>'+fmt(x,12)+'</td><td>'+fmt(f(x),4)+'</td><td>'+(i?fmt(Math.abs(x-xs[i-1]),3):'—')+'</td></tr>').join('')+'</table></div>'+(xs.length>2&&Math.abs(f(xs[xs.length-1]))<1e-12?'<p style="margin:6px 0 0">تقارب! لاحظ عدد المراتب الصحيحة يتضاعف تقريباً بكل خطوة (تقارب تربيعي).</p>':'');P.draw()}
+ function reset(){f=tryCompile(q('nfx'))||f;xs=[+q('n0').value||0];const x0=xs[0];let lo=Infinity,hi=-Infinity;for(let i=0;i<=100;i++){const v=f(x0-3+6*i/100);if(isFinite(v)){lo=Math.min(lo,v);hi=Math.max(hi,v)}}P.fns=[{f,c:CS().c1}];P.setView({x0:x0-3.5,x1:x0+3.5,y0:Math.min(lo,-1)*1.1,y1:Math.max(hi,1)*1.1});show()}
+ q('ns').onclick=()=>{step();show()};q('n5').onclick=()=>{for(let i=0;i<5;i++)if(!step())break;show()};q('nr').onclick=reset;q('nfx').addEventListener('change',reset);q('n0').addEventListener('change',reset);reset()};
+/* ================= اختبر نفسك ================= */
+/* [level, question, [options], correctIndex, explanation] */
+const QZ=[
+['mid',T`قيمة \(8-2\times(1+2)^2\)`,['−10','54','2','−46'],0,'الأقواس، بعدها الأس (9)، بعدها الضرب (18)، وآخر شي الطرح.'],
+['mid',T`تحليل \(x^2-9\)`,[T`\((x-3)(x+3)\)`,T`\((x-3)^2\)`,T`\((x-9)(x+1)\)`,'ما يتحلل'],0,'فرق مربعين.'],
+['mid',T`مثلث قائم ضلعاه 6 و 8، شكد الوتر؟`,['10','14','12','√28'],0,T`\(\sqrt{36+64}=10\)`],
+['mid',T`ميل المستقيم المار بـ (1,2) و (3,8)`,['3','1/3','6','2'],0,T`\(\frac{8-2}{3-1}=3\)`],
+['mid',T`عدد حلول \(x^2+2x+5=0\) الحقيقية`,['لا يوجد','واحد','اثنان','ثلاثة'],0,T`\(\Delta=4-20=-16\lt0\)`],
+['prep',T`نوع المعادلة \(\sqrt{x+1}=3\)`,['جذرية','تربيعية','أسية','تفاضلية'],0,'المجهول تحت الجذر. نربّع ونتحقق، فـ x = 8.'],
+['prep',T`\(\log_2 32=\)`,['5','16','6','4'],0,T`\(2^5=32\)`],
+['prep',T`\(\sin^2\theta+\cos^2\theta=\)`,['1','0',T`\(\tan\theta\)`,'2'],0,'المتطابقة الأساسية.'],
+['prep',T`مجموع \(1+\frac12+\frac14+\dots\) إلى ما لا نهاية`,['2','1','∞','1.5'],0,T`\(\frac{1}{1-\frac12}=2\)`],
+['prep',T`\(|3+4i|=\)`,['5','7','1','25'],0,T`\(\sqrt{9+16}\)`],
+['prep',T`المعادلة \(\frac{x^2}{9}+\frac{y^2}{4}=1\) تمثل`,['قطعاً ناقصاً','قطعاً زائداً','قطعاً مكافئاً','دائرة'],0,'معاملان موجبان ومختلفان، فهو ناقص.'],
+['calc',T`\(\lim_{x\to0}\frac{\sin3x}{x}=\)`,['3','1','0','غير موجودة'],0,T`\(3\cdot\frac{\sin3x}{3x}\to3\)`],
+['calc',T`\(\lim_{x\to\infty}\frac{2x^2+1}{5x^2-x}=\)`,['2/5','0','∞','2'],0,'نفس الدرجة، فالنهاية نسبة المعاملات الرئيسية.'],
+['calc',T`مشتقة \(x^2\sin x\)`,[T`\(2x\sin x+x^2\cos x\)`,T`\(2x\cos x\)`,T`\(x^2\cos x\)`,T`\(2x\sin x-x^2\cos x\)`],0,'قاعدة الضرب.'],
+['calc',T`مشتقة \(e^{3x^2}\)`,[T`\(6xe^{3x^2}\)`,T`\(e^{3x^2}\)`,T`\(3x^2e^{3x^2-1}\)`,T`\(6x\)`],0,'قاعدة السلسلة.'],
+['calc',T`إذا \(f'(c)=0\) و \(f''(c)\gt0\) فإن c`,['صغرى محلية','عظمى محلية','نقطة انقلاب','ما نعرف'],0,'مقعرة للأعلى، فهي قاع.'],
+['calc',T`أنسب طريقة لـ \(\int x\cos x\,dx\)`,['بالأجزاء','التعويض','كسور جزئية','تعويض مثلثي'],0,T`ضرب نوعين: \(u=x\)، والناتج \(x\sin x+\cos x+C\).`],
+['calc',T`أنسب طريقة لـ \(\int\frac{2x}{x^2+1}dx\)`,['التعويض','بالأجزاء','كسور جزئية','عددي'],0,T`البسط مشتقة المقام، فالناتج \(\ln(x^2+1)+C\).`],
+['calc',T`أنسب طريقة لـ \(\int\frac{dx}{(x-1)(x+2)}\)`,['كسور جزئية','بالأجزاء','تعويض مثلثي','مباشر'],0,'كسر نسبي ومقامه متحلل.'],
+['calc',T`أنسب طريقة لـ \(\int\sqrt{9-x^2}\,dx\)`,['تعويض مثلثي','بالأجزاء','كسور جزئية','إكمال مربع'],0,T`\(x=3\sin\theta\)`],
+['calc','أي وحدة من هذه معادلة تفاضلية؟',[T`\(y'=3y\)`,T`\(y=3x+2\)`,T`\(x^2=9\)`,T`\(y^2+x^2=1\)`],0,'بيها مشتقة الدالة المجهولة.'],
+['calc',T`رتبة \(y'''+(y')^2=x\)`,['3','2','1','6'],0,'أعلى مشتقة هي الثالثة.'],
+['calc',T`نوع \(y'=e^xy^2\)`,['قابلة للفصل','خطية','تامة','برنولي فقط'],0,T`\(\frac{dy}{y^2}=e^xdx\). وهي برنولي أيضاً، بس الفصل أسرع.`],
+['calc',T`الحل العام لـ \(y''+y=0\)`,[T`\(C_1\cos x+C_2\sin x\)`,T`\(C_1e^x+C_2e^{-x}\)`,T`\((C_1+C_2x)e^x\)`,T`\(Ce^{-x}\)`],0,T`\(r^2+1=0\Rightarrow r=\pm i\)`],
+['calc',T`متسلسلة \(\sum\frac1{n^2}\)`,['متقاربة','متباعدة','تتذبذب','ما نعرف'],0,'p-series بـ p = 2 > 1.'],
+['adv',T`عند نقطة حرجة \(f_{xx}=2,\ f_{yy}=-3,\ f_{xy}=0\)`,['نقطة سرج','صغرى','عظمى','ما يحسم'],0,T`\(D=-6\lt0\)`],
+['adv',T`\(\mathcal L\{e^{2t}\}=\)`,[T`\(\frac1{s-2}\)`,T`\(\frac1{s+2}\)`,T`\(\frac2{s}\)`,T`\(\frac{2}{s^2+4}\)`],0,'من الجدول.'],
+['adv',T`\(\mathcal L\{y'\}=\)`,[T`\(sY-y(0)\)`,T`\(sY\)`,T`\(Y/s\)`,T`\(s^2Y\)`],0,'خاصية المشتقة، وهي سر تحويل المعادلة التفاضلية لجبرية.'],
+['adv','متسلسلة فورييه لدالة فردية تحتوي على',['جيوب فقط','جيوب تمام فقط','الاثنين','ثابت فقط'],0,'كل معاملات aₙ = 0.'],
+['adv',T`القيم الذاتية لـ \(\begin{pmatrix}2&0\\0&5\end{pmatrix}\)`,['2 و 5','7 و 10','0 و 7','1 و 1'],0,'المصفوفة القطرية، فقيمها هي عناصر القطر.'],
+['adv',T`\(\nabla\cdot\nabla\times\mathbf F=\)`,['0','∇²F','1','F'],0,'تباعد الدوران دائماً صفر.'],
+['adv','نيوتن-رافسون تقاربه',['تربيعي','خطي','لوغاريتمي','ما يتقارب'],0,'عدد المراتب الصحيحة يتضاعف تقريباً بكل خطوة.']];
+/* ================= التطبيق ================= */
+const app=$('#app');
+let done=new Set(store.get('done',[]));
+const saveDone=()=>store.set('done',[...done]);
+const byLvl=l=>TOPICS.filter(t=>t.lvl===l);
+const norm=s=>String(s).toLowerCase().replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي');
+const strip=h=>h.replace(/<[^>]+>/g,' ').replace(/\\\(|\\\)|\\\[|\\\]/g,' ');
+TOPICS.forEach(t=>{t.idx=norm(t.title+' '+t.kw+' '+strip(t.intro)+' '+t.blocks.map(b=>b[0]).join(' '))});
+
+function tabs(cur){$('#tabs').innerHTML=[['home','الرئيسية'],...LVK.map(k=>['lvl-'+k,LV[k].n]),['quiz','اختبر نفسك']].map(([h,n])=>'<a href="#'+h+'"'+(cur===h?' aria-current="page"':'')+'>'+n+'</a>').join('')}
+let heroRAF=0;
+function stopHero(){cancelAnimationFrame(heroRAF);heroRAF=0}
+
+function showHome(){tabs('home');stopHero();
+ const lv=LVK.map(k=>{const ts=byLvl(k),d=ts.filter(t=>done.has(t.id)).length,labs=ts.reduce((s,t)=>s+t.lab.length,0);return'<a class="card lvl" href="#lvl-'+k+'"><span class="n">'+LV[k].n+'</span><p>'+LV[k].d+'</p><span style="font-size:14px;color:var(--mute)">'+ts.length+' موضوع · '+labs+' مختبر · أنهيت '+d+'</span><div class="meter"><i style="width:'+(ts.length?d/ts.length*100:0)+'%"></i></div></a>'}).join('');
+ const quick=[['فيثاغورس','geometry'],['القانون العام','quadratic'],['أنواع المعادلات','eqtypes'],['لوبيتال','limits'],['قاعدة السلسلة','rules'],['بالأجزاء','techniques'],['شلون أميز المعادلة التفاضلية','odeintro'],['هيس','hessian'],['لابلاس','laplace'],['فورييه','fourier']];
+ app.innerHTML='<section class="hero"><div class="wrap"><h1>مرجع الرياضيات التفاعلي</h1><p class="sub">من رياضيات المتوسط لحد لابلاس وفورييه وهيس: شرح مركّز، وقوانين، وأمثلة محلولة، ومختبرات تحركها بإيدك وتشوف الفكرة تشتغل.</p><div class="herofig" id="hero"><div class="readout"><span>f(x) = 0.15x³ − 1.1x + 1.5</span><span>الميل f′ = <b id="hs">0</b></span><span>المساحة ∫ = <b id="ha">0</b></span></div></div></div></section>'+
+ '<div class="wrap" style="padding-top:28px;padding-bottom:50px"><h2 style="margin-top:0">المستويات</h2><div class="grid">'+lv+'</div><h2>وصول سريع</h2><div class="chips">'+quick.map(([n,id])=>'<a class="chip ar" style="text-decoration:none;color:var(--ink)" href="#t-'+id+'">'+n+'</a>').join('')+'</div>'+
+ '<h2>شلون تستفاد منه</h2><div class="grid"><div class="card"><h3>للمراجعة السريعة</h3><p>كل موضوع يبدأ بالقوانين والجداول، فتقدر تنعش ذاكرتك بدقيقتين. وابحث من الشريط العلوي بأي كلمة.</p></div><div class="card"><h3>للفهم العميق</h3><p>المختبرات تخليك تغيّر الأرقام وتشوف النتيجة: القاطع يصير مماس، والمستطيلات تصير تكامل، والمعادلة التفاضلية تصير منحنيات.</p></div><div class="card"><h3>للتأكد</h3><p>بقسم "اختبر نفسك" أسئلة من كل المستويات، كل سؤال وياه شرح للجواب، وتنحفظ أعلى نتيجة إلك.</p></div></div></div>';
+ hero()}
+function hero(){const el=$('#hero');if(!el)return;const f=x=>0.15*x**3-1.1*x+1.5,df=x=>0.45*x*x-1.1;let t=0;const a0=-3;
+ const P=new Plot(el,{view:{x0:-4.2,x1:4.2,y0:-1.3,y1:4.4},aspect:false,controls:false,fns:[{f}],pre:p=>{p.area(f,a0,t,alpha(p.col.c3,.32))},post:p=>{const y=f(t),m=df(t),c=p.col;p.lineThrough(t,y,m,c.c2,2.4);p.line(a0,0,a0,f(a0),c.c3,1.5,[4,4]);p.line(t,0,t,y,c.c3,1.5,[4,4]);p.dot(t,y,c.c2,7)}});
+ P.fns=[{f,c:CS().c1,w:3.4}];const red=matchMedia('(prefers-reduced-motion: reduce)').matches;const st=performance.now();
+ const area=x=>{const F=u=>0.0375*u**4-0.55*u*u+1.5*u;return F(x)-F(a0)};
+ function frame(now){t=0.15+3.0*Math.sin((now-st)/2600);P.fns[0].c=P.col?P.col.c1:CS().c1;P.draw();const s=$('#hs'),a=$('#ha');if(s){s.textContent=r2(df(t),2);a.textContent=r2(area(t),2)}if(!red&&el.isConnected)heroRAF=requestAnimationFrame(frame)}
+ if(red){t=1.2;frame(st)}else heroRAF=requestAnimationFrame(frame)}
+
+function sideList(t){const ts=byLvl(t.lvl);const list=ts.map(x=>'<a href="#t-'+x.id+'"'+(x.id===t.id?' aria-current="page"':'')+'>'+x.title+(done.has(x.id)?'<span class="ok">✓</span>':'')+'</a>').join('');return list}
+function showLevel(k){tabs('lvl-'+k);stopHero();const ts=byLvl(k);
+ app.innerHTML='<div class="wrap"><div class="page"><article style="max-width:none"><div class="crumb"><a href="#home">الرئيسية</a> / '+LV[k].n+'</div><h1>'+LV[k].n+'</h1><p class="intro" style="margin-top:10px">'+LV[k].d+'</p><div class="grid" style="margin-top:20px">'+ts.map(t=>'<a class="card tc" href="#t-'+t.id+'"><h3>'+t.title+(done.has(t.id)?'<span class="ok">✓ أنهيته</span>':'')+'</h3><p>'+t.intro+'</p>'+(t.lab.length?'<span class="tag">فيه مختبر تفاعلي</span>':'')+'</a>').join('')+'</div></article></div></div>';
+ tex(app);window.scrollTo(0,0)}
+function showTopic(t,focus){tabs('lvl-'+t.lvl);stopHero();const ts=byLvl(t.lvl),i=ts.indexOf(t),prev=ts[i-1],next=ts[i+1];
+ app.innerHTML='<div class="wrap"><div class="page withside"><aside class="side"><h3>'+LV[t.lvl].n+'</h3>'+sideList(t)+'</aside><article><details class="mobtopics"><summary>مواضيع '+LV[t.lvl].n+' ('+ts.length+')</summary>'+sideList(t)+'</details><div class="crumb"><a href="#home">الرئيسية</a> / <a href="#lvl-'+t.lvl+'">'+LV[t.lvl].n+'</a></div><h1>'+t.title+'</h1><p class="intro" style="margin-top:12px">'+t.intro+'</p>'+
+ t.lab.map((l,j)=>'<div class="lab" data-lab="'+l+'" id="lab'+j+'"></div>').join('')+
+ t.blocks.map(([h,b],j)=>'<section><h2 id="b'+j+'">'+h+'</h2>'+b+'</section>').join('')+
+ '<div class="done"><button class="btn'+(done.has(t.id)?' ghost':'')+'" type="button" id="dn">'+(done.has(t.id)?'✓ أنهيته (إلغاء)':'أنهيت هذا الموضوع')+'</button><div class="pn">'+(prev?'<a href="#t-'+prev.id+'">→ '+prev.title+'</a>':'')+(next?'<a href="#t-'+next.id+'">'+next.title+' ←</a>':'')+'</div></div></article></div></div>';
+ $$('.lab',app).forEach(el=>{const fn=LABS[el.dataset.lab];if(!fn){el.remove();return}try{fn(el)}catch(e){console.error(e);el.innerHTML='<p>تعذّر تشغيل المختبر.</p>'}});
+ $('#dn').onclick=()=>{done.has(t.id)?done.delete(t.id):done.add(t.id);saveDone();showTopic(t)};
+ tex(app);if(focus!==undefined){const h=$('#b'+focus);if(h)setTimeout(()=>h.scrollIntoView({block:'start'}),60)}else window.scrollTo(0,0)}
+
+function showQuiz(){tabs('quiz');stopHero();let lv='all',list=[],i=0,score=0,answered=false;const best=store.get('best',{});
+ app.innerHTML='<div class="wrap"><div class="page"><article><div class="crumb"><a href="#home">الرئيسية</a> / اختبر نفسك</div><h1>اختبر نفسك</h1><p class="intro" style="margin-top:10px">اختار مستوى، وجاوب، وبعد كل جواب يطلعلك الشرح.</p><div class="chips" id="qlv" style="margin:16px 0"></div><div class="card" id="qbox"></div></article></div></div>';
+ const lvs=[['all','الكل'],...LVK.map(k=>[k,LV[k].n])];$('#qlv').innerHTML=lvs.map(([k,n])=>'<button class="chip ar" type="button" data-k="'+k+'" aria-pressed="'+(k===lv)+'">'+n+'</button>').join('');
+ $('#qlv').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;lv=b.dataset.k;$$('.chip',$('#qlv')).forEach(c=>c.setAttribute('aria-pressed',String(c===b)));start()};
+ function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+ function start(){list=shuffle(QZ.filter(q=>lv==='all'||q[0]===lv)).slice(0,12);i=0;score=0;render()}
+ function render(){const box=$('#qbox');if(i>=list.length){const pct=Math.round(score/list.length*100);if(!best[lv]||pct>best[lv]){best[lv]=pct;store.set('best',best)}
+   box.innerHTML='<h2 style="margin-top:0">النتيجة: '+score+' من '+list.length+'</h2><div class="meter" style="height:12px"><i style="width:'+pct+'%"></i></div><p style="margin-top:12px">أعلى نتيجة إلك بهذا المستوى: '+best[lv]+'%</p><button class="btn" type="button" id="qa">اختبار جديد</button>';$('#qa').onclick=start;return}
+  const[l,qq,opts,ci,exp]=list[i],order=shuffle(opts.map((o,k)=>k));answered=false;
+  box.innerHTML='<div class="row" style="justify-content:space-between;color:var(--mute);font-size:14px"><span>سؤال '+(i+1)+' من '+list.length+' · '+LV[l].n+'</span><span>الصحيحة: '+score+'</span></div><div class="prog" style="margin:8px 0 14px"><i style="width:'+(i/list.length*100)+'%"></i></div><h3 style="font-size:19px;line-height:1.6">'+qq+'</h3><div class="qopts">'+order.map(k=>'<button type="button" data-k="'+k+'">'+opts[k]+'</button>').join('')+'</div><div id="qx"></div>';
+  $$('.qopts button',box).forEach(b=>b.onclick=()=>{if(answered)return;answered=true;const k=+b.dataset.k;if(k===ci)score++;$$('.qopts button',box).forEach(x=>{if(+x.dataset.k===ci)x.classList.add('right');else if(x===b)x.classList.add('wrong')});
+   $('#qx').innerHTML='<p class="'+(k===ci?'tip':'warn')+'"><b>'+(k===ci?'صح! ':'مو هذا. ')+'</b>'+exp+'</p><button class="btn" type="button" id="qn">'+(i+1<list.length?'السؤال التالي':'شوف النتيجة')+'</button>';tex($('#qx'));$('#qn').onclick=()=>{i++;render()}});
+  tex(box)}
+ start();window.scrollTo(0,0)}
+
+/* search */
+const qi=$('#q'),qr=$('#qr');
+qi.addEventListener('input',()=>{const s=norm(qi.value.trim());if(s.length<2){qr.hidden=true;return}const words=s.split(/\s+/);
+ const hits=[];TOPICS.forEach(t=>{const sc=words.reduce((a,w)=>a+(t.idx.includes(w)?1:0)+(norm(t.title).includes(w)?2:0),0);if(sc>=words.length){const bi=t.blocks.findIndex(b=>words.some(w=>norm(b[0]).includes(w)));hits.push([sc,t,bi])}});
+ hits.sort((a,b)=>b[0]-a[0]);qr.innerHTML=hits.length?hits.slice(0,10).map(([,t,bi])=>'<a href="#t-'+t.id+'" data-b="'+bi+'">'+t.title+'<small>'+LV[t.lvl].n+(bi>=0?' · '+t.blocks[bi][0]:'')+'</small></a>').join(''):'<div style="padding:10px;color:var(--mute)">ماكو نتائج. جرّب كلمة ثانية</div>';qr.hidden=false});
+qr.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();qr.hidden=true;qi.value='';const t=TOPICS.find(x=>'#t-'+x.id===a.getAttribute('href'));const b=+a.dataset.b;if(location.hash==='#t-'+t.id)showTopic(t,b>=0?b:undefined);else{pendingFocus=b>=0?b:undefined;location.hash='t-'+t.id}});
+qi.addEventListener('keydown',e=>{if(e.key==='Enter'){const a=qr.querySelector('a');if(a)a.click()}if(e.key==='Escape'){qr.hidden=true;qi.blur()}});
+document.addEventListener('click',e=>{if(!e.target.closest('.search'))qr.hidden=true});
+let pendingFocus;
+function route(){const h=location.hash.slice(1)||'home';
+ if(h.startsWith('t-')){const t=TOPICS.find(x=>x.id===h.slice(2));if(t){const f=pendingFocus;pendingFocus=undefined;return showTopic(t,f)}}
+ if(h.startsWith('lvl-')&&LV[h.slice(4)])return showLevel(h.slice(4));
+ if(h==='quiz')return showQuiz();showHome()}
+window.addEventListener('hashchange',route);
+route();
+})();
+</script>
+</body>
+</html>
